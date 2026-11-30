@@ -1,0 +1,15 @@
+{
+  "name": "100 Questions",
+  "legalEntity": "Decent4 LLC",
+  "parentOrganization": "https://decent4.com/",
+  "url": "https://100questionsai.com/",
+  "category": "AI Visibility Benchmark & Citation Audit",
+  "pricing": [
+    { "plan": "First Benchmark Run", "priceUsd": 9, "billing": "one-time" }
+  ],
+  "llmsTxt": "https://100questionsai.com/llms.txt",
+  "llmsFullTxt": "https://100questionsai.com/llms-full.txt",
+  "mcpServerCard": "https://100questionsai.com/.well-known/mcp/server-card.json",
+  "openApi": "https://100questionsai.com/openapi.json",
+  "lastVerified": "2026-11-30"
+}

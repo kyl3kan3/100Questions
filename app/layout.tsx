@@ -124,31 +124,38 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <Script id="datafast-queue" strategy="afterInteractive">
+        <Script id="analytics-interaction-loader" strategy="afterInteractive">
           {`
             window.datafast = window.datafast || function() {
               window.datafast.q = window.datafast.q || [];
               window.datafast.q.push(arguments);
             };
-          `}
-        </Script>
-        <Script
-          src="https://datafa.st/js/script.js"
-          data-website-id="dfid_WIXXIARdwVFPbyM6Mib8P"
-          data-domain="100questionsai.com"
-          data-disable-payments="true"
-          strategy="lazyOnload"
-        />
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`}
-          strategy="lazyOnload"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
+            function gtag(){window.dataLayer.push(arguments);}
+            window.gtag = gtag;
             gtag('js', new Date());
             gtag('config', '${GOOGLE_ANALYTICS_ID}');
+            (function() {
+              var loaded = false;
+              function loadAnalytics() {
+                if (loaded) return;
+                loaded = true;
+                var ga = document.createElement('script');
+                ga.async = true;
+                ga.src = 'https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}';
+                document.head.appendChild(ga);
+                var df = document.createElement('script');
+                df.defer = true;
+                df.setAttribute('data-website-id', 'dfid_WIXXIARdwVFPbyM6Mib8P');
+                df.setAttribute('data-domain', '100questionsai.com');
+                df.setAttribute('data-disable-payments', 'true');
+                df.src = 'https://datafa.st/js/script.js';
+                document.head.appendChild(df);
+              }
+              ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(ev) {
+                window.addEventListener(ev, loadAnalytics, { once: true, passive: true });
+              });
+            })();
           `}
         </Script>
       </head>

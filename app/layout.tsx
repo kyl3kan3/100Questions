@@ -47,7 +47,10 @@ export const metadata: Metadata = {
   creator: EDITORIAL_AUTHOR.name,
   publisher: "100 Questions",
   category: "technology",
-  alternates: { canonical: canonicalUrl() },
+  alternates: {
+    canonical: canonicalUrl(),
+    types: { "text/markdown": `${SITE_URL}/index.md` },
+  },
   formatDetection: { email: false, address: false, telephone: false },
   icons: {
     icon: [

@@ -54,6 +54,11 @@ export function buildSiteStructuredData() {
         url: homeUrl,
         description:
           "Measure brand visibility, citations, competitor share of voice, and coverage across web-grounded AI answers.",
+        dateModified: "2026-12-02",
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "main p:first-of-type"],
+        },
         publisher: { "@id": `${homeUrl}#organization` },
         inLanguage: "en-US",
       },

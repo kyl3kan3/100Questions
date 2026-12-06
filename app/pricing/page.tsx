@@ -15,6 +15,7 @@ import {
   CREDIT_VALIDITY_MONTHS,
   formatPackagePrice,
 } from "@/lib/billing/packages";
+import { buildFaqPageNode } from "@/lib/faq-schema";
 import { buildHomeProductStructuredData } from "@/lib/home-structured-data";
 import { BENCHMARK_RETENTION_DAYS } from "@/lib/product-facts";
 import {
@@ -30,7 +31,7 @@ import {
 } from "@/lib/site";
 
 const pageUrl = absoluteUrl("/pricing");
-const reviewedAt = "2026-08-28";
+const reviewedAt = "2026-12-06";
 
 export const metadata: Metadata = {
   title: "AI Visibility Benchmark Pricing",
@@ -62,6 +63,11 @@ const included = [
 ] as const;
 
 const pricingFaqs = [
+  {
+    question: "Why is it called 100 Questions if each benchmark asks 25 questions?",
+    answer:
+      "Each credit asks the exact same 25 frozen buyer questions (20 discovery + 5 diagnostic) across all four web-grounded AI providers—OpenAI, Claude, Gemini, and Grok—producing 100 total AI checks (25 questions × 4 providers) per run.",
+  },
   {
     question: "What does one benchmark credit include?",
     answer:
@@ -107,6 +113,10 @@ export default function PricingPage() {
           { "@type": "ListItem", position: 2, name: "Pricing", item: pageUrl },
         ],
       },
+      buildFaqPageNode(pageUrl, pricingFaqs, {
+        id: `${pageUrl}#faq`,
+        name: "100 Questions pricing FAQ",
+      }),
     ],
   };
 
@@ -209,6 +219,38 @@ export default function PricingPage() {
             <p className="mt-6 text-sm leading-6 text-zinc-400">
               The introductory price is available once per customer. Credits remain valid for {CREDIT_VALIDITY_MONTHS} months. Stripe confirms applicable taxes before payment.
             </p>
+            <div className="mt-8 rounded-[22px] border border-emerald-300/20 bg-emerald-300/[0.03] p-5">
+              <p className="text-sm leading-6 text-zinc-200">
+                <strong className="text-white">Quick answer:</strong> Your first AI visibility benchmark is a one-time <strong>$9</strong> purchase. Follow-on prepaid packs cost <strong>$15</strong> for 1 run, <strong>$39</strong> for 3 runs ($13/run), or <strong>$99</strong> for 10 runs ($9.90/run) with no recurring subscription. Every credit runs the same 25 frozen questions across 4 AI providers (OpenAI, Claude, Gemini, Grok) for <strong>100 total AI checks</strong>.
+              </p>
+            </div>
+            <div className="mt-6 overflow-x-auto rounded-[22px] border border-white/[0.08] bg-[#0b0e0c]">
+              <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+                <caption className="sr-only">Comparison of 100 Questions prepaid AI visibility benchmark packages</caption>
+                <thead className="border-b border-white/[0.08] text-xs uppercase tracking-[0.12em] text-zinc-400">
+                  <tr>
+                    <th scope="col" className="p-4">Package</th>
+                    <th scope="col" className="p-4">Credits</th>
+                    <th scope="col" className="p-4">Total Price</th>
+                    <th scope="col" className="p-4">Cost / Benchmark</th>
+                    <th scope="col" className="p-4">Planned AI Checks</th>
+                    <th scope="col" className="p-4">Best For</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06] text-zinc-300">
+                  {BILLING_PACKAGES.map((pkg) => (
+                    <tr key={pkg.id}>
+                      <th scope="row" className="p-4 font-semibold text-white">{pkg.name}</th>
+                      <td className="p-4 font-mono tabular-nums">{pkg.credits}</td>
+                      <td className="p-4 font-mono tabular-nums">{formatPackagePrice(pkg.priceCents)}</td>
+                      <td className="p-4 font-mono tabular-nums">{formatPackagePrice(Math.round(pkg.priceCents / pkg.credits))}</td>
+                      <td className="p-4">{pkg.credits * 100} ({pkg.credits * 25} questions × 4 models)</td>
+                      <td className="p-4 text-zinc-400">{pkg.description}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section className="grid gap-8 lg:grid-cols-[0.68fr_1.32fr]" aria-labelledby="included-heading">

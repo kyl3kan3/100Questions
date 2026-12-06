@@ -120,6 +120,18 @@ export function buildHomeStructuredData() {
         id: `${homeUrl}#faq`,
         name: "100 Questions product FAQ",
       }),
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${homeUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: homeUrl,
+          },
+        ],
+      },
     ],
   };
 }

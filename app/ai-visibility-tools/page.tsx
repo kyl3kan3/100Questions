@@ -22,6 +22,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { EDITORIAL_AUTHOR_ID } from "@/lib/editorial";
+import { buildFaqPageNode } from "@/lib/faq-schema";
 import { absoluteUrl, SITE_NAME, SOCIAL_IMAGE } from "@/lib/site";
 
 const pageUrl = absoluteUrl("/ai-visibility-tools");
@@ -287,6 +288,10 @@ export default function AiVisibilityToolsPage() {
           },
         ],
       },
+      buildFaqPageNode(pageUrl, faqs, {
+        id: `${pageUrl}#faq`,
+        name: "AI visibility tools FAQ",
+      }),
     ],
   };
 

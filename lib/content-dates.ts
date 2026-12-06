@@ -4,7 +4,7 @@ export const PUBLIC_PAGE_LAST_MODIFIED: Readonly<Record<string, string>> = {
   "/": "2026-08-28",
   "/about": "2026-10-15",
   "/resources": "2026-10-15",
-  "/pricing": "2026-08-28",
+  "/pricing": "2026-12-06",
   "/contact": "2026-08-10",
   "/support": "2026-08-15",
   "/privacy": "2026-08-10",

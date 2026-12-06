@@ -163,9 +163,10 @@ export default function MethodologyPage() {
               How the 100 Questions AI visibility benchmark works
             </h1>
             <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
-              Each run is a time-stamped, directional comparison. It freezes one
-              question set, asks it across four AI providers with web search, and
-              keeps coverage and metric denominators visible beside the results.
+              Each run is a time-stamped, directional comparison producing 100
+              total AI checks: the same 25 frozen questions queried across four
+              web-grounded AI providers (OpenAI, Claude, Gemini, and Grok), with
+              coverage and metric denominators kept visible beside every result.
             </p>
             <ContentByline
               publishedAt={SITE_UPDATED_AT}

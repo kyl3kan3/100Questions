@@ -18,7 +18,7 @@ export const API_CATALOG_CONTENT_TYPE =
 
 export const HOME_MARKDOWN = `# 100 Questions
 
-100 Questions is a source-backed AI visibility benchmark. It compares one frozen buyer-question set across web-grounded answers from OpenAI, Claude, Gemini, and Grok, then reports brand mentions, prominence, competitor share of voice, claimed-domain citations, and provider coverage.
+100 Questions is a source-backed AI visibility benchmark. Each run asks the same 25 frozen buyer questions across 4 web-grounded AI providers (OpenAI, Claude, Gemini, and Grok)—producing 100 planned AI checks in total—then reports brand mentions, prominence, competitor share of voice, claimed-domain citations, and provider coverage.
 
 ## Start here
 

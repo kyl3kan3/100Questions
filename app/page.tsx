@@ -257,10 +257,11 @@ export default function Home() {
               A defensible answer to “are we visible?”
             </h2>
             <p className="mt-5 max-w-md text-pretty text-base leading-7 text-zinc-400">
-              The shared test uses 20 neutral discovery questions that avoid planting
-              your name in the prompt, plus 5 diagnostic questions that ask directly.
-              Each model receives the identical 25-question set, making the 100
-              planned provider answers a directional comparison.
+              Each run tests the same 25 benchmark questions across all four AI
+              providers (OpenAI, Claude, Gemini, and Grok), producing 100
+              planned AI checks in total: 20 neutral discovery questions that
+              never plant your name in the prompt, plus 5 diagnostic questions
+              that ask directly.
             </p>
             <Button asChild variant="link" className="mt-5">
               <Link href="/methodology">See definitions, eligibility, and limitations</Link>

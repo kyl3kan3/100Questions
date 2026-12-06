@@ -19,7 +19,7 @@ const PUBLIC_PAGE_SUMMARIES: Record<PublicMarketingPath, PageSummary> = {
   "/": {
     title: "100 Questions",
     summary:
-      "A source-backed AI visibility benchmark that compares one frozen buyer-question set across web-grounded answers from OpenAI, Claude, Gemini, and Grok.",
+      "A source-backed AI visibility benchmark that asks 25 frozen buyer questions across OpenAI, Claude, Gemini, and Grok—producing 100 planned AI checks per run.",
   },
   "/about": {
     title: "About 100 Questions",
@@ -35,7 +35,7 @@ const PUBLIC_PAGE_SUMMARIES: Record<PublicMarketingPath, PageSummary> = {
     title: "AI Visibility Benchmark Pricing",
     summary:
       "Prepaid pricing for one, three, or ten source-backed AI visibility benchmarks, with no subscription or seat fees.",
-    lastReviewed: "2026-08-28",
+    lastReviewed: "2026-12-06",
   },
   "/contact": {
     title: "Contact 100 Questions",

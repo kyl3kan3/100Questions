@@ -1,6 +1,6 @@
 # 100 Questions
 
-> 100 Questions is a prepaid, source-backed AI visibility benchmark. It sends one frozen 25-question set across OpenAI, Anthropic, Google, and xAI, then reports mentions, prominence, competitor share of voice, claimed-domain citations, provider coverage, and evidence-linked actions.
+> 100 Questions is a prepaid, source-backed AI visibility benchmark. Each run asks the same 25 frozen buyer questions across 4 AI providers (OpenAI, Anthropic/Claude, Google/Gemini, and xAI/Grok), producing 100 planned AI checks in total (25 × 4), then reports mentions, prominence, competitor share of voice, claimed-domain citations, provider coverage, and evidence-linked actions.
 
 - [Canonical site](https://100questionsai.com/)
 - [Pricing](https://100questionsai.com/pricing)

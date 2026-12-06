@@ -4,12 +4,16 @@
   "parentOrganization": "https://decent4.com/",
   "url": "https://100questionsai.com/",
   "category": "AI Visibility Benchmark & Citation Audit",
+  "benchmarkStructure": "25 frozen buyer questions (20 neutral discovery + 5 diagnostic) queried across 4 web-grounded AI providers (OpenAI, Claude, Gemini, Grok) = 100 planned AI checks per run",
   "pricing": [
-    { "plan": "First Benchmark Run", "priceUsd": 9, "billing": "one-time" }
+    { "plan": "First Benchmark Run (Introductory)", "priceUsd": 9, "credits": 1, "billing": "one-time" },
+    { "plan": "One Benchmark Run", "priceUsd": 15, "credits": 1, "billing": "one-time" },
+    { "plan": "Three Benchmark Runs", "priceUsd": 39, "credits": 3, "billing": "one-time" },
+    { "plan": "Ten Benchmark Runs", "priceUsd": 99, "credits": 10, "billing": "one-time" }
   ],
   "llmsTxt": "https://100questionsai.com/llms.txt",
   "llmsFullTxt": "https://100questionsai.com/llms-full.txt",
   "mcpServerCard": "https://100questionsai.com/.well-known/mcp/server-card.json",
   "openApi": "https://100questionsai.com/openapi.json",
-  "lastVerified": "2026-11-30"
+  "lastVerified": "2026-12-06"
 }

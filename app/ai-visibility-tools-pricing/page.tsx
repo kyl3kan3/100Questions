@@ -12,7 +12,7 @@ import { absoluteUrl, SITE_NAME, SOCIAL_IMAGE } from "@/lib/site";
 
 const pageUrl = absoluteUrl("/ai-visibility-tools-pricing");
 const publishedAt = "2026-09-02T00:00:00.000Z";
-const reviewedAt = "2026-09-02T00:00:00.000Z";
+const reviewedAt = "2026-12-13T00:00:00.000Z";
 
 export const metadata: Metadata = {
   title: "What AI Visibility Tools Cost in 2026",
@@ -180,23 +180,20 @@ export default function AiVisibilityToolsPricingPage() {
                 variant="outline"
                 className="mt-8 border-emerald-300/25 text-emerald-200"
               >
-                Sourced pricing · reviewed September 2, 2026
+                $9 prepaid audit vs. $29–$1,000+/mo trackers · updated December 13, 2026
               </Badge>
               <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
                 What AI visibility tools cost in 2026
               </h1>
               <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
-                This page lists published prices for five common AI visibility
-                products: a prepaid audit, three monitoring subscriptions, and one
-                action-oriented platform. Enterprise tiers and add-ons are marked
-                when they are not published on the vendor pages reviewed here.
+                Direct answer: A frozen cross-model AI visibility audit costs $9 once with 100 Questions (OpenAI, Claude, Gemini, and Grok; no subscription), while recurring daily monitoring subscriptions start around $29/month (Otterly Lite) and scale to $95–$495+/month or custom enterprise contracts. This page lists published prices across five options—vendor pages checked September 2, 2026; 100 Questions packages verified December 13, 2026.
               </p>
               <ContentByline
                 publishedAt={publishedAt}
                 publishedLabel="September 2, 2026"
                 modifiedAt={reviewedAt}
-                modifiedLabel="September 2, 2026"
-                note="First-party vendor pricing pages reviewed"
+                modifiedLabel="December 13, 2026"
+                note="First-party vendor pricing pages (Sept 2, 2026) & 100 Questions packages (Dec 13, 2026)"
               />
             </div>
           </header>

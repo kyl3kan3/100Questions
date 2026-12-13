@@ -73,13 +73,10 @@ export const metadata: Metadata = {
     ...(process.env.GOOGLE_SITE_VERIFICATION
       ? { google: process.env.GOOGLE_SITE_VERIFICATION }
       : {}),
-    ...(process.env.BING_SITE_VERIFICATION
-      ? {
-          other: {
-            "msvalidate.01": process.env.BING_SITE_VERIFICATION,
-          },
-        }
-      : {}),
+    other: {
+      "msvalidate.01":
+        process.env.BING_SITE_VERIFICATION || "CA398CE409398BBC9E34A4E8A1C0FB36",
+    },
   },
   robots: {
     index: INDEXABLE_DEPLOYMENT,
@@ -154,6 +151,13 @@ export default function RootLayout({
                 df.setAttribute('data-disable-payments', 'true');
                 df.src = 'https://datafa.st/js/script.js';
                 document.head.appendChild(df);
+                window.clarity = window.clarity || function () {
+                  (window.clarity.q = window.clarity.q || []).push(arguments);
+                };
+                var cl = document.createElement('script');
+                cl.async = true;
+                cl.src = 'https://www.clarity.ms/tag/zsk78s9icg';
+                document.head.appendChild(cl);
               }
               ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(ev) {
                 window.addEventListener(ev, loadAnalytics, { once: true, passive: true });

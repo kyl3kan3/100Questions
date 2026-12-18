@@ -1,8 +1,8 @@
-import { BILLING_PACKAGES, formatPackagePrice } from "./billing/packages";
+import { BILLING_PACKAGES, CREDIT_VALIDITY_MONTHS, formatPackagePrice, type BillingPackage } from "./billing/packages";
 
 export const PRODUCT_NAME = "100 Questions AI Visibility Benchmark";
 export const PRODUCT_SKU = "100Q-AI-VISIBILITY-BENCHMARK-V2";
-export const PRODUCT_UPDATED_AT = "2026-08-28T00:00:00.000Z";
+export const PRODUCT_UPDATED_AT = "2026-12-18T00:00:00.000Z";
 
 export const BENCHMARK_QUESTION_COUNT = 25;
 export const BENCHMARK_PROVIDER_COUNT = 4;
@@ -65,7 +65,7 @@ export const PRODUCT_FEATURES = [
   "Four web-grounded providers",
   "Competitor comparison",
   "Answer and citation evidence",
-  "Five prioritized actions",
+  "Up to five prioritized actions",
   "PDF and CSV exports",
 ] as const;
 
@@ -110,6 +110,21 @@ function packagePrice(id: (typeof BILLING_PACKAGES)[number]["id"]) {
   return formatPackagePrice(billingPackage.priceCents);
 }
 
+export function formatBenchmarkUnitPrice({ priceCents, credits }: BillingPackage) {
+  const dollars = priceCents / credits / 100;
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: Number.isInteger(dollars) ? 0 : 2,
+  }).format(dollars);
+}
+
+export const BENCHMARK_PRICING_SUMMARY =
+  `The ${packagePrice("intro")} introductory benchmark is available on your first purchase only. A later single benchmark costs ${packagePrice("single")}. Packs cost ${packagePrice("three")} for three or ${packagePrice("ten")} for ten. Credits last ${CREDIT_VALIDITY_MONTHS} months. There is no subscription. Stripe shows applicable taxes before payment.`;
+
+export const BENCHMARK_SCOPE =
+  "We send the same 25 questions to OpenAI, Claude, Gemini and Grok through their APIs for 100 planned answers. Twenty questions omit your brand and five name it directly. Consumer chat apps can return different answers.";
+
 export const PRODUCT_FAQS = [
   {
     id: "best-fit",
@@ -126,7 +141,13 @@ export const PRODUCT_FAQS = [
   {
     id: "product-pricing",
     question: "How much does a 100 Questions benchmark cost?",
-    answer: `The first benchmark costs ${packagePrice("intro")}. After that, one benchmark costs ${packagePrice("single")}, three cost ${packagePrice("three")}, and ten cost ${packagePrice("ten")}. There is no subscription, credits remain valid for 12 months, and Stripe shows applicable taxes before payment.`,
+    answer: BENCHMARK_PRICING_SUMMARY,
+  },
+  {
+    id: "reading-a-score",
+    question: "What does a 25% discovery visibility score mean?",
+    answer:
+      "For example, if 72 of the 80 planned discovery answers qualify and 18 mention your brand, your score is 18 out of 72, or 25%. The other eight appear in the coverage report. The 20 planned answers to questions that name your brand stay out of this score. A mention can be incidental, so check the shortlist and citations in the [[/sample-report|sample report]].",
   },
   {
     id: "placement-guarantee",

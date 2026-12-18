@@ -18,8 +18,8 @@ const faqUrl = absoluteUrl("/faq");
 const FAQ_PUBLISHED_DATE = "2026-07-20";
 // Update this only when the FAQ questions or answers below materially change.
 const FAQ_LAST_MODIFIED = {
-  iso: "2026-08-07",
-  label: "August 7, 2026",
+  iso: "2026-12-18",
+  label: "December 18, 2026",
 } as const;
 
 export const metadata: Metadata = {

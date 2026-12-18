@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
+import { BENCHMARK_PRICING_SUMMARY, BENCHMARK_SCOPE } from "./product-facts";
 import { PUBLIC_MARKETING_PATHS } from "./seo";
 import {
   ALL_PUBLIC_MARKDOWN_PAGES,
@@ -33,6 +34,19 @@ describe("public Markdown editions", () => {
       );
       expect(publicMarkdownForMarkdownPath(page!.markdownPath)).toBe(page);
     }
+  });
+
+  it("keeps pricing and API limitations clear on both purchase paths", () => {
+    for (const path of ["/", "/pricing"]) {
+      const body = publicMarkdownForHtmlPath(path)?.markdown;
+      expect(body).toContain(BENCHMARK_PRICING_SUMMARY);
+      expect(body).toContain(BENCHMARK_SCOPE);
+      expect(body).toContain("first purchase only");
+      expect(body).toContain("100 planned answers");
+    }
+    expect(publicMarkdownForHtmlPath("/pricing")?.markdown).toContain(
+      "$99 total ($9.90 per benchmark)",
+    );
   });
 
   it("preserves the detailed Markdown edition for priority pages", () => {

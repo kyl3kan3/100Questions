@@ -7,6 +7,7 @@ import {
   BENCHMARK_PLANNED_ANSWER_COUNT,
   BENCHMARK_PROVIDER_FACTS,
   BENCHMARK_QUESTION_COUNT,
+  formatBenchmarkUnitPrice,
   PRODUCT_FAQS,
   PRODUCT_FEATURES,
   PRODUCT_LIMITATIONS,
@@ -14,6 +15,14 @@ import {
 } from "./product-facts";
 
 describe("public product facts", () => {
+  it("keeps the exact price per benchmark, including fractional dollars", () => {
+    expect(
+      Object.fromEntries(
+        BILLING_PACKAGES.map((pkg) => [pkg.id, formatBenchmarkUnitPrice(pkg)]),
+      ),
+    ).toEqual({ intro: "$9", single: "$15", three: "$13", ten: "$9.90" });
+  });
+
   it("derives the public pricing answer from every billing package", () => {
     const pricingAnswer = PRODUCT_FAQS.find(
       ({ id }) => id === "product-pricing",

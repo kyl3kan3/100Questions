@@ -1,10 +1,10 @@
 // Include a route only after its visible content has been materially reviewed.
 // Omitting a date is more accurate than assigning one blanket site-wide value.
 export const PUBLIC_PAGE_LAST_MODIFIED: Readonly<Record<string, string>> = {
-  "/": "2026-08-28",
+  "/": "2026-12-18",
   "/about": "2026-10-15",
   "/resources": "2026-10-15",
-  "/pricing": "2026-12-06",
+  "/pricing": "2026-12-18",
   "/contact": "2026-08-10",
   "/support": "2026-08-15",
   "/privacy": "2026-08-10",
@@ -49,7 +49,7 @@ export const PUBLIC_PAGE_LAST_MODIFIED: Readonly<Record<string, string>> = {
   "/ai-visibility-tools-pricing": "2026-09-02",
   "/for-agencies": "2026-08-20",
   "/methodology": "2026-08-16",
-  "/faq": "2026-08-16",
+  "/faq": "2026-12-18",
   "/sample-report": "2026-08-16",
   "/sitemap": "2026-10-31",
 };

@@ -17,8 +17,12 @@ import {
 } from "@/lib/billing/packages";
 import { buildFaqPageNode } from "@/lib/faq-schema";
 import { buildHomeProductStructuredData } from "@/lib/home-structured-data";
-import { BENCHMARK_RETENTION_DAYS } from "@/lib/product-facts";
 import {
+  BENCHMARK_PLANNED_ANSWER_COUNT,
+  BENCHMARK_RETENTION_DAYS,
+  BENCHMARK_PRICING_SUMMARY,
+  BENCHMARK_SCOPE,
+  formatBenchmarkUnitPrice,
   PRODUCT_BEST_FITS,
   PRODUCT_FEATURES,
   PRODUCT_LIMITATIONS,
@@ -31,7 +35,7 @@ import {
 } from "@/lib/site";
 
 const pageUrl = absoluteUrl("/pricing");
-const reviewedAt = "2026-12-06";
+const reviewedAt = "2026-12-18";
 
 export const metadata: Metadata = {
   title: "AI Visibility Benchmark Pricing",
@@ -65,18 +69,16 @@ const included = [
 const pricingFaqs = [
   {
     question: "Why is it called 100 Questions if each benchmark asks 25 questions?",
-    answer:
-      "Each credit asks the exact same 25 frozen buyer questions (20 discovery + 5 diagnostic) across all four web-grounded AI providers—OpenAI, Claude, Gemini, and Grok—producing 100 total AI checks (25 questions × 4 providers) per run.",
+    answer: BENCHMARK_SCOPE,
   },
   {
     question: "What does one benchmark credit include?",
     answer:
-      "One credit runs one complete benchmark: 25 frozen buyer questions across four web-grounded providers, producing 100 planned answers with metrics, competitor and citation evidence, five prioritized actions, and PDF and CSV exports.",
+      "One credit buys one benchmark with competitor comparisons, answer and citation evidence, up to five prioritized actions and PDF and CSV exports. Only successful answers with web sources qualify for scoring. The report shows how many qualified.",
   },
   {
-    question: "Is the $9 price a subscription?",
-    answer:
-      "No. The $9 introductory price is a one-time first purchase. Later purchases are prepaid credits: $15 for one, $39 for three, or $99 for ten. There are no recurring seat or provider fees.",
+    question: "Who qualifies for the introductory price and what does a rerun cost?",
+    answer: BENCHMARK_PRICING_SUMMARY,
   },
   {
     question: "When do credits expire?",
@@ -141,9 +143,8 @@ export default function PricingPage() {
               <strong className="font-semibold text-white">AI visibility benchmark</strong>.
             </h1>
             <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
-              Start with a complete{" "}
-              <strong className="font-semibold text-zinc-200">$9 prepaid benchmark</strong>.
-              Buy more only when you need a fresh baseline, a post-implementation rerun, or additional client capacity. Compare{" "}
+              Get your <strong className="font-semibold text-zinc-200">first benchmark for $9</strong>.
+              Later single runs cost $15. Buy a pack if you plan to test again or cover multiple clients. Compare{" "}
               <Link className="text-emerald-300 underline underline-offset-4" href="/ai-visibility-tools-pricing">
                 other vendors&apos; published AI visibility prices
               </Link>
@@ -183,7 +184,7 @@ export default function PricingPage() {
                     <CardHeader>
                       <div className="flex items-center justify-between gap-3">
                         <CardTitle>{billingPackage.name}</CardTitle>
-                        {featured ? <Badge variant="success">Best value</Badge> : null}
+                        {featured ? <Badge variant="success">For retesting</Badge> : null}
                       </div>
                       <p className="pt-3 text-4xl font-semibold tracking-[-0.05em] text-white">
                         {formatPackagePrice(billingPackage.priceCents)}
@@ -221,7 +222,8 @@ export default function PricingPage() {
             </p>
             <div className="mt-8 rounded-[22px] border border-emerald-300/20 bg-emerald-300/[0.03] p-5">
               <p className="text-sm leading-6 text-zinc-200">
-                <strong className="text-white">Quick answer:</strong> Your first AI visibility benchmark is a one-time <strong>$9</strong> purchase. Follow-on prepaid packs cost <strong>$15</strong> for 1 run, <strong>$39</strong> for 3 runs ($13/run), or <strong>$99</strong> for 10 runs ($9.90/run) with no recurring subscription. Every credit runs the same 25 frozen questions across 4 AI providers (OpenAI, Claude, Gemini, Grok) for <strong>100 total AI checks</strong>.
+                <strong className="text-white">What one credit measures. </strong>
+                {BENCHMARK_SCOPE}
               </p>
             </div>
             <div className="mt-6 overflow-x-auto rounded-[22px] border border-white/[0.08] bg-[#0b0e0c]">
@@ -243,8 +245,8 @@ export default function PricingPage() {
                       <th scope="row" className="p-4 font-semibold text-white">{pkg.name}</th>
                       <td className="p-4 font-mono tabular-nums">{pkg.credits}</td>
                       <td className="p-4 font-mono tabular-nums">{formatPackagePrice(pkg.priceCents)}</td>
-                      <td className="p-4 font-mono tabular-nums">{formatPackagePrice(Math.round(pkg.priceCents / pkg.credits))}</td>
-                      <td className="p-4">{pkg.credits * 100} ({pkg.credits * 25} questions × 4 models)</td>
+                      <td className="p-4 font-mono tabular-nums">{formatBenchmarkUnitPrice(pkg)}</td>
+                      <td className="p-4">{pkg.credits * BENCHMARK_PLANNED_ANSWER_COUNT} ({pkg.credits} {pkg.credits === 1 ? "run" : "runs"} × {BENCHMARK_PLANNED_ANSWER_COUNT})</td>
                       <td className="p-4 text-zinc-400">{pkg.description}</td>
                     </tr>
                   ))}
@@ -342,7 +344,7 @@ export default function PricingPage() {
           <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em]">Start with one complete $9 benchmark.</h2>
+                <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em]">Get your first benchmark for $9.</h2>
                 <p className="mt-3 max-w-2xl leading-7 text-zinc-800">Review the evidence, export the report, and decide whether a later rerun is worth buying.</p>
               </div>
               <div>

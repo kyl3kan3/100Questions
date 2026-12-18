@@ -99,12 +99,12 @@ export default function Home() {
             buyers ask.
           </h1>
           <p className="mt-7 max-w-xl text-pretty text-lg leading-8 text-zinc-400 sm:text-xl">
-            100 Questions runs a prepaid AI visibility benchmark: missed buyer
-            questions, competitors shown instead, sources models trust, and five
-            evidence-backed actions, with no subscription.
+            Compare how four AI providers answer the same 25 buyer questions
+            through their APIs. See which competitors come up, which sources
+            the answers cite and what to improve. No subscription.
           </p>
           <div className="mt-9">
-            <MarketingCheckoutButton label="Run an audit — $9" />
+            <MarketingCheckoutButton label="Run my first audit — $9" />
             <p className="mt-3 text-base leading-7 text-zinc-400">
               {ANSWER_EVIDENCE_RETENTION_SENTENCE}
             </p>
@@ -198,9 +198,9 @@ export default function Home() {
             ))}
           </ol>
           <p className="mt-4 text-base leading-7 text-zinc-400">
-            20 questions are built from your category, market, and locale and
-            never name your brand, aliases, or domain; 5 name you directly;
-            competitors are optional, chosen by you, and frozen with the run.
+            Of the 25 questions, 20 describe your market without naming your
+            brand. The other five ask about you directly. You can include
+            competitors to compare against your brand.
           </p>
         </div>
       </section>
@@ -257,11 +257,10 @@ export default function Home() {
               A defensible answer to “are we visible?”
             </h2>
             <p className="mt-5 max-w-md text-pretty text-base leading-7 text-zinc-400">
-              Each run tests the same 25 benchmark questions across all four AI
-              providers (OpenAI, Claude, Gemini, and Grok), producing 100
-              planned AI checks in total: 20 neutral discovery questions that
-              never plant your name in the prompt, plus 5 diagnostic questions
-              that ask directly.
+              Four providers each receive 25 questions for 100 planned answers.
+              Only successful answers with web sources qualify for scoring.
+              We show how many qualified so you can judge the coverage.
+              Results may differ from what someone sees in a personal chat.
             </p>
             <Button asChild variant="link" className="mt-5">
               <Link href="/methodology">See definitions, eligibility, and limitations</Link>
@@ -433,7 +432,7 @@ export default function Home() {
                 <CardHeader>
                   <div className="flex items-center justify-between gap-3">
                     <CardTitle>{billingPackage.name}</CardTitle>
-                    {billingPackage.id === "three" ? <Badge variant="success">Best value</Badge> : null}
+                    {billingPackage.id === "three" ? <Badge variant="success">For retesting</Badge> : null}
                   </div>
                   <p className="pt-3 text-4xl font-semibold tracking-[-0.05em] text-white">
                     {formatPackagePrice(billingPackage.priceCents)}
@@ -471,7 +470,7 @@ export default function Home() {
             ))}
           </div>
           <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-5 text-zinc-400">
-            Introductory price is limited to the first purchase. Credits are valid for 12 months. Normal single-benchmark price after the introductory purchase is $15. Taxes may apply.
+            Introductory price is limited to the first purchase. Credits are valid for 12 months. A later single benchmark costs $15. Taxes may apply.
           </p>
           <p className="mt-5 text-center text-sm">
             <Link className="font-semibold text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200" href="/pricing">

@@ -78,7 +78,7 @@ describe("public SEO metadata", () => {
         ({ url }) => url === "https://100questionsai.com",
       ),
     ).toMatchObject({
-      lastModified: new Date("2026-08-28T00:00:00.000Z"),
+      lastModified: new Date("2026-12-18T00:00:00.000Z"),
       images: ["https://100questionsai.com/sample-report-preview.png"],
     });
     expect(

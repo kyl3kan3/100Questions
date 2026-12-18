@@ -10,6 +10,12 @@
 - [Sample report](https://100questionsai.com/sample-report)
 - [Full product and methodology reference](https://100questionsai.com/llms-full.txt)
 
+## Buying a benchmark
+
+The first-purchase price is $9. A later single benchmark costs $15. Packs cost $39 for three or $99 for ten. Credits last 12 months with no subscription. Export the evidence within 30 days of completing a benchmark.
+
+Each provider API receives 20 discovery questions without your brand and 5 diagnostic questions that name it. Consumer apps may answer differently. Only successful responses with web sources qualify for scoring. The free site checker measures technical readiness separately.
+
 ## Substantive Markdown editions
 
 - [Homepage](https://100questionsai.com/index.md)

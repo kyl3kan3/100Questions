@@ -25,7 +25,7 @@ export function buildHomeProductStructuredData() {
     image: PRODUCT_IMAGE,
     sku: PRODUCT_SKU,
     description:
-      `A prepaid, source-backed AI visibility audit with one ${BENCHMARK_QUESTION_COUNT}-question set, ${BENCHMARK_PROVIDER_FACTS.length} model providers, and a prioritized action plan.`,
+      `A prepaid AI visibility audit using ${BENCHMARK_QUESTION_COUNT} buyer questions across ${BENCHMARK_PROVIDER_FACTS.length} provider APIs. Compare mentions, citations and competitors across ${BENCHMARK_PLANNED_ANSWER_COUNT} planned answers.`,
     brand: { "@id": `${homeUrl}#brand` },
     provider: { "@id": `${homeUrl}#organization` },
     category: "AI visibility analytics",

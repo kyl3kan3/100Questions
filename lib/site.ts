@@ -9,7 +9,7 @@ export const SITE_DESCRIPTION =
   "Prepaid, source-backed AI visibility benchmarks across OpenAI, Claude, Gemini, and Grok—see where AI overlooks your brand and what to fix.";
 /** Homepage meta, Open Graph, and Twitter description (layout default stays SITE_DESCRIPTION). */
 export const HOMEPAGE_META_DESCRIPTION =
-  "Prepaid, source-backed AI visibility benchmarks across OpenAI, Claude, Gemini, and Grok. The introductory first benchmark is $9.";
+  "Check brand mentions and citations across OpenAI, Claude, Gemini and Grok APIs. Get 100 planned answers for $9 on your first purchase. No subscription.";
 export const SITE_UPDATED_AT = "2026-07-24T00:00:00.000Z";
 // X's card crawler is unreliable with query-stringed image URLs and RGBA
 // PNGs, so the card is a flattened RGB PNG versioned via the filename only.

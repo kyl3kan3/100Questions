@@ -162,7 +162,7 @@ export function BillingActions({
                     <p className="text-sm font-semibold text-zinc-100">{billingPackage.name}</p>
                     <p className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-white">{billingPackage.price}</p>
                   </div>
-                  {recommended ? <Badge variant="success">Best value</Badge> : null}
+                  {recommended ? <Badge variant="success">For retesting</Badge> : null}
                 </div>
                 <p className="mt-3 min-h-10 text-xs leading-5 text-zinc-400">{billingPackage.description}</p>
                 <p className="mt-3 flex items-center gap-2 text-xs text-zinc-300">

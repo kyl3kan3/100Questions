@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 
+import { BENCHMARK_PRICING_SUMMARY, BENCHMARK_SCOPE } from "./product-facts";
 import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
 
 export const AGENT_DISCOVERY_LINK_HEADER = [
@@ -18,7 +19,13 @@ export const API_CATALOG_CONTENT_TYPE =
 
 export const HOME_MARKDOWN = `# 100 Questions
 
-100 Questions is a source-backed AI visibility benchmark. Each run asks the same 25 frozen buyer questions across 4 web-grounded AI providers (OpenAI, Claude, Gemini, and Grok)—producing 100 planned AI checks in total—then reports brand mentions, prominence, competitor share of voice, claimed-domain citations, and provider coverage.
+100 Questions measures brand mentions, prominence, competitor share of voice, claimed-domain citations and provider coverage. ${BENCHMARK_SCOPE}
+
+## Benchmark pricing
+
+${BENCHMARK_PRICING_SUMMARY}
+
+[Compare packages](${absoluteUrl("/pricing")}) or [review the sample report](${absoluteUrl("/sample-report")}).
 
 ## Start here
 
@@ -26,7 +33,6 @@ export const HOME_MARKDOWN = `# 100 Questions
 - [Use the free AI visibility checker](${absoluteUrl("/ai-visibility-checker")})
 - [Browse the resource library](${absoluteUrl("/resources")})
 - [Read the methodology](${absoluteUrl("/methodology")})
-- [View a sample report](${absoluteUrl("/sample-report")})
 - [Explore the 2026 AI Visibility Index](${absoluteUrl("/ai-visibility-index")})
 
 ## Company and policies

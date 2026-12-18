@@ -1,3 +1,6 @@
+import { BILLING_PACKAGES, formatPackagePrice } from "./billing/packages";
+import { BENCHMARK_PRICING_SUMMARY, BENCHMARK_SCOPE, BENCHMARK_RETENTION_DAYS, formatBenchmarkUnitPrice } from "./product-facts";
+import { PUBLIC_PAGE_LAST_MODIFIED } from "./content-dates";
 import { NON_HTML_NOINDEX_HEADER } from "./non-html-crawler-headers";
 import { PARENT_ORGANIZATION_STRUCTURED_DATA } from "./site-structured-data";
 import { absoluteUrl, SITE_NAME, SOCIAL_IMAGE_ALT, SOCIAL_IMAGE_URL } from "./site";
@@ -28,7 +31,7 @@ function markdownDocument({
     "",
     "Canonical HTML: " + absoluteUrl(htmlPath),
     "Publisher: " + SITE_NAME,
-    "Last reviewed: 2026-08-28",
+    `Last reviewed: ${htmlPath === "/pricing" ? PUBLIC_PAGE_LAST_MODIFIED[htmlPath] : "2026-08-28"}`,
     "",
     ...sections,
     "",
@@ -214,20 +217,19 @@ export const MACHINE_MARKDOWN_PAGES: MachineMarkdownPage[] = [
       sections: [
         "## Packages",
         "",
-        "- First benchmark: $9 for one credit",
-        "- Single benchmark: $15 for one credit",
-        "- Three benchmarks: $39 total",
-        "- Ten benchmarks: $99 total",
+        BENCHMARK_PRICING_SUMMARY,
         "",
-        "Credits remain valid for 12 months. Stripe shows the final amount and applicable taxes before payment.",
+        ...BILLING_PACKAGES.map((pkg) =>
+          `- ${pkg.name}: ${formatPackagePrice(pkg.priceCents)} total (${formatBenchmarkUnitPrice(pkg)} per benchmark)`,
+        ),
         "",
         "## Included with each benchmark",
         "",
-        "- One frozen set of 25 buyer questions",
-        "- The same questions sent to OpenAI, Claude, Gemini, and Grok",
-        "- 100 planned web-grounded answers",
+        BENCHMARK_SCOPE,
+        "",
+        "- Only successful answers with web sources qualify for scoring. Missing answers remain visible in coverage.",
         "- Brand mentions, prominence, competitor share of voice, claimed-domain citations, and coverage",
-        "- Inspectable answer and source evidence",
+        `- Inspectable answer and source evidence for ${BENCHMARK_RETENTION_DAYS} days after completion`,
         "- Up to five prioritized actions plus PDF and CSV exports",
         "",
         "This is a point-in-time benchmark, not continuous monitoring. It does not currently test Perplexity or reproduce consumer chat interfaces.",

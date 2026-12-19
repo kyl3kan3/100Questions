@@ -20,10 +20,10 @@ export function ContentByline({
   note,
 }: ContentBylineProps) {
   return (
-    <div className="mt-5 flex max-w-3xl flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-5 text-zinc-400">
+    <div className="mt-5 flex max-w-3xl flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-5 text-muted">
       <span>
         By{" "}
-        <Link className="text-zinc-300 hover:text-emerald-200" href={EDITORIAL_AUTHOR.profilePath}>
+        <Link className="text-slate-700 hover:text-blue-800" href={EDITORIAL_AUTHOR.profilePath}>
           {EDITORIAL_AUTHOR.name}, {EDITORIAL_AUTHOR.role.toLowerCase()}
         </Link>
       </span>

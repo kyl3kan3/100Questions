@@ -1,41 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #070908;
-  --foreground: #f4f4f5;
-  --muted: #a1a1aa;
-  --hairline: rgba(255, 255, 255, 0.09);
+@theme {
+  --color-background: #f8fafc;
+  --color-ink: #101821;
+  --color-muted: #546273;
+  --color-line: #dfe5eb;
+  --color-accent: #205dc6;
+  --color-tint: #e8f2ff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-foreground: var(--color-ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-display-serif), Georgia, serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-  text-rendering: optimizeLegibility;
-}
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
 
-* {
-  border-color: var(--hairline);
-}
+  * {
+    border-color: var(--color-line);
+  }
 
-::selection {
-  background: rgba(110, 231, 183, 0.28);
-  color: #ffffff;
-}
+  ::selection {
+    background: #b6dcff;
+    color: var(--color-ink);
+  }
 
-a,
-button,
-input,
-textarea,
-select {
-  -webkit-tap-highlight-color: transparent;
+  a, button, summary, input, textarea, select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:enabled, summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
 }
 
 .page-shell {
@@ -44,7 +53,7 @@ select {
 }
 
 .eyebrow {
-  color: #6ee7b7;
+  color: var(--color-accent);
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.6875rem;
   font-weight: 600;

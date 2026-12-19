@@ -286,32 +286,32 @@ export default function AnswerEngineOptimizationToolsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">
+                <span className="text-slate-700">
                   Answer engine optimization tools
                 </span>
               </nav>
               <Badge
                 variant="outline"
-                className="mt-8 border-emerald-300/25 text-emerald-200"
+                className="mt-8 border-accent/20 text-accent"
               >
                 AEO tools comparison
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 Six answer engine optimization tools, compared by the job they
                 actually do
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 AEO software spans technical SEO, prompt monitoring, citation
                 research, enterprise workflows, and controlled benchmarks.
                 Choose the measurement model before comparing feature lists.
@@ -330,11 +330,11 @@ export default function AnswerEngineOptimizationToolsPage() {
             <section aria-labelledby="aeo-checking-tool-heading">
               <h2
                 id="aeo-checking-tool-heading"
-                className="max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 What is an AEO checking tool?
               </h2>
-              <p className="mt-4 max-w-3xl text-pretty leading-7 text-zinc-400">
+              <p className="mt-4 max-w-3xl text-pretty leading-7 text-muted">
                 An AEO checking tool tests whether answer engines mention, cite,
                 or skip your brand by running buyer questions and recording the
                 answers. Some tools only check the site signals those engines
@@ -354,12 +354,12 @@ export default function AnswerEngineOptimizationToolsPage() {
                 <p className="eyebrow">How this comparison was produced</p>
                 <h2
                   id="comparison-method-heading"
-                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
                 >
                   Documentation review, not a fabricated hands-on ranking
                 </h2>
               </div>
-              <div className="space-y-5 text-pretty text-sm leading-6 text-zinc-400">
+              <div className="space-y-5 text-pretty text-sm leading-6 text-muted">
                 <p>
                   100 Questions publishes this page and has direct product
                   evidence only for its own benchmark. Competitor descriptions
@@ -371,7 +371,7 @@ export default function AnswerEngineOptimizationToolsPage() {
                   {selectionCriteria.map((criterion) => (
                     <li className="flex gap-3" key={criterion}>
                       <CheckCircle2
-                        className="mt-0.5 size-4 shrink-0 text-emerald-300"
+                        className="mt-0.5 size-4 shrink-0 text-accent"
                         aria-hidden="true"
                       />
                       <span>{criterion}</span>
@@ -385,18 +385,18 @@ export default function AnswerEngineOptimizationToolsPage() {
               <p className="eyebrow">At-a-glance matrix</p>
               <h2
                 id="matrix-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Compare workflow before comparing features
               </h2>
-              <p className="mt-4 max-w-3xl text-pretty leading-7 text-zinc-400">
+              <p className="mt-4 max-w-3xl text-pretty leading-7 text-muted">
                 These categories summarize the documented measurement model.
                 Confirm current provider coverage, limits, pricing, and evidence
                 access directly with each vendor before purchasing.
               </p>
-              <div className="mt-8 overflow-x-auto rounded-[22px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+              <div className="mt-8 overflow-x-auto rounded-[22px] inset-ring inset-ring-line">
                 <table className="w-full min-w-[820px] border-collapse text-left text-sm">
-                  <thead className="bg-white/[0.045] text-xs uppercase tracking-[0.1em] text-zinc-400">
+                  <thead className="bg-background text-xs uppercase tracking-[0.1em] text-muted">
                     <tr>
                       <th className="px-5 py-4 font-semibold">Tool</th>
                       <th className="px-5 py-4 font-semibold">Primary workflow</th>
@@ -404,17 +404,17 @@ export default function AnswerEngineOptimizationToolsPage() {
                       <th className="px-5 py-4 font-semibold">Documented evidence</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.07] bg-[#0b0e0c] text-zinc-300">
+                  <tbody className="divide-y divide-line bg-white text-slate-700">
                     {comparisonRows.map((row) => (
                       <tr key={row.name}>
-                        <th className="px-5 py-5 font-semibold text-white">
+                        <th className="px-5 py-5 font-semibold text-ink">
                           {row.name}
                         </th>
                         <td className="px-5 py-5 leading-6">{row.workflow}</td>
-                        <td className="px-5 py-5 leading-6 text-zinc-400">
+                        <td className="px-5 py-5 leading-6 text-muted">
                           {row.cadence}
                         </td>
-                        <td className="px-5 py-5 leading-6 text-zinc-400">
+                        <td className="px-5 py-5 leading-6 text-muted">
                           {row.evidence}
                         </td>
                       </tr>
@@ -428,7 +428,7 @@ export default function AnswerEngineOptimizationToolsPage() {
               <p className="eyebrow">The comparison</p>
               <h2
                 id="tools-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Best AEO checking tools
               </h2>
@@ -436,39 +436,39 @@ export default function AnswerEngineOptimizationToolsPage() {
                 {tools.map((tool) => (
                   <article
                     key={tool.name}
-                    className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-7"
+                    className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-7"
                   >
                     <div className="grid gap-5 lg:grid-cols-[0.5fr_1fr_1fr]">
                       <div>
-                        <span className="font-mono text-xs uppercase tracking-[0.1em] text-emerald-300">
+                        <span className="font-mono text-xs uppercase tracking-[0.1em] text-accent">
                           Documented workflow
                         </span>
-                        <h3 className="mt-3 text-xl font-semibold text-white">
+                        <h3 className="mt-3 text-xl font-semibold text-ink">
                           {tool.name}
                         </h3>
-                        <p className="mt-2 text-xs uppercase tracking-[0.11em] text-zinc-400">
+                        <p className="mt-2 text-xs uppercase tracking-[0.11em] text-muted">
                           {tool.category}
                         </p>
                       </div>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.11em] text-zinc-400">
+                        <p className="text-xs font-semibold uppercase tracking-[0.11em] text-muted">
                           Best for
                         </p>
-                        <p className="mt-2 text-pretty text-sm leading-6 text-zinc-300">
+                        <p className="mt-2 text-pretty text-sm leading-6 text-slate-700">
                           {tool.bestFor}
                         </p>
-                        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.11em] text-zinc-400">
+                        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.11em] text-muted">
                           Measurement
                         </p>
-                        <p className="mt-2 text-pretty text-sm leading-6 text-zinc-400">
+                        <p className="mt-2 text-pretty text-sm leading-6 text-muted">
                           {tool.measurement}
                         </p>
                       </div>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.11em] text-zinc-400">
+                        <p className="text-xs font-semibold uppercase tracking-[0.11em] text-muted">
                           Tradeoff to verify
                         </p>
-                        <p className="mt-2 text-pretty text-sm leading-6 text-zinc-400">
+                        <p className="mt-2 text-pretty text-sm leading-6 text-muted">
                           {tool.tradeoff}
                         </p>
                         <a
@@ -485,7 +485,7 @@ export default function AnswerEngineOptimizationToolsPage() {
                               ? "noopener noreferrer"
                               : undefined
                           }
-                          className="mt-4 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-emerald-300 hover:text-emerald-200"
+                          className="mt-4 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-accent hover:text-blue-800"
                         >
                           {tool.sourceLabel}
                           <ExternalLink className="size-3.5" aria-hidden="true" />
@@ -498,10 +498,10 @@ export default function AnswerEngineOptimizationToolsPage() {
             </section>
 
             <section
-              className="grid gap-8 rounded-[28px] bg-white/[0.025] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center"
+              className="grid gap-8 rounded-[28px] bg-white p-6 inset-ring inset-ring-line sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center"
               aria-labelledby="owned-evidence-heading"
             >
-              <div className="overflow-hidden rounded-[18px] bg-[#101411] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+              <div className="overflow-hidden rounded-[18px] bg-white inset-ring inset-ring-line">
                 <Image
                   src="/sample-report-preview.png"
                   alt="100 Questions sample report showing AI visibility, source evidence, competitor findings, and prioritized actions"
@@ -515,11 +515,11 @@ export default function AnswerEngineOptimizationToolsPage() {
                 <p className="eyebrow">First-hand evidence boundary</p>
                 <h2
                   id="owned-evidence-heading"
-                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
                 >
                   Inspect our output; verify every competitor at its source
                 </h2>
-                <p className="mt-4 text-pretty leading-7 text-zinc-400">
+                <p className="mt-4 text-pretty leading-7 text-muted">
                   The public sample shows the report format 100 Questions can
                   substantiate directly. For the other five tools, this page
                   links to vendor documentation and deliberately avoids
@@ -527,13 +527,13 @@ export default function AnswerEngineOptimizationToolsPage() {
                 </p>
                 <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
                   <Link
-                    className="text-emerald-300 hover:text-emerald-200"
+                    className="text-accent hover:text-blue-800"
                     href="/sample-report"
                   >
                     Open the sample report
                   </Link>
                   <Link
-                    className="text-emerald-300 hover:text-emerald-200"
+                    className="text-accent hover:text-blue-800"
                     href="/methodology"
                   >
                     Review the methodology
@@ -546,7 +546,7 @@ export default function AnswerEngineOptimizationToolsPage() {
               <p className="eyebrow">Buying checklist</p>
               <h2
                 id="buying-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Six questions to ask before buying an AEO tool
               </h2>
@@ -554,12 +554,12 @@ export default function AnswerEngineOptimizationToolsPage() {
                 {buyingQuestions.map(([question, answer]) => (
                   <article
                     key={question}
-                    className="rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <h3 className="text-balance font-semibold text-white">
+                    <h3 className="text-balance font-semibold text-ink">
                       {question}
                     </h3>
-                    <p className="mt-3 text-pretty text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 text-pretty text-sm leading-6 text-muted">
                       {answer}
                     </p>
                   </article>
@@ -570,12 +570,12 @@ export default function AnswerEngineOptimizationToolsPage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">Tools are only the measurement layer</p>
-                <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                   AEO still depends on crawlability, answers, evidence, and
                   authority
                 </h2>
               </div>
-              <div className="space-y-5 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-5 text-pretty text-base leading-7 text-muted">
                 <p>
                   Software can reveal where a brand is absent, which competitors
                   appear, and which sources recur. It cannot substitute for
@@ -587,35 +587,35 @@ export default function AnswerEngineOptimizationToolsPage() {
                   Use the{" "}
                   <Link
                     href="/answer-engine-optimization"
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   >
                     AEO implementation guide
                   </Link>{" "}
                   for the work itself, the{" "}
                   <Link
                     href="/ai-visibility-checker"
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   >
                     free technical checker
                   </Link>{" "}
                   for access signals, the{" "}
                   <Link
                     href="/ai-visibility-tools"
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   >
                     AI visibility tools hub
                   </Link>{" "}
                   for the full tool map, and the{" "}
                   <Link
                     href="/ai-seo-tools"
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   >
                     best AI visibility tools comparison
                   </Link>{" "}
                   for adjacent SEO suites, or the focused guide to the{" "}
                   <Link
                     href="/peec-ai-alternative"
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   >
                     best Peec AI alternatives
                   </Link>
@@ -628,7 +628,7 @@ export default function AnswerEngineOptimizationToolsPage() {
               <p className="eyebrow">Selection questions</p>
               <h2
                 id="aeo-tools-faq-heading"
-                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 Answer engine optimization tools FAQ
               </h2>
@@ -636,12 +636,12 @@ export default function AnswerEngineOptimizationToolsPage() {
                 {faqs.map(({ question, answer }) => (
                   <details
                     key={question}
-                    className="group rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="group rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <summary className="min-h-10 cursor-pointer list-none font-semibold text-white [&::-webkit-details-marker]:hidden">
+                    <summary className="min-h-10 cursor-pointer list-none font-semibold text-ink [&::-webkit-details-marker]:hidden">
                       {question}
                     </summary>
-                    <p className="mt-3 text-pretty text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 text-pretty text-sm leading-6 text-muted">
                       {renderInlineInternalLinks(answer)}
                     </p>
                   </details>
@@ -651,7 +651,7 @@ export default function AnswerEngineOptimizationToolsPage() {
 
             <AiVisibilityLinkCluster currentPath="/answer-engine-optimization-tools" />
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <Scale className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -662,17 +662,12 @@ export default function AnswerEngineOptimizationToolsPage() {
                     Freeze the questions and keep the evidence.
                   </h2>
                 </div>
-                <MarketingCheckoutButton
-                  label="Run a $9 benchmark"
-                  variant="secondary"
-                  size="lg"
-                  buttonClassName="bg-zinc-950 text-white hover:bg-zinc-800"
-                />
+                <MarketingCheckoutButton label="Run a $9 benchmark" size="lg" />
               </div>
             </section>
 
-            <p className="flex items-center gap-2 text-xs text-zinc-400">
-              <CheckCircle2 className="size-4 text-emerald-300" />
+            <p className="flex items-center gap-2 text-xs text-muted">
+              <CheckCircle2 className="size-4 text-accent" />
               Product coverage changes. Review each linked first-party source
               before making a purchase decision.
             </p>

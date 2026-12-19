@@ -55,7 +55,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
     : null;
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[#070908] px-4 py-12">
+    <main className="grid min-h-screen place-items-center bg-tint bg-[url('/observatory.webp')] bg-cover bg-center px-4 py-12">
       <div className="flex w-full flex-col items-center gap-8">
         <Link href="/" aria-label="Return to 100 Questions home">
           <BrandMark />

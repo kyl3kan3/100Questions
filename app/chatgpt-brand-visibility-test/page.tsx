@@ -55,23 +55,23 @@ export default function ChatgptBrandVisibilityTestPage() {
 
       <noscript>
         <section
-          className="rounded-[26px] border border-amber-300/20 bg-amber-300/[0.04] p-6 sm:p-8"
+          className="rounded-[26px] border border-amber-200 bg-amber-50 p-6 sm:p-8"
           aria-labelledby="manual-chatgpt-test-heading"
         >
           <p className="eyebrow">No-JavaScript worksheet</p>
           <h2
             id="manual-chatgpt-test-heading"
-            className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white"
+            className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-ink"
           >
             Run and record the ten prompts manually
           </h2>
-          <p className="mt-3 max-w-3xl leading-7 text-zinc-400">
+          <p className="mt-3 max-w-3xl leading-7 text-muted">
             Replace the bracketed fields, save each answer and its visible source
             URLs, then mark the brand absent, mentioned, or mentioned with an
             owned citation. Mention rate = mentioning answers ÷ tested answers;
             citation rate = answers with an owned citation ÷ tested answers.
           </p>
-          <ol className="mt-6 list-decimal space-y-2 pl-5 text-sm leading-6 text-zinc-300">
+          <ol className="mt-6 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-700">
             {CHATGPT_BRAND_VISIBILITY_PROMPTS.map((prompt) => (
               <li key={prompt}>{prompt}</li>
             ))}
@@ -84,12 +84,12 @@ export default function ChatgptBrandVisibilityTestPage() {
           <p className="eyebrow">When to use this test</p>
           <h2
             id="when-to-use-chatgpt-test"
-            className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+            className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
           >
             ChatGPT brand checks vs a full audit
           </h2>
         </div>
-        <div className="space-y-4 text-pretty leading-7 text-zinc-400">
+        <div className="space-y-4 text-pretty leading-7 text-muted">
           <p>
             This worksheet is for a quick, manual ChatGPT surface check when you
             need directional evidence before buying software. It is not a
@@ -98,7 +98,7 @@ export default function ChatgptBrandVisibilityTestPage() {
           <p>
             Use the free{" "}
             <Link
-              className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200"
+              className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800"
               href="/ai-visibility-checker"
             >
               AI visibility checker
@@ -107,14 +107,14 @@ export default function ChatgptBrandVisibilityTestPage() {
             visibility test. For a frozen 25-question audit across four grounded
             providers, see the{" "}
             <Link
-              className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200"
+              className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800"
               href="/ai-search-visibility-tool"
             >
               AI search visibility tool
             </Link>{" "}
             or compare vendors on{" "}
             <Link
-              className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200"
+              className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800"
               href="/ai-seo-tools"
             >
               AI SEO tools for visibility
@@ -130,9 +130,9 @@ export default function ChatgptBrandVisibilityTestPage() {
           ["Save the evidence", "Keep the full answer, visible source URLs, prompt wording, and any errors instead of recording only a yes or no."],
           ["Repeat carefully", "Use the same prompts and conditions for a rerun. Label a changed prompt set as a new benchmark."],
         ].map(([title, description]) => (
-          <article key={title} className="rounded-[22px] bg-white/[0.025] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
-            <h2 className="font-semibold text-white">{title}</h2>
-            <p className="mt-3 text-sm leading-6 text-zinc-400">{description}</p>
+          <article key={title} className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line">
+            <h2 className="font-semibold text-ink">{title}</h2>
+            <p className="mt-3 text-sm leading-6 text-muted">{description}</p>
           </article>
         ))}
       </section>

@@ -20,9 +20,9 @@ export function AiVisibilityScoreCalculator() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-      <div className="rounded-[26px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8">
+      <div className="rounded-[26px] bg-white p-6 inset-ring inset-ring-line sm:p-8">
         <p className="eyebrow">Observed-answer inputs</p>
-        <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
+        <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
           Enter counts from a real prompt test
         </h2>
         <div className="mt-7 grid gap-5 sm:grid-cols-2">
@@ -44,21 +44,21 @@ export function AiVisibilityScoreCalculator() {
                   }));
                 }}
               />
-              <p className="mt-2 text-xs leading-5 text-zinc-400">{help}</p>
+              <p className="mt-2 text-xs leading-5 text-muted">{help}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="rounded-[26px] border border-emerald-300/15 bg-emerald-300/[0.035] p-6 sm:p-8">
+      <div className="rounded-[26px] border border-accent/20 bg-tint p-6 sm:p-8">
         <p className="eyebrow">Transparent composite</p>
         <div className="mt-4 flex items-end gap-3">
-          <span className="font-mono text-6xl font-semibold tracking-[-0.06em] text-white">
+          <span className="font-mono text-6xl font-semibold tracking-[-0.06em] text-ink">
             {scores.composite}
           </span>
-          <span className="pb-2 text-zinc-400">/ 100</span>
+          <span className="pb-2 text-muted">/ 100</span>
         </div>
-        <p className="mt-4 text-sm leading-6 text-zinc-400">
+        <p className="mt-4 text-sm leading-6 text-muted">
           Composite = 50% visibility + 20% prominence + 20% claimed-domain
           citation rate + 10% factual accuracy. Keep the components visible;
           the composite alone cannot explain what changed.
@@ -70,12 +70,12 @@ export function AiVisibilityScoreCalculator() {
             ["Owned citations", scores.citation, "claimed-domain citations ÷ eligible answers"],
             ["Accuracy", scores.accuracy, "accurate ÷ mentioning answers"],
           ].map(([label, value, formula]) => (
-            <div key={label} className="rounded-2xl bg-white/[0.035] p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
+            <div key={label} className="rounded-2xl bg-background p-4 inset-ring inset-ring-line">
               <div className="flex items-center justify-between gap-4">
-                <dt className="font-medium text-zinc-200">{label}</dt>
-                <dd className="font-mono text-lg text-emerald-300">{value}%</dd>
+                <dt className="font-medium text-ink">{label}</dt>
+                <dd className="font-mono text-lg text-accent">{value}%</dd>
               </div>
-              <p className="mt-1 text-xs text-zinc-400">{formula}</p>
+              <p className="mt-1 text-xs text-muted">{formula}</p>
             </div>
           ))}
         </dl>

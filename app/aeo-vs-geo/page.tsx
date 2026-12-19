@@ -178,7 +178,7 @@ export default function AeoVsGeoPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <AnalyticsEvent
         event="seo_landing_viewed"
         onceKey={`seo-landing:${path}`}
@@ -187,22 +187,22 @@ export default function AeoVsGeoPage() {
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">Home</Link>{" "}
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">Home</Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <Link className="hover:text-zinc-200" href="/resources">Resources</Link>{" "}
+                <Link className="hover:text-ink" href="/resources">Resources</Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">AEO vs GEO</span>
+                <span className="text-slate-700">AEO vs GEO</span>
               </nav>
-              <Badge variant="outline" className="mt-8 border-emerald-300/25 text-emerald-200">
+              <Badge variant="outline" className="mt-8 border-accent/20 text-accent">
                 Direct comparison + scorecard
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 AEO vs GEO: what changes, what overlaps, and what to measure
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 AEO makes individual answers easier to select and cite. GEO
                 makes a brand easier to understand, retrieve, and recommend
                 across generative engines. The work overlaps; the reporting
@@ -227,11 +227,11 @@ export default function AeoVsGeoPage() {
             <section aria-labelledby="short-answer-heading" className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
               <div>
                 <p className="eyebrow">The short answer</p>
-                <h2 id="short-answer-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+                <h2 id="short-answer-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
                   Different lenses on one discoverability system
                 </h2>
               </div>
-              <div className="space-y-5 text-pretty leading-7 text-zinc-400">
+              <div className="space-y-5 text-pretty leading-7 text-muted">
                 <p>
                   AEO asks, “Can an answer engine extract and attribute the
                   right response?” GEO asks, “Does a generative engine
@@ -252,15 +252,15 @@ export default function AeoVsGeoPage() {
               <div className="flex items-end justify-between gap-6">
                 <div>
                   <p className="eyebrow">Side-by-side framework</p>
-                  <h2 id="comparison-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+                  <h2 id="comparison-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
                     AEO vs GEO vs SEO
                   </h2>
                 </div>
-                <Scale className="hidden size-8 text-emerald-300 sm:block" aria-hidden="true" />
+                <Scale className="hidden size-8 text-accent sm:block" aria-hidden="true" />
               </div>
-              <div className="mt-8 overflow-x-auto rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+              <div className="mt-8 overflow-x-auto rounded-[24px] inset-ring inset-ring-line">
                 <table className="w-full min-w-[860px] text-left text-sm">
-                  <thead className="bg-white/[0.04] text-zinc-200">
+                  <thead className="bg-slate-100 text-ink">
                     <tr>
                       <th className="p-4 font-semibold">Dimension</th>
                       <th className="p-4 font-semibold">AEO</th>
@@ -268,10 +268,10 @@ export default function AeoVsGeoPage() {
                       <th className="p-4 font-semibold">SEO</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.08] text-zinc-400">
+                  <tbody className="divide-y divide-line text-muted">
                     {comparisonRows.map(([dimension, aeo, geo, seo]) => (
                       <tr key={dimension}>
-                        <th className="p-4 align-top font-medium text-zinc-200">{dimension}</th>
+                        <th className="p-4 align-top font-medium text-ink">{dimension}</th>
                         <td className="p-4 align-top leading-6">{aeo}</td>
                         <td className="p-4 align-top leading-6">{geo}</td>
                         <td className="p-4 align-top leading-6">{seo}</td>
@@ -284,7 +284,7 @@ export default function AeoVsGeoPage() {
 
             <section aria-labelledby="decision-heading">
               <p className="eyebrow">Practical decision framework</p>
-              <h2 id="decision-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+              <h2 id="decision-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
                 Choose by the surface where the buying decision happens
               </h2>
               <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -294,10 +294,10 @@ export default function AeoVsGeoPage() {
                   ["Add GEO when", "Your category is researched across multiple generative engines and brand inclusion or representation affects the shortlist."],
                   ["Use all three when", "Buyers move between search results and AI answers—which is the normal case for most considered purchases."],
                 ].map(([title, description]) => (
-                  <article key={title} className="rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-                    <Target className="size-5 text-emerald-300" aria-hidden="true" />
-                    <h3 className="mt-4 font-semibold text-white">{title}</h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">{description}</p>
+                  <article key={title} className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line">
+                    <Target className="size-5 text-accent" aria-hidden="true" />
+                    <h3 className="mt-4 font-semibold text-ink">{title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-muted">{description}</p>
                   </article>
                 ))}
               </div>
@@ -307,11 +307,11 @@ export default function AeoVsGeoPage() {
               <div className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
                 <div>
                   <p className="eyebrow">Observed cross-model examples</p>
-                  <h2 id="examples-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+                  <h2 id="examples-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
                     The same market produces different mentions and sources
                   </h2>
                 </div>
-                <p className="leading-7 text-zinc-400">
+                <p className="leading-7 text-muted">
                   These are answer-level observations from the open 2026 AI
                   Visibility Index, collected July 30, 2026. They illustrate
                   the need for provider splits; they are not current rankings
@@ -320,18 +320,18 @@ export default function AeoVsGeoPage() {
               </div>
               <div className="mt-8 grid gap-4 lg:grid-cols-2">
                 {examples.map((example) => (
-                  <article key={example.provider} className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-7">
+                  <article key={example.provider} className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-7">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="font-semibold text-white">{example.provider}</h3>
-                        <p className="mt-1 font-mono text-xs text-zinc-400">{example.model}</p>
+                        <h3 className="font-semibold text-ink">{example.provider}</h3>
+                        <p className="mt-1 font-mono text-xs text-muted">{example.model}</p>
                       </div>
-                      <Database className="size-5 shrink-0 text-emerald-300" aria-hidden="true" />
+                      <Database className="size-5 shrink-0 text-accent" aria-hidden="true" />
                     </div>
-                    <p className="mt-5 text-sm font-medium leading-6 text-zinc-200">“{example.question}”</p>
-                    <ul className="mt-4 space-y-3 text-sm leading-6 text-zinc-400">
-                      <li className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-emerald-300" aria-hidden="true" />{example.mentions}</li>
-                      <li className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-emerald-300" aria-hidden="true" />{example.sources}</li>
+                    <p className="mt-5 text-sm font-medium leading-6 text-ink">“{example.question}”</p>
+                    <ul className="mt-4 space-y-3 text-sm leading-6 text-muted">
+                      <li className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-accent" aria-hidden="true" />{example.mentions}</li>
+                      <li className="flex gap-3"><Check className="mt-1 size-4 shrink-0 text-accent" aria-hidden="true" />{example.sources}</li>
                     </ul>
                   </article>
                 ))}
@@ -343,31 +343,31 @@ export default function AeoVsGeoPage() {
               </Button>
             </section>
 
-            <section aria-labelledby="buyer-question-heading" className="rounded-[28px] bg-white/[0.025] p-7 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-9">
+            <section aria-labelledby="buyer-question-heading" className="rounded-[28px] bg-white p-7 inset-ring inset-ring-line sm:p-9">
               <p className="eyebrow">Test buyer questions, not vanity prompts</p>
-              <h2 id="buyer-question-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+              <h2 id="buyer-question-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
                 A brand-named prompt cannot prove discoverability
               </h2>
               <div className="mt-6 grid gap-6 lg:grid-cols-2">
                 <div>
-                  <p className="font-semibold text-zinc-200">Weak vanity prompt</p>
-                  <p className="mt-3 rounded-2xl border border-red-300/15 bg-red-300/[0.035] p-5 text-sm leading-6 text-zinc-400">
+                  <p className="font-semibold text-ink">Weak vanity prompt</p>
+                  <p className="mt-3 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm leading-6 text-muted">
                     “Why is Acme the best analytics platform?”
                   </p>
                 </div>
                 <div>
-                  <p className="font-semibold text-zinc-200">Useful buyer question</p>
-                  <p className="mt-3 rounded-2xl border border-emerald-300/15 bg-emerald-300/[0.035] p-5 text-sm leading-6 text-zinc-400">
+                  <p className="font-semibold text-ink">Useful buyer question</p>
+                  <p className="mt-3 rounded-2xl border border-accent/20 bg-tint p-5 text-sm leading-6 text-muted">
                     “Which analytics platforms support privacy-first reporting for a regulated mid-market team?”
                   </p>
                 </div>
               </div>
-              <p className="mt-6 max-w-3xl leading-7 text-zinc-400">
+              <p className="mt-6 max-w-3xl leading-7 text-muted">
                 Neutral discovery questions test whether a brand enters the
                 answer before it is named. Keep brand-named diagnostics for
                 factual accuracy and positioning, then report the two groups
                 separately. See the guide to{" "}
-                <Link className="text-emerald-300 underline underline-offset-4" href="/ai-visibility-prompts">
+                <Link className="text-accent underline underline-offset-4" href="/ai-visibility-prompts">
                   choosing buyer questions
                 </Link>.
               </p>
@@ -375,7 +375,7 @@ export default function AeoVsGeoPage() {
 
             <section aria-labelledby="scorecard-heading">
               <p className="eyebrow">Interactive scorecard</p>
-              <h2 id="scorecard-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+              <h2 id="scorecard-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
                 Map the program to your actual outcomes
               </h2>
               <div className="mt-8"><AeoGeoScorecard /></div>
@@ -394,31 +394,27 @@ export default function AeoVsGeoPage() {
 
             <section id="faq" aria-labelledby="faq-heading">
               <p className="eyebrow">Related terminology</p>
-              <h2 id="faq-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+              <h2 id="faq-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
                 AEO, GEO, and SEO questions
               </h2>
               <div className="mt-8 grid gap-5 lg:grid-cols-2">
                 {faqs.map(({ question, answer }) => (
-                  <article key={question} className="rounded-[22px] bg-white/[0.025] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
-                    <h3 className="font-semibold leading-6 text-white">{question}</h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">{answer}</p>
+                  <article key={question} className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line">
+                    <h3 className="font-semibold leading-6 text-ink">{question}</h3>
+                    <p className="mt-3 text-sm leading-6 text-muted">{answer}</p>
                   </article>
                 ))}
               </div>
             </section>
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">Turn the framework into evidence</p>
               <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em]">Measure 25 buyer questions across four AI providers.</h2>
-                  <p className="mt-3 max-w-2xl leading-7 text-zinc-800">Get 100 planned answers, provider splits, citations, competitors, and five prioritized actions.</p>
+                  <p className="mt-3 max-w-2xl leading-7 text-slate-700">Get 100 planned answers, provider splits, citations, competitors, and five prioritized actions.</p>
                 </div>
-                <MarketingCheckoutButton
-                  label="Buy my first audit — $9"
-                  variant="secondary"
-                  buttonClassName="bg-zinc-950 text-white hover:bg-zinc-800"
-                />
+                <MarketingCheckoutButton label="Buy my first audit — $9" />
               </div>
             </section>
           </div>

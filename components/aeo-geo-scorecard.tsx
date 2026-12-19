@@ -55,12 +55,12 @@ export function AeoGeoScorecard() {
   }, [selected]);
 
   return (
-    <div className="grid gap-6 rounded-[28px] border border-emerald-300/15 bg-emerald-300/[0.035] p-6 sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
+    <div className="grid gap-6 rounded-[28px] border border-accent/20 bg-tint p-6 sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
       <fieldset>
-        <legend className="text-xl font-semibold text-white">
+        <legend className="text-xl font-semibold text-ink">
           Which outcomes do you need?
         </legend>
-        <p className="mt-2 text-sm leading-6 text-zinc-400">
+        <p className="mt-2 text-sm leading-6 text-muted">
           Check every outcome that applies. The scorecard maps the work, not a
           new set of organizational silos.
         </p>
@@ -70,7 +70,7 @@ export function AeoGeoScorecard() {
             return (
               <label
                 key={need.id}
-                className="flex cursor-pointer gap-3 rounded-2xl bg-white/[0.035] p-4 text-sm leading-6 text-zinc-300 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]"
+                className="flex cursor-pointer gap-3 focus-within:ring-2 focus-within:ring-accent rounded-2xl bg-background p-4 text-sm leading-6 text-slate-700 inset-ring inset-ring-line"
               >
                 <input
                   className="sr-only"
@@ -87,8 +87,8 @@ export function AeoGeoScorecard() {
                 <span
                   className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border ${
                     checked
-                      ? "border-emerald-300 bg-emerald-300 text-zinc-950"
-                      : "border-white/20 text-transparent"
+                      ? "border-accent bg-accent text-white"
+                      : "border-slate-400 text-transparent"
                   }`}
                   aria-hidden="true"
                 >
@@ -101,13 +101,13 @@ export function AeoGeoScorecard() {
         </div>
       </fieldset>
 
-      <div className="flex flex-col justify-between rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+      <div className="flex flex-col justify-between rounded-[22px] bg-white p-6 inset-ring inset-ring-line">
         <div>
           <p className="eyebrow">Your starting point</p>
-          <p className="mt-4 text-balance text-2xl font-semibold leading-tight text-white" aria-live="polite">
+          <p className="mt-4 text-balance text-2xl font-semibold leading-tight text-ink" aria-live="polite">
             {recommendation}
           </p>
-          <p className="mt-4 text-sm leading-6 text-zinc-400">
+          <p className="mt-4 text-sm leading-6 text-muted">
             Crawlability, useful pages, entity consistency, original evidence,
             and earned authority support every discipline. Keep one roadmap and
             report each surface with its own metric.

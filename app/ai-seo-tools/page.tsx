@@ -238,29 +238,29 @@ export default function AiSeoToolsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">Best AI visibility tools</span>
+                <span className="text-slate-700">Best AI visibility tools</span>
               </nav>
               <Badge
                 variant="outline"
-                className="mt-8 border-emerald-300/25 text-emerald-200"
+                className="mt-8 border-accent/20 text-accent"
               >
                 2026 independent comparison
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 Best AI visibility tools for 2026, compared by the job they do
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 Compare six AI brand visibility tools for prompt tracking,
                 market research, SEO workflows, enterprise GEO, and fixed
                 evidence-linked audits. The right pick depends on the decision
@@ -281,18 +281,18 @@ export default function AiSeoToolsPage() {
               <p className="eyebrow">Side-by-side guide</p>
               <h2
                 id="tool-comparison-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Six strong tools, six different buying jobs
               </h2>
               <div
-                className="mt-8 overflow-x-auto rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                className="mt-8 overflow-x-auto rounded-[24px] inset-ring inset-ring-line"
                 role="region"
                 aria-label="AI SEO tool category comparison"
                 tabIndex={0}
               >
                 <table className="min-w-[960px] text-left text-sm">
-                  <thead className="bg-[#0b0e0c] text-zinc-200">
+                  <thead className="bg-white text-ink">
                     <tr>
                       <th className="p-5 font-semibold">Tool</th>
                       <th className="p-5 font-semibold">Model</th>
@@ -303,22 +303,22 @@ export default function AiSeoToolsPage() {
                   <tbody>
                     {tools.map((tool) => (
                       <tr
-                        className="border-t border-white/[0.07] bg-[#0b0e0c] align-top"
+                        className="border-t border-line bg-white align-top"
                         key={tool.name}
                       >
-                        <th className="p-5 font-semibold text-white">
+                        <th className="p-5 font-semibold text-ink">
                           {tool.name}
-                          <span className="mt-1 block font-normal text-emerald-300">
+                          <span className="mt-1 block font-normal text-accent">
                             {tool.category}
                           </span>
                         </th>
-                        <td className="max-w-xs p-5 leading-6 text-zinc-400">
+                        <td className="max-w-xs p-5 leading-6 text-muted">
                           {tool.measurement}
                         </td>
-                        <td className="max-w-xs p-5 leading-6 text-zinc-300">
+                        <td className="max-w-xs p-5 leading-6 text-slate-700">
                           {tool.bestFor}
                         </td>
-                        <td className="max-w-xs p-5 leading-6 text-zinc-400">
+                        <td className="max-w-xs p-5 leading-6 text-muted">
                           {tool.consideration}
                         </td>
                       </tr>
@@ -332,11 +332,11 @@ export default function AiSeoToolsPage() {
               <p className="eyebrow">SEO teams</p>
               <h2
                 id="seo-ai-visibility-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 How SEO AI tools measure visibility differently
               </h2>
-              <div className="mt-5 max-w-3xl space-y-4 text-pretty text-sm leading-6 text-zinc-400">
+              <div className="mt-5 max-w-3xl space-y-4 text-pretty text-sm leading-6 text-muted">
                 <p>
                   &ldquo;SEO AI tools&rdquo; usually means one of three jobs:
                   technical readiness for AI crawlers, recurring prompt tracking
@@ -359,14 +359,14 @@ export default function AiSeoToolsPage() {
                   that job. For Profound or Otterly specifically, see the{" "}
                   <Link
                     href="/profound-alternative"
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   >
                     Profound alternatives
                   </Link>{" "}
                   and{" "}
                   <Link
                     href="/otterly-alternative"
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   >
                     Otterly alternatives
                   </Link>{" "}
@@ -379,11 +379,11 @@ export default function AiSeoToolsPage() {
               <p className="eyebrow">Choosing the operating model</p>
               <h2
                 id="platform-vs-point-tool-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 AI visibility platforms vs point tools: which do you need?
               </h2>
-              <div className="mt-5 max-w-3xl space-y-4 text-pretty text-sm leading-6 text-zinc-400">
+              <div className="mt-5 max-w-3xl space-y-4 text-pretty text-sm leading-6 text-muted">
                 <p>
                   Choose an AI visibility platform when multiple teams need
                   recurring prompt monitoring, competitor trends, alerts,
@@ -405,11 +405,11 @@ export default function AiSeoToolsPage() {
               <p className="eyebrow">Tracking, research, suites, and audits</p>
               <h2
                 id="tool-details-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 AI visibility tracking tools and audits are not interchangeable
               </h2>
-              <p className="mt-5 max-w-3xl text-pretty text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-pretty text-sm leading-6 text-muted">
                 A daily AI visibility tracking tool is designed for trend lines
                 and alerts. A research database explores a broader market. An
                 SEO or GEO platform connects measurement to a larger workflow.
@@ -420,18 +420,18 @@ export default function AiSeoToolsPage() {
               <div className="mt-8 grid gap-4 md:grid-cols-2">
                 {tools.map((tool) => (
                   <section
-                    className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8"
+                    className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8"
                     key={tool.name}
                   >
                     <p className="eyebrow">{tool.category}</p>
-                    <h3 className="mt-4 text-balance text-2xl font-semibold text-white">
+                    <h3 className="mt-4 text-balance text-2xl font-semibold text-ink">
                       {tool.name}
                     </h3>
-                    <p className="mt-3 text-pretty text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 text-pretty text-sm leading-6 text-muted">
                       {tool.measurement} {tool.bestFor}
                     </p>
                     <a
-                      className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-emerald-300 hover:text-emerald-200"
+                      className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-accent hover:text-blue-800"
                       href={tool.source}
                       target={tool.source.startsWith("http") && !tool.source.startsWith(absoluteUrl()) ? "_blank" : undefined}
                       rel={tool.source.startsWith("http") && !tool.source.startsWith(absoluteUrl()) ? "noopener noreferrer" : undefined}
@@ -443,57 +443,57 @@ export default function AiSeoToolsPage() {
                   </section>
                 ))}
               </div>
-              <p className="mt-5 max-w-3xl text-xs leading-5 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-xs leading-5 text-muted">
                 Vendor facts were reviewed from the linked official product or
                 help pages on July 24, 2026. Platforms change; verify current
                 coverage and commercial terms before buying.
               </p>
-              <p className="mt-5 max-w-3xl text-pretty text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-pretty text-sm leading-6 text-muted">
                 Need a narrower decision? Compare{" "}
                 <Link
                   href="/answer-engine-optimization-tools"
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                 >
                   answer engine optimization tools
                 </Link>{" "}
                 for AEO-specific workflows or review the{" "}
                 <Link
                   href="/chatgpt-seo-tool"
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                 >
                   ChatGPT SEO tool
                 </Link>{" "}
                 measurement model.
               </p>
-              <p className="mt-4 max-w-3xl text-pretty text-sm leading-6 text-zinc-400">
+              <p className="mt-4 max-w-3xl text-pretty text-sm leading-6 text-muted">
                 Evaluating Peec specifically? See the{" "}
                 <Link
                   href="/peec-ai-alternative"
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                 >
                   best Peec AI alternatives
                 </Link>{" "}
                 compared by pricing, fit, and honest tradeoffs.
               </p>
-              <p className="mt-4 max-w-3xl text-pretty text-sm leading-6 text-zinc-400">
+              <p className="mt-4 max-w-3xl text-pretty text-sm leading-6 text-muted">
                 Want to cross-check without buying software? Review the{" "}
                 <Link
                   href="/ai-visibility-tools#free-alternatives"
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                 >
                   free AI visibility alternatives
                 </Link>
                 , the{" "}
                 <Link
                   href="/ai-visibility-tools-pricing"
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                 >
                   sourced AI visibility tools pricing table
                 </Link>
                 , and why{" "}
                 <Link
                   href="/can-google-alerts-track-chatgpt-mentions"
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                 >
                   Google Alerts is not a ChatGPT mention tracker
                 </Link>
@@ -504,7 +504,7 @@ export default function AiSeoToolsPage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
               <div>
                 <p className="eyebrow">Buying checklist</p>
-                <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Ask these questions before the demo
                 </h2>
               </div>
@@ -520,7 +520,7 @@ export default function AiSeoToolsPage() {
                   "Does the pricing model fit a continuous program or a bounded project?",
                 ].map((item) => (
                   <li
-                    className="rounded-2xl bg-white/[0.025] p-5 text-pretty text-sm leading-6 text-zinc-300 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]"
+                    className="rounded-2xl bg-white p-5 text-pretty text-sm leading-6 text-slate-700 inset-ring inset-ring-line"
                     key={item}
                   >
                     {item}
@@ -533,7 +533,7 @@ export default function AiSeoToolsPage() {
               <p className="eyebrow">AI visibility tool questions</p>
               <h2
                 id="ai-tools-faq-heading"
-                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 Frequently asked questions
               </h2>
@@ -541,12 +541,12 @@ export default function AiSeoToolsPage() {
                 {faqs.map(({ question, answer }) => (
                   <details
                     key={question}
-                    className="group rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="group rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <summary className="cursor-pointer list-none text-balance font-semibold text-white [&::-webkit-details-marker]:hidden">
+                    <summary className="cursor-pointer list-none text-balance font-semibold text-ink [&::-webkit-details-marker]:hidden">
                       {question}
                     </summary>
-                    <p className="mt-3 text-pretty text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 text-pretty text-sm leading-6 text-muted">
                       {renderInlineInternalLinks(answer)}
                     </p>
                   </details>
@@ -556,7 +556,7 @@ export default function AiSeoToolsPage() {
 
             <AiVisibilityLinkCluster currentPath="/ai-seo-tools" />
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -567,12 +567,7 @@ export default function AiSeoToolsPage() {
                     Run one evidence-linked AI visibility benchmark for $9.
                   </h2>
                 </div>
-                <Button
-                  asChild
-                  variant="secondary"
-                  size="lg"
-                  className="bg-zinc-950 text-white hover:bg-zinc-800"
-                >
+                <Button asChild size="lg">
                   <Link href="/auth/sign-up">
                     Run an AI visibility audit <ArrowRight />
                   </Link>

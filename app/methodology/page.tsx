@@ -144,25 +144,25 @@ export default function MethodologyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
-        <section className="border-b border-white/[0.07]">
+        <section className="border-b border-line">
           <div className="page-shell py-16 sm:py-20 lg:py-24">
-            <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-              <Link className="hover:text-zinc-200" href="/">
+            <nav className="text-xs text-muted" aria-label="Breadcrumb">
+              <Link className="hover:text-ink" href="/">
                 Home
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <span className="text-zinc-300">Methodology</span>
+              <span className="text-slate-700">Methodology</span>
             </nav>
-            <Badge variant="outline" className="mt-8 border-emerald-300/25 text-emerald-200">
+            <Badge variant="outline" className="mt-8 border-accent/20 text-accent">
               Benchmark v2
             </Badge>
-            <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
               How the 100 Questions AI visibility benchmark works
             </h1>
-            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
               Each run is a time-stamped, directional comparison producing 100
               total AI checks: the same 25 frozen questions queried across four
               web-grounded AI providers (OpenAI, Claude, Gemini, and Grok), with
@@ -179,13 +179,13 @@ export default function MethodologyPage() {
           <h2 id="benchmark-at-a-glance" className="sr-only">
             Benchmark at a glance
           </h2>
-          <div className="grid gap-px overflow-hidden rounded-[24px] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-px overflow-hidden rounded-[24px] bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-4">
             {benchmarkFacts.map(([value, label]) => (
-              <div key={label} className="bg-[#0b0e0c] p-6">
-                <p className="font-mono text-3xl font-semibold tracking-[-0.04em] text-emerald-300">
+              <div key={label} className="bg-white p-6">
+                <p className="font-mono text-3xl font-semibold tracking-[-0.04em] text-accent">
                   {value}
                 </p>
-                <p className="mt-2 text-sm leading-6 text-zinc-400">{label}</p>
+                <p className="mt-2 text-sm leading-6 text-muted">{label}</p>
               </div>
             ))}
           </div>
@@ -194,49 +194,49 @@ export default function MethodologyPage() {
         <article className="page-shell grid gap-12 pb-20 lg:grid-cols-[15rem_minmax(0,1fr)] lg:pb-28">
           <aside className="lg:sticky lg:top-8 lg:self-start">
             <p className="eyebrow">On this page</p>
-            <nav className="mt-4 flex flex-col items-start gap-3 text-sm text-zinc-400" aria-label="Methodology sections">
-              <a className="hover:text-white" href="#questions">Question construction</a>
-              <a className="hover:text-white" href="#grounding">Grounding and eligibility</a>
-              <a className="hover:text-white" href="#metrics">Metric definitions</a>
-              <a className="hover:text-white" href="#interpretation">How to interpret results</a>
-              <a className="hover:text-white" href="#evidence">Evidence and retention</a>
+            <nav className="mt-4 flex flex-col items-start gap-3 text-sm text-muted" aria-label="Methodology sections">
+              <a className="hover:text-ink" href="#questions">Question construction</a>
+              <a className="hover:text-ink" href="#grounding">Grounding and eligibility</a>
+              <a className="hover:text-ink" href="#metrics">Metric definitions</a>
+              <a className="hover:text-ink" href="#interpretation">How to interpret results</a>
+              <a className="hover:text-ink" href="#evidence">Evidence and retention</a>
             </nav>
           </aside>
 
           <div className="min-w-0 space-y-16">
             <section id="questions" className="scroll-mt-8">
               <p className="eyebrow">01 · Question construction</p>
-              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                 One frozen test, two question cohorts
               </h2>
-              <p className="mt-5 text-pretty leading-7 text-zinc-400">
+              <p className="mt-5 text-pretty leading-7 text-muted">
                 A run starts from the subject name, canonical domain, aliases,
                 category description, market, locale, and optional competitors. The
                 system first creates a neutral category brief, then generates the two
                 cohorts separately.
               </p>
               <div className="mt-7 grid gap-4 md:grid-cols-2">
-                <Card className="bg-[#0b0e0c]">
+                <Card>
                   <CardContent>
-                    <p className="font-mono text-sm text-emerald-300">20 discovery questions</p>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">
+                    <p className="font-mono text-sm text-accent">20 discovery questions</p>
+                    <p className="mt-3 text-sm leading-6 text-muted">
                       Neutral category and use-case questions. A question is rejected
                       or regenerated if it contains the subject, an alias, or the
                       canonical domain.
                     </p>
                   </CardContent>
                 </Card>
-                <Card className="bg-[#0b0e0c]">
+                <Card>
                   <CardContent>
-                    <p className="font-mono text-sm text-emerald-300">5 diagnostic questions</p>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">
+                    <p className="font-mono text-sm text-accent">5 diagnostic questions</p>
+                    <p className="mt-3 text-sm leading-6 text-muted">
                       Target-named questions that probe trust, comparisons, pricing,
                       support, implementation, and factual knowledge for manual review.
                     </p>
                   </CardContent>
                 </Card>
               </div>
-              <p className="mt-7 text-pretty leading-7 text-zinc-400">
+              <p className="mt-7 text-pretty leading-7 text-muted">
                 The exact 25-question set, locale, prompt versions, model IDs, run
                 timestamp, cohort mix, grounding mode, and scoring version are frozen.
                 Every provider receives the same question text and neutral system
@@ -246,28 +246,28 @@ export default function MethodologyPage() {
 
             <section id="grounding" className="scroll-mt-8">
               <p className="eyebrow">02 · Grounding and eligibility</p>
-              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                 Sources are a scoring requirement
               </h2>
-              <p className="mt-5 text-pretty leading-7 text-zinc-400">
+              <p className="mt-5 text-pretty leading-7 text-muted">
                 OpenAI, Anthropic, Google, and xAI requests use the same bounded web
                 search through Vercel AI Gateway. There is no plain-text fallback. A
                 provider result enters score-eligible denominators only when the call
                 succeeds and returns valid web sources.
               </p>
               <div className="mt-7 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl bg-emerald-300/[0.06] p-5 shadow-[inset_0_0_0_1px_rgba(110,231,183,0.16)]">
-                  <CheckCircle2 className="size-5 text-emerald-300" aria-hidden="true" />
-                  <h3 className="mt-4 font-semibold text-zinc-100">Eligible</h3>
-                  <p className="mt-2 text-sm leading-6 text-zinc-400">
+                <div className="rounded-2xl bg-tint p-5 inset-ring inset-ring-accent/15">
+                  <CheckCircle2 className="size-5 text-accent" aria-hidden="true" />
+                  <h3 className="mt-4 font-semibold text-ink">Eligible</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">
                     A successful provider answer with normalized, valid HTTP or HTTPS
                     source URLs.
                   </p>
                 </div>
-                <div className="rounded-2xl bg-amber-300/[0.05] p-5 shadow-[inset_0_0_0_1px_rgba(252,211,77,0.14)]">
-                  <CircleAlert className="size-5 text-amber-300" aria-hidden="true" />
-                  <h3 className="mt-4 font-semibold text-zinc-100">Excluded, but visible</h3>
-                  <p className="mt-2 text-sm leading-6 text-zinc-400">
+                <div className="rounded-2xl bg-amber-50 p-5 inset-ring inset-ring-amber-200">
+                  <CircleAlert className="size-5 text-amber-900" aria-hidden="true" />
+                  <h3 className="mt-4 font-semibold text-ink">Excluded, but visible</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">
                     Unsupported search, missing sources, and failed calls stay visible
                     in coverage instead of silently entering a score.
                   </p>
@@ -277,14 +277,14 @@ export default function MethodologyPage() {
 
             <section id="metrics" className="scroll-mt-8">
               <p className="eyebrow">03 · Metric definitions</p>
-              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                 Every number keeps its denominator
               </h2>
-              <dl className="mt-7 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              <dl className="mt-7 divide-y divide-line border-y border-line">
                 {metrics.map(({ term, definition }) => (
                   <div key={term} className="grid gap-2 py-5 sm:grid-cols-[13rem_1fr] sm:gap-8">
-                    <dt className="font-semibold text-zinc-100">{term}</dt>
-                    <dd className="text-sm leading-6 text-zinc-400">{definition}</dd>
+                    <dt className="font-semibold text-ink">{term}</dt>
+                    <dd className="text-sm leading-6 text-muted">{definition}</dd>
                   </div>
                 ))}
               </dl>
@@ -292,12 +292,12 @@ export default function MethodologyPage() {
 
             <section id="interpretation" className="scroll-mt-8">
               <p className="eyebrow">04 · Interpretation</p>
-              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                 Treat the result as a directional snapshot
               </h2>
-              <div className="mt-7 rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8">
-                <Scale className="size-6 text-emerald-300" aria-hidden="true" />
-                <ul className="mt-5 space-y-4 text-sm leading-6 text-zinc-400">
+              <div className="mt-7 rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8">
+                <Scale className="size-6 text-accent" aria-hidden="true" />
+                <ul className="mt-5 space-y-4 text-sm leading-6 text-muted">
                   <li>
                     Search results and model responses vary, so a run measures one
                     provider and web snapshot rather than a permanent rank.
@@ -321,10 +321,10 @@ export default function MethodologyPage() {
 
             <section id="evidence" className="scroll-mt-8">
               <p className="eyebrow">05 · Evidence and retention</p>
-              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                 Inspect the answers behind the metrics
               </h2>
-              <p className="mt-5 text-pretty leading-7 text-zinc-400">
+              <p className="mt-5 text-pretty leading-7 text-muted">
                 Runs are private to their authenticated owner. The product stores the
                 frozen questions, normalized answers and sources, model and prompt
                 versions, usage, metric labels, and exclusion reasons needed to explain
@@ -333,7 +333,7 @@ export default function MethodologyPage() {
               </p>
             </section>
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">
                 Run the same test across four providers
               </p>
@@ -341,13 +341,13 @@ export default function MethodologyPage() {
                 <h2 className="max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em]">
                   See the questions, sources, coverage, and calculations for your brand.
                 </h2>
-                <Button asChild variant="secondary" size="lg" className="bg-zinc-950 text-white hover:bg-zinc-800">
+                <Button asChild size="lg">
                   <Link href="/ai-search-visibility-tool">
                     Inspect the visibility tool <ArrowRight />
                   </Link>
                 </Button>
               </div>
-              <p className="mt-5 text-sm text-zinc-800">
+              <p className="mt-5 text-sm text-slate-700">
                 Still choosing the program? <Link className="font-semibold underline underline-offset-4" href="/aeo-vs-geo">Compare AEO and GEO</Link>.
               </p>
             </section>

@@ -175,29 +175,29 @@ export default function FaqPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
-        <section className="border-b border-white/[0.07]">
+        <section className="border-b border-line">
           <div className="page-shell py-16 sm:py-20 lg:py-24">
-            <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-              <Link className="hover:text-zinc-200" href="/">
+            <nav className="text-xs text-muted" aria-label="Breadcrumb">
+              <Link className="hover:text-ink" href="/">
                 Home
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <span className="text-zinc-300">FAQ</span>
+              <span className="text-slate-700">FAQ</span>
             </nav>
-            <Badge variant="outline" className="mt-8 border-emerald-300/25 text-emerald-200">
+            <Badge variant="outline" className="mt-8 border-accent/20 text-accent">
               Product and methodology
             </Badge>
-            <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
               Questions about measuring AI visibility
             </h1>
-            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
               Clear answers about the providers, question set, source rules,
               calculations, billing model, privacy, and limits of a 100 Questions run.
             </p>
-            <p className="mt-4 text-sm text-zinc-400">
+            <p className="mt-4 text-sm text-muted">
               Last updated:{" "}
               <time dateTime={FAQ_LAST_MODIFIED.iso}>
                 {FAQ_LAST_MODIFIED.label}
@@ -209,22 +209,22 @@ export default function FaqPage() {
         <section className="page-shell grid gap-12 py-16 lg:grid-cols-[15rem_minmax(0,1fr)] lg:py-24">
           <aside className="lg:sticky lg:top-8 lg:self-start">
             <p className="eyebrow">Quick links</p>
-            <nav className="mt-4 flex flex-col items-start gap-3 text-sm text-zinc-400" aria-label="Frequently asked questions">
+            <nav className="mt-4 flex flex-col items-start gap-3 text-sm text-muted" aria-label="Frequently asked questions">
               {faqs.slice(0, 6).map(({ id, question }) => (
-                <a key={id} className="hover:text-white" href={`#${id}`}>
+                <a key={id} className="hover:text-ink" href={`#${id}`}>
                   {question}
                 </a>
               ))}
             </nav>
           </aside>
 
-          <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          <div className="divide-y divide-line border-y border-line">
             {faqs.map(({ id, question, answer }) => (
               <article key={id} id={id} className="scroll-mt-8 py-7 sm:py-8">
-                <h2 className="text-balance text-xl font-semibold tracking-[-0.02em] text-zinc-100 sm:text-2xl">
+                <h2 className="text-balance text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
                   {question}
                 </h2>
-                <p className="mt-4 max-w-3xl text-pretty leading-7 text-zinc-400">
+                <p className="mt-4 max-w-3xl text-pretty leading-7 text-muted">
                   {renderInlineInternalLinks(answer)}
                 </p>
               </article>
@@ -233,14 +233,14 @@ export default function FaqPage() {
         </section>
 
         <section className="page-shell pb-20 lg:pb-28">
-          <div className="flex flex-col gap-6 rounded-[28px] bg-white/[0.035] p-7 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:flex-row sm:items-center sm:justify-between sm:p-9">
+          <div className="flex flex-col gap-6 rounded-[28px] bg-white p-7 inset-ring inset-ring-line sm:flex-row sm:items-center sm:justify-between sm:p-9">
             <div>
               <p className="eyebrow">Ready for the evidence?</p>
-              <h2 className="mt-3 text-balance text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
+              <h2 className="mt-3 text-balance text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
                 Build a private benchmark for your brand.
               </h2>
-              <p className="mt-3 text-sm leading-6 text-zinc-400">
-                Or review the <Link className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200" href="/methodology">full methodology</Link> first.
+              <p className="mt-3 text-sm leading-6 text-muted">
+                Or review the <Link className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800" href="/methodology">full methodology</Link> first.
               </p>
             </div>
             <Button asChild size="lg">

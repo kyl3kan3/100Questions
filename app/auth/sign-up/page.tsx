@@ -53,7 +53,7 @@ export default async function SignUpPage({ searchParams }: SignUpPageProps) {
     : null;
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[#070908] px-4 py-12">
+    <main className="grid min-h-screen place-items-center bg-tint bg-[url('/observatory.webp')] bg-cover bg-center px-4 py-12">
       <AnalyticsEvent
         event="signup_started"
         properties={packageId ? { package_id: packageId } : undefined}

@@ -210,36 +210,36 @@ export default function PeecAiAlternativePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">Peec AI alternatives</span>
+                <span className="text-slate-700">Peec AI alternatives</span>
               </nav>
               <Badge
                 variant="outline"
-                className="mt-8 border-emerald-300/25 text-emerald-200"
+                className="mt-8 border-accent/20 text-accent"
               >
                 Honest comparison · reviewed August 2, 2026
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 The 4 best Peec AI alternatives for different jobs
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 Peec AI is a capable daily AI-search monitor. It is not the best
                 fit for every budget or workflow. These four real alternatives
                 cover prepaid audits, focused monitoring, SEO-suite integration,
                 and enterprise AEO operations—with the cases where Peec remains
                 the better choice stated plainly.
               </p>
-              <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
                 Disclosure: 100 Questions publishes this page and is ranked
                 first for the specific point-in-time audit job it is designed
                 to do. The ranking is not a claim that it replaces Peec AI or
@@ -260,17 +260,17 @@ export default function PeecAiAlternativePage() {
               <p className="eyebrow">The baseline</p>
               <h2
                 id="peec-baseline-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 What Peec AI does well
               </h2>
-              <div className="mt-8 grid gap-5 rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:grid-cols-2 sm:p-8">
+              <div className="mt-8 grid gap-5 rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:grid-cols-2 sm:p-8">
                 <Fact label="What it does" value={peecBaseline.does} positive />
                 <Fact label="Pricing signal" value={peecBaseline.pricing} />
                 <Fact label="Best-fit user" value={peecBaseline.bestFor} />
                 <Fact label="Main tradeoff" value={peecBaseline.tradeoff} />
                 <a
-                  className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-emerald-300 hover:text-emerald-200 sm:col-span-2"
+                  className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-accent hover:text-blue-800 sm:col-span-2"
                   href="https://peec.ai/pricing"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -285,13 +285,13 @@ export default function PeecAiAlternativePage() {
               <p className="eyebrow">Quick answer</p>
               <h2
                 id="quick-answer-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Choose by the measurement job
               </h2>
-              <div className="mt-8 overflow-x-auto rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+              <div className="mt-8 overflow-x-auto rounded-[24px] inset-ring inset-ring-line">
                 <table className="min-w-[820px] text-left text-sm">
-                  <thead className="bg-[#0b0e0c] text-zinc-200">
+                  <thead className="bg-white text-ink">
                     <tr>
                       <th className="p-5 font-semibold">Alternative</th>
                       <th className="p-5 font-semibold">Best for</th>
@@ -302,18 +302,18 @@ export default function PeecAiAlternativePage() {
                     {alternatives.map((alternative) => (
                       <tr
                         key={alternative.name}
-                        className="border-t border-white/[0.07] bg-[#0b0e0c] align-top"
+                        className="border-t border-line bg-white align-top"
                       >
-                        <th className="p-5 font-semibold text-white">
+                        <th className="p-5 font-semibold text-ink">
                           {alternative.rank}. {alternative.name}
-                          <span className="mt-1 block font-normal text-emerald-300">
+                          <span className="mt-1 block font-normal text-accent">
                             {alternative.verdict}
                           </span>
                         </th>
-                        <td className="max-w-sm p-5 leading-6 text-zinc-300">
+                        <td className="max-w-sm p-5 leading-6 text-slate-700">
                           {alternative.bestFor}
                         </td>
-                        <td className="max-w-sm p-5 leading-6 text-zinc-400">
+                        <td className="max-w-sm p-5 leading-6 text-muted">
                           {alternative.pricing}
                         </td>
                       </tr>
@@ -327,7 +327,7 @@ export default function PeecAiAlternativePage() {
               <p className="eyebrow">Full comparison</p>
               <h2
                 id="details-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 What each product does—and what you give up
               </h2>
@@ -336,12 +336,12 @@ export default function PeecAiAlternativePage() {
                   <section
                     key={alternative.name}
                     id={alternative.name.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}
-                    className="scroll-mt-24 rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8"
+                    className="scroll-mt-24 rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8"
                   >
                     <p className="eyebrow">
                       #{alternative.rank} · {alternative.verdict}
                     </p>
-                    <h3 className="mt-4 text-balance text-2xl font-semibold text-white sm:text-3xl">
+                    <h3 className="mt-4 text-balance text-2xl font-semibold text-ink sm:text-3xl">
                       {alternative.name}
                     </h3>
                     <div className="mt-6 grid gap-5 lg:grid-cols-2">
@@ -357,7 +357,7 @@ export default function PeecAiAlternativePage() {
                       <Fact label="When Peec AI is better" value={alternative.peecBetter} />
                     </div>
                     <a
-                      className="mt-6 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-emerald-300 hover:text-emerald-200"
+                      className="mt-6 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-accent hover:text-blue-800"
                       href={alternative.source}
                       target={alternative.source.startsWith("http") && !alternative.source.startsWith(absoluteUrl()) ? "_blank" : undefined}
                       rel={alternative.source.startsWith("http") && !alternative.source.startsWith(absoluteUrl()) ? "noopener noreferrer" : undefined}
@@ -369,7 +369,7 @@ export default function PeecAiAlternativePage() {
                   </section>
                 ))}
               </div>
-              <p className="mt-5 max-w-3xl text-xs leading-5 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-xs leading-5 text-muted">
                 Vendor features and pricing signals were reviewed from official
                 product, pricing, or help pages on August 2, 2026. Prices,
                 limits, model coverage, and add-ons can change; verify the
@@ -378,24 +378,24 @@ export default function PeecAiAlternativePage() {
             </section>
 
             <section className="grid gap-5 lg:grid-cols-2" aria-labelledby="peec-fit-heading">
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 sm:p-8">
+              <div className="rounded-[24px] bg-white p-6 sm:p-8">
                 <p className="eyebrow">Peec AI is still better when</p>
-                <h2 id="peec-fit-heading" className="mt-4 text-2xl font-semibold text-white">
+                <h2 id="peec-fit-heading" className="mt-4 text-2xl font-semibold text-ink">
                   Daily monitoring is the actual job
                 </h2>
-                <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-6 text-zinc-400">
+                <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-6 text-muted">
                   <li>You want configurable prompts checked every day.</li>
                   <li>You need trend lines across projects, regions, or models.</li>
                   <li>Perplexity, AI Mode, or other consumer AI surfaces are requirements.</li>
                   <li>Your reporting workflow needs Looker Studio, API, MCP, or enterprise access.</li>
                 </ul>
               </div>
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 sm:p-8">
+              <div className="rounded-[24px] bg-white p-6 sm:p-8">
                 <p className="eyebrow">An alternative is better when</p>
-                <h2 className="mt-4 text-2xl font-semibold text-white">
+                <h2 className="mt-4 text-2xl font-semibold text-ink">
                   Your constraint points elsewhere
                 </h2>
-                <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-6 text-zinc-400">
+                <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-6 text-muted">
                   <li>You need one report, not another subscription: 100 Questions.</li>
                   <li>You want a focused monitor with a small prompt tier: Otterly.AI.</li>
                   <li>You want AI visibility inside an established SEO suite: Semrush.</li>
@@ -408,7 +408,7 @@ export default function PeecAiAlternativePage() {
               <p className="eyebrow">Questions buyers ask</p>
               <h2
                 id="peec-faq-heading"
-                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 Frequently asked questions
               </h2>
@@ -416,26 +416,26 @@ export default function PeecAiAlternativePage() {
                 {faqs.map(({ question, answer }) => (
                   <section
                     key={question}
-                    className="rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <h3 className="text-balance font-semibold text-white">{question}</h3>
-                    <p className="mt-3 text-pretty text-sm leading-6 text-zinc-400">
+                    <h3 className="text-balance font-semibold text-ink">{question}</h3>
+                    <p className="mt-3 text-pretty text-sm leading-6 text-muted">
                       {answer}
                     </p>
                   </section>
                 ))}
               </div>
-              <p className="mt-6 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-sm leading-6 text-muted">
                 For the wider category, compare all six products in our{" "}
                 <Link
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                   href="/ai-seo-tools"
                 >
                   AI SEO tools guide
                 </Link>{" "}
                 or review the independent{" "}
                 <Link
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                   href="/ai-visibility-index"
                 >
                   2026 AI Visibility Index
@@ -444,7 +444,7 @@ export default function PeecAiAlternativePage() {
               </p>
             </section>
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -455,12 +455,7 @@ export default function PeecAiAlternativePage() {
                     Run one complete, evidence-linked audit for $9.
                   </h2>
                 </div>
-                <Button
-                  asChild
-                  variant="secondary"
-                  size="lg"
-                  className="bg-zinc-950 text-white hover:bg-zinc-800"
-                >
+                <Button asChild size="lg">
                   <Link href="/auth/sign-up">
                     Start a benchmark <ArrowRight />
                   </Link>
@@ -485,9 +480,9 @@ function Fact({
   positive?: boolean;
 }) {
   return (
-    <div className="rounded-2xl bg-white/[0.025] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]">
-      <p className={positive ? "eyebrow text-emerald-300" : "eyebrow"}>{label}</p>
-      <p className="mt-3 text-pretty text-sm leading-6 text-zinc-300">{value}</p>
+    <div className="rounded-2xl bg-white p-5 inset-ring inset-ring-line">
+      <p className={positive ? "eyebrow text-accent" : "eyebrow"}>{label}</p>
+      <p className="mt-3 text-pretty text-sm leading-6 text-slate-700">{value}</p>
     </div>
   );
 }

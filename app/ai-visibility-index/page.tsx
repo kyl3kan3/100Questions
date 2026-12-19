@@ -394,52 +394,52 @@ export default function AiVisibilityIndexPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
-        <header className="relative overflow-hidden border-b border-white/[0.07]">
+        <header className="relative overflow-hidden border-b border-line">
           <div
             className="pointer-events-none absolute inset-0 opacity-70"
             aria-hidden="true"
             style={{
               background:
-                "radial-gradient(circle at 82% 16%, rgba(110,231,183,0.13), transparent 31%), radial-gradient(circle at 18% 90%, rgba(56,189,248,0.07), transparent 28%)",
+                "radial-gradient(circle at 82% 16%, rgba(32,93,198,0.10), transparent 31%), radial-gradient(circle at 18% 90%, rgba(56,189,248,0.07), transparent 28%)",
             }}
           />
           <div className="page-shell relative py-16 sm:py-20 lg:py-28">
-            <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-              <Link className="hover:text-zinc-200" href="/">
+            <nav className="text-xs text-muted" aria-label="Breadcrumb">
+              <Link className="hover:text-ink" href="/">
                 Home
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <Link className="hover:text-zinc-200" href="/resources">
+              <Link className="hover:text-ink" href="/resources">
                 Resources
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <span className="text-zinc-300">AI Visibility Index</span>
+              <span className="text-slate-700">AI Visibility Index</span>
             </nav>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Badge
                 variant="outline"
-                className="border-emerald-300/25 text-emerald-200"
+                className="border-accent/20 text-accent"
               >
                 2026 public dataset
               </Badge>
-              <span className="rounded-full bg-emerald-300/[0.08] px-3 py-1 text-xs text-emerald-200 shadow-[inset_0_0_0_1px_rgba(110,231,183,0.16)]">
+              <span className="rounded-full bg-tint px-3 py-1 text-xs text-accent inset-ring inset-ring-accent/15">
                 Results published
               </span>
             </div>
-            <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.055em] text-white sm:text-5xl lg:text-7xl">
+            <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.055em] text-ink sm:text-5xl lg:text-7xl">
               The 2026 AI Visibility Index
             </h1>
-            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400 sm:text-xl">
+            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted sm:text-xl">
               A transparent study of which AI visibility software brands appear
               in web-grounded answers—and which sources the models cite. Peec
               AI led the frozen cohort; seven of 25 products appeared at least
               once.
             </p>
-            <p className="mt-5 flex items-center gap-2 text-sm text-zinc-400">
-              <CalendarDays className="size-4 text-emerald-300" aria-hidden="true" />
+            <p className="mt-5 flex items-center gap-2 text-sm text-muted">
+              <CalendarDays className="size-4 text-accent" aria-hidden="true" />
               Registered and collected{" "}
               <time dateTime={INDEX_DATE.iso}>{INDEX_DATE.label}</time>
             </p>
@@ -465,14 +465,14 @@ export default function AiVisibilityIndexPage() {
           <h2 id="study-status-heading" className="sr-only">
             Study status
           </h2>
-          <div className="grid gap-px overflow-hidden rounded-[24px] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-px overflow-hidden rounded-[24px] bg-line ring-1 ring-line sm:grid-cols-2 lg:grid-cols-4">
             {studyFacts.map(({ value, label, detail }) => (
-              <div key={label} className="bg-[#0b0e0c] p-6">
-                <p className="font-mono text-2xl font-semibold tracking-[-0.04em] text-emerald-300">
+              <div key={label} className="bg-white p-6">
+                <p className="font-mono text-2xl font-semibold tracking-[-0.04em] text-accent">
                   {value}
                 </p>
-                <p className="mt-2 font-medium text-zinc-100">{label}</p>
-                <p className="mt-2 text-sm leading-6 text-zinc-400">{detail}</p>
+                <p className="mt-2 font-medium text-ink">{label}</p>
+                <p className="mt-2 text-sm leading-6 text-muted">{detail}</p>
               </div>
             ))}
           </div>
@@ -485,12 +485,12 @@ export default function AiVisibilityIndexPage() {
                 <p className="eyebrow">Headline results · 100% coverage</p>
                 <h2
                   id="results-heading"
-                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
                 >
                   Peec AI led a fragmented field
                 </h2>
               </div>
-              <div className="space-y-5 text-pretty leading-7 text-zinc-400">
+              <div className="space-y-5 text-pretty leading-7 text-muted">
                 <p>
                   Peec AI appeared in 6 of 80 eligible answers, producing 7.5%
                   discovery visibility. Semrush, Otterly.AI, and Profound each
@@ -505,8 +505,8 @@ export default function AiVisibilityIndexPage() {
               </div>
             </div>
 
-            <div className="mt-9 overflow-hidden rounded-[24px] bg-[#0b0e0c] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-              <div className="grid grid-cols-[3rem_minmax(9rem,1fr)_5rem_5rem] gap-3 border-b border-white/[0.08] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-400 sm:grid-cols-[3rem_minmax(12rem,1fr)_7rem_7rem]">
+            <div className="mt-9 overflow-hidden rounded-[24px] bg-white inset-ring inset-ring-line">
+              <div className="grid grid-cols-[3rem_minmax(9rem,1fr)_5rem_5rem] gap-3 border-b border-line px-5 py-3 font-mono text-[11px] uppercase tracking-[0.1em] text-muted sm:grid-cols-[3rem_minmax(12rem,1fr)_7rem_7rem]">
                 <span>Rank</span>
                 <span>Brand</span>
                 <span className="text-right">Visibility</span>
@@ -515,34 +515,34 @@ export default function AiVisibilityIndexPage() {
               {visibleRankings.map((result) => (
                 <div
                   key={result.brand}
-                  className="grid grid-cols-[3rem_minmax(9rem,1fr)_5rem_5rem] items-center gap-3 border-b border-white/[0.06] px-5 py-4 last:border-0 sm:grid-cols-[3rem_minmax(12rem,1fr)_7rem_7rem]"
+                  className="grid grid-cols-[3rem_minmax(9rem,1fr)_5rem_5rem] items-center gap-3 border-b border-line px-5 py-4 last:border-0 sm:grid-cols-[3rem_minmax(12rem,1fr)_7rem_7rem]"
                 >
-                  <span className="font-mono text-sm text-emerald-300">
+                  <span className="font-mono text-sm text-accent">
                     {String(result.rank).padStart(2, "0")}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-zinc-100">
+                    <p className="truncate font-medium text-ink">
                       {result.brand}
                     </p>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
                       <div
-                        className="h-full rounded-full bg-emerald-300"
+                        className="h-full rounded-full bg-accent"
                         style={{
                           width: `${(result.discoveryVisibility / maximumVisibility) * 100}%`,
                         }}
                       />
                     </div>
                   </div>
-                  <span className="text-right font-mono text-sm text-zinc-300">
+                  <span className="text-right font-mono text-sm text-slate-700">
                     {formatPercent(result.discoveryVisibility)}
                   </span>
-                  <span className="text-right font-mono text-sm text-zinc-400">
+                  <span className="text-right font-mono text-sm text-muted">
                     {result.mentionCount}
                   </span>
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-xs leading-5 text-zinc-400">
+            <p className="mt-4 text-xs leading-5 text-muted">
               The complete CSV includes all 25 cohort products, prominence,
               claimed-domain citations, and zero-mention rows.
             </p>
@@ -554,13 +554,13 @@ export default function AiVisibilityIndexPage() {
                 <p className="eyebrow">Provider differences</p>
                 <h2
                   id="provider-findings-heading"
-                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
                 >
                   The leader changed by model
                 </h2>
               </div>
               <BarChart3
-                className="hidden size-8 text-emerald-300 sm:block"
+                className="hidden size-8 text-accent sm:block"
                 aria-hidden="true"
               />
             </div>
@@ -568,15 +568,15 @@ export default function AiVisibilityIndexPage() {
               {providerLeaders.map(({ provider, label, brands, mentions }) => (
                 <article
                   key={provider}
-                  className="rounded-[22px] bg-[#0b0e0c] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                  className="rounded-[22px] bg-white p-5 inset-ring inset-ring-line"
                 >
-                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-emerald-300">
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-accent">
                     {label}
                   </p>
-                  <h3 className="mt-4 font-semibold text-white">
+                  <h3 className="mt-4 font-semibold text-ink">
                     {brands.join(" + ")}
                   </h3>
-                  <p className="mt-2 text-sm text-zinc-400">
+                  <p className="mt-2 text-sm text-muted">
                     {mentions} mention{mentions === 1 ? "" : "s"} in 20 answers
                   </p>
                 </article>
@@ -590,27 +590,27 @@ export default function AiVisibilityIndexPage() {
                 <p className="eyebrow">Cited-source analysis</p>
                 <h2
                   id="source-findings-heading"
-                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
                 >
                   The answers drew from 210 domains
                 </h2>
-                <p className="mt-5 text-sm leading-6 text-zinc-400">
+                <p className="mt-5 text-sm leading-6 text-muted">
                   The leading cited domains were mostly specialist AI visibility
                   sites rather than the largest SEO publishers. A domain is
                   counted at most once per answer.
                 </p>
               </div>
-              <ol className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              <ol className="divide-y divide-line border-y border-line">
                 {results.topSources.slice(0, 8).map((source) => (
                   <li
                     key={source.domain}
                     className="grid grid-cols-[2rem_1fr_auto] gap-4 py-4 text-sm"
                   >
-                    <span className="font-mono text-xs text-emerald-300">
+                    <span className="font-mono text-xs text-accent">
                       {String(source.rank).padStart(2, "0")}
                     </span>
-                    <span className="text-zinc-300">{source.domain}</span>
-                    <span className="font-mono text-zinc-400">
+                    <span className="text-slate-700">{source.domain}</span>
+                    <span className="font-mono text-muted">
                       {source.cited_answer_count} answers
                     </span>
                   </li>
@@ -627,12 +627,12 @@ export default function AiVisibilityIndexPage() {
               <p className="eyebrow">Why register it first</p>
               <h2
                 id="why-register-heading"
-                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 The method should not move after the answers arrive
               </h2>
             </div>
-            <div className="space-y-5 text-pretty leading-7 text-zinc-400">
+            <div className="space-y-5 text-pretty leading-7 text-muted">
               <p>
                 AI answers vary by provider, model, search result, and time.
                 Publishing the protocol first creates an auditable record of
@@ -653,11 +653,11 @@ export default function AiVisibilityIndexPage() {
               <p className="eyebrow">Study design</p>
               <h2
                 id="method-heading"
-                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 One shared discovery test across four providers
               </h2>
-              <p className="mt-5 text-pretty leading-7 text-zinc-400">
+              <p className="mt-5 text-pretty leading-7 text-muted">
                 The first edition focuses on software sold for AI visibility,
                 AEO, GEO, or LLM SEO. The frozen 25-product cohort includes only
                 products with a public first-party page offering measurement,
@@ -667,28 +667,28 @@ export default function AiVisibilityIndexPage() {
               </p>
             </div>
             <div className="mt-8 grid gap-5 md:grid-cols-3">
-              <article className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-                <FlaskConical className="size-6 text-emerald-300" aria-hidden="true" />
-                <h3 className="mt-5 font-semibold text-white">Freeze before collection</h3>
-                <p className="mt-3 text-sm leading-6 text-zinc-400">
+              <article className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line">
+                <FlaskConical className="size-6 text-accent" aria-hidden="true" />
+                <h3 className="mt-5 font-semibold text-ink">Freeze before collection</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">
                   The cohort, question text, locale, model IDs, matching rules,
                   and scoring version are downloadable before any counted
                   answer collection.
                 </p>
               </article>
-              <article className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-                <ShieldCheck className="size-6 text-emerald-300" aria-hidden="true" />
-                <h3 className="mt-5 font-semibold text-white">Require sources</h3>
-                <p className="mt-3 text-sm leading-6 text-zinc-400">
+              <article className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line">
+                <ShieldCheck className="size-6 text-accent" aria-hidden="true" />
+                <h3 className="mt-5 font-semibold text-ink">Require sources</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">
                   An answer is score-eligible only when the provider call
                   succeeds and returns valid web sources. Exclusions remain
                   visible in coverage.
                 </p>
               </article>
-              <article className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-                <Database className="size-6 text-emerald-300" aria-hidden="true" />
-                <h3 className="mt-5 font-semibold text-white">Release the evidence</h3>
-                <p className="mt-3 text-sm leading-6 text-zinc-400">
+              <article className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line">
+                <Database className="size-6 text-accent" aria-hidden="true" />
+                <h3 className="mt-5 font-semibold text-ink">Release the evidence</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">
                   Publish brand-level metrics, provider splits, cited-domain
                   counts, answer-level evidence where permitted, and machine-readable
                   CSV files.
@@ -703,23 +703,23 @@ export default function AiVisibilityIndexPage() {
                 <p className="eyebrow">Frozen question bank</p>
                 <h2
                   id="questions-heading"
-                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
                 >
                   Questions a buyer might actually ask
                 </h2>
-                <p className="mt-5 text-sm leading-6 text-zinc-400">
+                <p className="mt-5 text-sm leading-6 text-muted">
                   Discovery prompts do not name a cohort brand. Five diagnostic
                   templates are included in the download for qualitative
                   product checks but will not enter the ranking metrics.
                 </p>
               </div>
-              <ol className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              <ol className="divide-y divide-line border-y border-line">
                 {previewQuestions.map((question, index) => (
                   <li
                     key={question}
-                    className="grid grid-cols-[2rem_1fr] gap-4 py-5 text-sm leading-6 text-zinc-300"
+                    className="grid grid-cols-[2rem_1fr] gap-4 py-5 text-sm leading-6 text-slate-700"
                   >
-                    <span className="font-mono text-xs text-emerald-300">
+                    <span className="font-mono text-xs text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     {question}
@@ -757,24 +757,24 @@ export default function AiVisibilityIndexPage() {
                 <p className="eyebrow">Registered metrics</p>
                 <h2
                   id="metrics-heading"
-                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
                 >
                   No composite score without its components
                 </h2>
               </div>
               <BarChart3
-                className="hidden size-8 text-emerald-300 sm:block"
+                className="hidden size-8 text-accent sm:block"
                 aria-hidden="true"
               />
             </div>
-            <dl className="mt-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+            <dl className="mt-8 divide-y divide-line border-y border-line">
               {metrics.map(({ name, definition }) => (
                 <div
                   key={name}
                   className="grid gap-2 py-5 sm:grid-cols-[14rem_1fr] sm:gap-8"
                 >
-                  <dt className="font-semibold text-zinc-100">{name}</dt>
-                  <dd className="text-sm leading-6 text-zinc-400">{definition}</dd>
+                  <dt className="font-semibold text-ink">{name}</dt>
+                  <dd className="text-sm leading-6 text-muted">{definition}</dd>
                 </div>
               ))}
             </dl>
@@ -786,12 +786,12 @@ export default function AiVisibilityIndexPage() {
                 <p className="eyebrow">Dataset file guide</p>
                 <h2
                   id="dataset-files-heading"
-                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
                 >
                   What each public data file contains
                 </h2>
               </div>
-              <p className="max-w-2xl text-pretty leading-7 text-zinc-400">
+              <p className="max-w-2xl text-pretty leading-7 text-muted">
                 These five files document the study inputs, protocol, provider
                 breakdowns, cited sources, and field definitions. Each link
                 opens the original machine-readable file used in this release.
@@ -801,27 +801,27 @@ export default function AiVisibilityIndexPage() {
               {datasetFileGuide.map((file) => (
                 <article
                   key={file.href}
-                  className="flex h-full flex-col rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                  className="flex h-full flex-col rounded-[22px] bg-white p-6 inset-ring inset-ring-line"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <h3 className="text-lg font-semibold text-white">
+                    <h3 className="text-lg font-semibold text-ink">
                       {file.name}
                     </h3>
                     <Badge
                       variant="outline"
-                      className="shrink-0 border-emerald-300/25 text-emerald-200"
+                      className="shrink-0 border-accent/20 text-accent"
                     >
                       {file.format}
                     </Badge>
                   </div>
-                  <p className="mt-3 break-all font-mono text-xs leading-5 text-zinc-400">
+                  <p className="mt-3 break-all font-mono text-xs leading-5 text-muted">
                     {file.filename}
                   </p>
-                  <p className="mt-4 flex-1 text-sm leading-6 text-zinc-400">
+                  <p className="mt-4 flex-1 text-sm leading-6 text-muted">
                     {file.description}
                   </p>
                   <a
-                    className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-emerald-300 hover:text-emerald-200"
+                    className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-accent hover:text-blue-800"
                     href={file.href}
                   >
                     Open {file.name.toLowerCase()} {file.format}
@@ -834,24 +834,24 @@ export default function AiVisibilityIndexPage() {
 
           <section
             aria-labelledby="citation-heading"
-            className="rounded-[28px] bg-[#0b0e0c] p-7 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-9"
+            className="rounded-[28px] bg-white p-7 inset-ring inset-ring-line sm:p-9"
           >
             <p className="eyebrow">Citation and reuse</p>
             <h2
               id="citation-heading"
-              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
             >
               Cite the frozen release, not a changing summary
             </h2>
-            <p className="mt-5 max-w-3xl text-pretty leading-7 text-zinc-400">
+            <p className="mt-5 max-w-3xl text-pretty leading-7 text-muted">
               Reference release {INDEX_VERSION} when quoting rankings or study
               findings. The public files make the results auditable, but this
               page does not grant a new reuse license for provider-generated
               answer text. Contact 100 Questions before republishing that text
               at scale.
             </p>
-            <div className="mt-6 overflow-x-auto rounded-2xl bg-black/25 p-5">
-              <code className="whitespace-pre-wrap font-mono text-sm leading-6 text-emerald-200">
+            <div className="mt-6 overflow-x-auto rounded-2xl bg-white p-5">
+              <code className="whitespace-pre-wrap font-mono text-sm leading-6 text-accent">
                 {INDEX_CITATION}
               </code>
             </div>
@@ -859,7 +859,7 @@ export default function AiVisibilityIndexPage() {
 
           <section
             aria-labelledby="release-heading"
-            className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9"
+            className="rounded-[28px] bg-tint p-7 text-ink sm:p-9"
           >
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">
               Open results release
@@ -872,15 +872,15 @@ export default function AiVisibilityIndexPage() {
                 >
                   Every result can be traced back to the collected evidence
                 </h2>
-                <p className="mt-4 max-w-2xl text-sm leading-6 text-emerald-950/80">
+                <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-700">
                   Download brand and provider tables, cited-source frequency,
                   full answer text with source URLs, the registered inputs,
                   manual adjudications, and a manifest containing file hashes.
                 </p>
               </div>
-              <div className="rounded-2xl bg-zinc-950/[0.08] p-5">
+              <div className="rounded-2xl bg-white/70 p-5">
                 <p className="text-sm font-semibold">Release checks passed</p>
-                <ul className="mt-3 space-y-2 text-sm leading-6 text-emerald-950/80">
+                <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-700">
                   <li>• 80 of 80 answers grounded</li>
                   <li>• All four model IDs matched</li>
                   <li>• 34 positive alias matches reviewed</li>
@@ -889,29 +889,17 @@ export default function AiVisibilityIndexPage() {
               </div>
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button
-                asChild
-                variant="secondary"
-                className="bg-zinc-950 text-white hover:bg-zinc-800"
-              >
+              <Button asChild>
                 <a href="/data/ai-visibility-index-2026-answer-evidence.csv" download>
                   Download answer evidence <Download aria-hidden="true" />
                 </a>
               </Button>
-              <Button
-                asChild
-                variant="secondary"
-                className="bg-zinc-950 text-white hover:bg-zinc-800"
-              >
+              <Button asChild>
                 <a href="/data/ai-visibility-index-2026-provider-results.csv" download>
                   Provider-level results <Download aria-hidden="true" />
                 </a>
               </Button>
-              <Button
-                asChild
-                variant="secondary"
-                className="bg-zinc-950 text-white hover:bg-zinc-800"
-              >
+              <Button asChild>
                 <a href="/data/ai-visibility-index-2026-source-results.csv" download>
                   Cited-source results <Download aria-hidden="true" />
                 </a>
@@ -923,23 +911,23 @@ export default function AiVisibilityIndexPage() {
             <p className="eyebrow">Limits</p>
             <h2
               id="limits-heading"
-              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
             >
               What the Index shows—and what it cannot prove
             </h2>
             <div className="mt-7 grid gap-5 md:grid-cols-2">
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-                <h3 className="font-semibold text-emerald-200">It can show</h3>
-                <ul className="mt-4 space-y-3 text-sm leading-6 text-zinc-400">
+              <div className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line">
+                <h3 className="font-semibold text-accent">It can show</h3>
+                <ul className="mt-4 space-y-3 text-sm leading-6 text-muted">
                   <li>Directional inclusion and prominence in one frozen test.</li>
                   <li>Differences among provider APIs using required web search.</li>
                   <li>Which domains were cited in eligible answers.</li>
                   <li>How answer coverage affects the reported metrics.</li>
                 </ul>
               </div>
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-                <h3 className="font-semibold text-amber-200">It cannot prove</h3>
-                <ul className="mt-4 space-y-3 text-sm leading-6 text-zinc-400">
+              <div className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line">
+                <h3 className="font-semibold text-amber-900">It cannot prove</h3>
+                <ul className="mt-4 space-y-3 text-sm leading-6 text-muted">
                   <li>Permanent rankings or every possible buyer question.</li>
                   <li>Parity with consumer chat interfaces or personalized sessions.</li>
                   <li>That a citation caused a recommendation.</li>
@@ -953,15 +941,15 @@ export default function AiVisibilityIndexPage() {
             <p className="eyebrow">Study questions</p>
             <h2
               id="faq-heading"
-              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
             >
               About this first release
             </h2>
-            <div className="mt-7 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+            <div className="mt-7 divide-y divide-line border-y border-line">
               {faq.map(({ question, answer }) => (
                 <article key={question} className="py-6">
-                  <h3 className="font-semibold text-zinc-100">{question}</h3>
-                  <p className="mt-3 max-w-4xl text-sm leading-6 text-zinc-400">
+                  <h3 className="font-semibold text-ink">{question}</h3>
+                  <p className="mt-3 max-w-4xl text-sm leading-6 text-muted">
                     {answer}
                   </p>
                 </article>
@@ -969,13 +957,13 @@ export default function AiVisibilityIndexPage() {
             </div>
           </section>
 
-          <section className="flex flex-col gap-6 rounded-[28px] bg-[#0b0e0c] p-7 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:flex-row sm:items-end sm:justify-between sm:p-9">
+          <section className="flex flex-col gap-6 rounded-[28px] bg-white p-7 inset-ring inset-ring-line sm:flex-row sm:items-end sm:justify-between sm:p-9">
             <div>
               <p className="eyebrow">Related research</p>
-              <h2 className="mt-4 max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+              <h2 className="mt-4 max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                 Inspect the benchmark method behind the Index
               </h2>
-              <p className="mt-4 max-w-2xl text-sm leading-6 text-zinc-400">
+              <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
                 Review grounding eligibility, metric denominators, evidence
                 retention, and interpretation limits in the full methodology.
               </p>

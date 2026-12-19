@@ -176,29 +176,29 @@ export default function LlmSeoGuidePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">LLM SEO</span>
+                <span className="text-slate-700">LLM SEO</span>
               </nav>
               <Badge
                 variant="outline"
-                className="mt-8 border-emerald-300/25 text-emerald-200"
+                className="mt-8 border-accent/20 text-accent"
               >
                 LLM SEO guide
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 LLM SEO: how to show up when language models answer
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 LLM SEO is the work of earning mentions and citations from
                 large language models—the systems behind ChatGPT, Claude,
                 Gemini, and Grok. It is not a bag of tricks. It is knowing the
@@ -221,16 +221,16 @@ export default function LlmSeoGuidePage() {
               <p className="eyebrow">Two channels into an answer</p>
               <h2
                 id="channels-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Training knowledge and live retrieval work differently
               </h2>
-              <div className="mt-8 grid gap-px overflow-hidden rounded-[24px] bg-white/[0.08] md:grid-cols-2">
-                <div className="bg-[#0b0e0c] p-6 sm:p-8">
-                  <h3 className="font-semibold text-white">
+              <div className="mt-8 grid gap-px overflow-hidden rounded-[24px] bg-line ring-1 ring-line md:grid-cols-2">
+                <div className="bg-white p-6 sm:p-8">
+                  <h3 className="font-semibold text-ink">
                     Training knowledge
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     What the model absorbed about your brand before its
                     training cutoff: your site, third-party coverage,
                     directories, discussions. It changes slowly—over model
@@ -238,9 +238,9 @@ export default function LlmSeoGuidePage() {
                     signals and independent corroboration.
                   </p>
                 </div>
-                <div className="bg-[#0b0e0c] p-6 sm:p-8">
-                  <h3 className="font-semibold text-white">Live retrieval</h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+                <div className="bg-white p-6 sm:p-8">
+                  <h3 className="font-semibold text-ink">Live retrieval</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     What the model fetches from the web while answering. This
                     channel responds to your work in days to weeks: crawlable
                     pages, direct answers, clean indexing, and presence in the
@@ -249,20 +249,20 @@ export default function LlmSeoGuidePage() {
                   </p>
                 </div>
               </div>
-              <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
                 Most practical LLM SEO effort belongs on the retrieval channel,
                 because you can influence it now and verify the effect. The
                 same work—clear entities, citable evidence, earned
                 coverage—compounds into the training channel over time. The{" "}
                 <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   href="/generative-engine-optimization"
                 >
                   GEO guide
                 </Link>{" "}
                 covers the full program;{" "}
                 <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   href="/answer-engine-optimization"
                 >
                   the AEO guide
@@ -275,24 +275,24 @@ export default function LlmSeoGuidePage() {
               <p className="eyebrow">July 2026 search opportunity snapshot</p>
               <h2
                 id="opportunity-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 The quickest opportunities are narrower than the biggest terms
               </h2>
-              <p className="mt-4 max-w-3xl text-pretty text-sm leading-6 text-zinc-400">
+              <p className="mt-4 max-w-3xl text-pretty text-sm leading-6 text-muted">
                 Current U.S. Ahrefs estimates show why a new site should not
                 treat every AI-search keyword equally. Lower-difficulty,
                 intent-specific pages create a more realistic entry point while
                 broader guides build authority over time.
               </p>
               <div
-                className="mt-8 overflow-x-auto rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                className="mt-8 overflow-x-auto rounded-[24px] inset-ring inset-ring-line"
                 role="region"
                 aria-label="LLM SEO opportunity comparison"
                 tabIndex={0}
               >
                 <table className="min-w-[720px] w-full text-left text-sm">
-                  <thead className="bg-white/[0.045] text-xs uppercase tracking-[0.12em] text-zinc-400">
+                  <thead className="bg-background text-xs uppercase tracking-[0.12em] text-muted">
                     <tr>
                       <th className="px-5 py-4 font-medium">Query</th>
                       <th className="px-5 py-4 text-right font-medium">
@@ -302,27 +302,27 @@ export default function LlmSeoGuidePage() {
                       <th className="px-5 py-4 font-medium">Practical role</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.07]">
+                  <tbody className="divide-y divide-line">
                     {opportunitySnapshot.map(
                       ([query, volume, difficulty, role]) => (
-                        <tr key={query} className="bg-[#0b0e0c]">
-                          <th className="px-5 py-5 font-semibold text-zinc-100">
+                        <tr key={query} className="bg-white">
+                          <th className="px-5 py-5 font-semibold text-ink">
                             {query}
                           </th>
-                          <td className="px-5 py-5 text-right font-mono tabular-nums text-zinc-300">
+                          <td className="px-5 py-5 text-right font-mono tabular-nums text-slate-700">
                             {volume}
                           </td>
-                          <td className="px-5 py-5 text-right font-mono tabular-nums text-zinc-300">
+                          <td className="px-5 py-5 text-right font-mono tabular-nums text-slate-700">
                             {difficulty}
                           </td>
-                          <td className="px-5 py-5 text-zinc-400">{role}</td>
+                          <td className="px-5 py-5 text-muted">{role}</td>
                         </tr>
                       ),
                     )}
                   </tbody>
                 </table>
               </div>
-              <p className="mt-4 max-w-3xl text-pretty text-xs leading-5 text-zinc-400">
+              <p className="mt-4 max-w-3xl text-pretty text-xs leading-5 text-muted">
                 Source: Ahrefs Keywords Explorer, United States, July 24, 2026.
                 Search volume and keyword difficulty are estimates and change
                 over time.
@@ -330,13 +330,13 @@ export default function LlmSeoGuidePage() {
               <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm">
                 <Link
                   href="/chatgpt-seo-tool"
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                 >
                   See the ChatGPT SEO tool page
                 </Link>
                 <Link
                   href="/answer-engine-optimization-tools"
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                 >
                   Compare AEO tools
                 </Link>
@@ -347,26 +347,26 @@ export default function LlmSeoGuidePage() {
               <p className="eyebrow">Six practices</p>
               <h2
                 id="llm-practices-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 The LLM SEO work that pays off
               </h2>
               <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {practices.map(({ title, description }, index) => (
-                  <Card key={title} className="bg-[#0a0d0b]">
+                  <Card key={title} className="bg-white">
                     <CardHeader>
-                      <span className="font-mono text-xs text-emerald-300">
+                      <span className="font-mono text-xs text-accent">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <CardTitle className="mt-3">{title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="pt-0 text-sm leading-6 text-zinc-400">
+                    <CardContent className="pt-0 text-sm leading-6 text-muted">
                       {description}
                       {title === "Be present where models already look" ? (
                         <p className="mt-4">
                           In an{" "}
                           <Link
-                            className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                            className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                             href="https://ahrefs.com/blog/ai-brand-visibility-correlations/"
                           >
                             Ahrefs study
@@ -385,39 +385,39 @@ export default function LlmSeoGuidePage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">LLM SEO tools</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Pick the measurement that fits the job
                 </h2>
               </div>
-              <div className="space-y-5 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-5 text-pretty text-base leading-7 text-muted">
                 <p>
                   LLM SEO tooling falls into a few honest categories: crawler
                   analytics that show which AI bots hit your site, monitoring
                   subscriptions that track prompts daily, large prompt
                   databases, and fixed benchmarks. See the full{" "}
                   <Link
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                     href="/ai-seo-tools"
                   >
                     AI SEO tools comparison
                   </Link>
                   , the focused{" "}
                   <Link
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                     href="/answer-engine-optimization-tools"
                   >
                     AEO tools comparison
                   </Link>
                   , the{" "}
                   <Link
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                     href="/chatgpt-seo-tool"
                   >
                     ChatGPT SEO tool guide
                   </Link>{" "}
                   or our{" "}
                   <Link
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                     href="/peec-ai-alternative"
                   >
                     best Peec AI alternatives comparison
@@ -433,14 +433,14 @@ export default function LlmSeoGuidePage() {
                   SEO work for a baseline, and again after to compare movement.
                   Review the{" "}
                   <Link
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                     href="/ai-search-visibility-tool"
                   >
                     frozen AI search visibility tool
                   </Link>{" "}
                   or start with the{" "}
                   <Link
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                     href="/ai-visibility-checker"
                   >
                     free technical checker
@@ -465,7 +465,7 @@ export default function LlmSeoGuidePage() {
               <p className="eyebrow">LLM SEO questions</p>
               <h2
                 id="llm-faq-heading"
-                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 Frequently asked questions
               </h2>
@@ -473,12 +473,12 @@ export default function LlmSeoGuidePage() {
                 {faqs.map(({ question, answer }) => (
                   <details
                     key={question}
-                    className="group rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="group rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <summary className="cursor-pointer list-none font-semibold text-white [&::-webkit-details-marker]:hidden">
+                    <summary className="cursor-pointer list-none font-semibold text-ink [&::-webkit-details-marker]:hidden">
                       {question}
                     </summary>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 text-sm leading-6 text-muted">
                       {renderInlineInternalLinks(answer)}
                     </p>
                   </details>
@@ -486,7 +486,7 @@ export default function LlmSeoGuidePage() {
               </div>
             </section>
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -497,12 +497,7 @@ export default function LlmSeoGuidePage() {
                     See what the models say before you try to change it.
                   </h2>
                 </div>
-                <Button
-                  asChild
-                  variant="secondary"
-                  size="lg"
-                  className="bg-zinc-950 text-white hover:bg-zinc-800"
-                >
+                <Button asChild size="lg">
                   <Link href="/ai-search-visibility-tool">
                     Inspect the benchmark <ArrowRight />
                   </Link>

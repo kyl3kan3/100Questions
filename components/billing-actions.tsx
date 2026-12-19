@@ -154,19 +154,19 @@ export function BillingActions({
           return (
             <Card
               key={billingPackage.id}
-              className={recommended ? "border border-emerald-300/25 bg-emerald-300/[0.035]" : "bg-[#0a0d0b]"}
+              className={recommended ? "border border-accent/20 bg-tint" : "bg-white"}
             >
               <CardContent className="flex h-full flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-sm font-semibold text-zinc-100">{billingPackage.name}</p>
-                    <p className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-white">{billingPackage.price}</p>
+                    <p className="text-sm font-semibold text-ink">{billingPackage.name}</p>
+                    <p className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-ink">{billingPackage.price}</p>
                   </div>
                   {recommended ? <Badge variant="success">For retesting</Badge> : null}
                 </div>
-                <p className="mt-3 min-h-10 text-xs leading-5 text-zinc-400">{billingPackage.description}</p>
-                <p className="mt-3 flex items-center gap-2 text-xs text-zinc-300">
-                  <Check className="size-3.5 text-emerald-300" />
+                <p className="mt-3 min-h-10 text-xs leading-5 text-muted">{billingPackage.description}</p>
+                <p className="mt-3 flex items-center gap-2 text-xs text-slate-700">
+                  <Check className="size-3.5 text-accent" />
                   {billingPackage.credits} run credit{billingPackage.credits === 1 ? "" : "s"}
                 </p>
                 <Button
@@ -189,13 +189,13 @@ export function BillingActions({
         })}
       </div>
 
-      <Card className="border border-white/10 bg-[#0a0d0b]">
+      <Card>
         <CardContent className="p-5">
           <form
             className="flex flex-col gap-3 sm:flex-row sm:items-end"
             onSubmit={(event) => void redeemPromo(event)}
           >
-            <label className="flex-1 text-xs font-medium text-zinc-300">
+            <label className="flex-1 text-xs font-medium text-slate-700">
               Promo code
               <Input
                 className="mt-2"
@@ -224,14 +224,14 @@ export function BillingActions({
             </Button>
           </form>
           {promoMessage ? (
-            <p aria-live="polite" className="mt-3 text-sm text-emerald-300">
+            <p aria-live="polite" className="mt-3 text-sm text-accent">
               {promoMessage}
             </p>
           ) : null}
         </CardContent>
       </Card>
 
-      <div className="flex flex-col gap-3 text-xs leading-5 text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 text-xs leading-5 text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>One credit runs the complete benchmark. Purchased credits are valid for 12 months.</p>
         {hasCustomer ? (
           <Button
@@ -248,9 +248,9 @@ export function BillingActions({
       </div>
 
       {!billingConfigured ? (
-        <p className="text-sm leading-5 text-amber-200">Payments are awaiting Stripe configuration.</p>
+        <p className="text-sm leading-5 text-amber-900">Payments are awaiting Stripe configuration.</p>
       ) : null}
-      <p aria-live="polite" className="min-h-5 text-sm text-red-300">{error}</p>
+      <p aria-live="polite" className="min-h-5 text-sm text-red-700">{error}</p>
     </div>
   );
 }

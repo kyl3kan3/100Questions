@@ -146,29 +146,29 @@ export default function ChatGptRecommendationGuidePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">ChatGPT recommendations</span>
+                <span className="text-slate-700">ChatGPT recommendations</span>
               </nav>
               <Badge
                 variant="outline"
-                className="mt-8 border-emerald-300/25 text-emerald-200"
+                className="mt-8 border-accent/20 text-accent"
               >
                 Practical AI visibility guide
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 How to get ChatGPT to recommend your business
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 You cannot force a recommendation. You can make your business
                 easier to retrieve, identify, verify, and compare—then measure
                 whether it appears more often for the questions buyers ask.
@@ -185,11 +185,11 @@ export default function ChatGptRecommendationGuidePage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">The direct answer</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Build eligibility and evidence, not a magic ranking signal
                 </h2>
               </div>
-              <div className="space-y-5 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-5 text-pretty text-base leading-7 text-muted">
                 <p>
                   OpenAI says any public website can appear in ChatGPT Search,
                   but there is no way to guarantee top placement. Search can
@@ -233,7 +233,7 @@ export default function ChatGptRecommendationGuidePage() {
               <p className="eyebrow">What happens before a mention</p>
               <h2
                 id="selection-process-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 How ChatGPT can reach a business recommendation
               </h2>
@@ -262,19 +262,19 @@ export default function ChatGptRecommendationGuidePage() {
                 ].map(([number, title, description]) => (
                   <div
                     key={number}
-                    className="rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <span className="font-mono text-xs text-emerald-300">
+                    <span className="font-mono text-xs text-accent">
                       {number}
                     </span>
-                    <h3 className="mt-4 font-semibold text-white">{title}</h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">
+                    <h3 className="mt-4 font-semibold text-ink">{title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-muted">
                       {description}
                     </p>
                   </div>
                 ))}
               </div>
-              <p className="mt-5 max-w-3xl text-xs leading-5 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-xs leading-5 text-muted">
                 Steps 1, 2, and 4 are consistent with OpenAI&apos;s public
                 description of ChatGPT Search. Step 3 is the practical
                 publishing inference behind this guide, not a disclosed ranking
@@ -286,7 +286,7 @@ export default function ChatGptRecommendationGuidePage() {
               <p className="eyebrow">The five controllable inputs</p>
               <h2
                 id="five-inputs-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Give retrieval systems clearer, corroborated facts
               </h2>
@@ -294,15 +294,15 @@ export default function ChatGptRecommendationGuidePage() {
                 {inputs.map(({ number, title, summary }) => (
                   <div
                     key={number}
-                    className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8"
+                    className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8"
                   >
-                    <span className="font-mono text-xs text-emerald-300">
+                    <span className="font-mono text-xs text-accent">
                       {number}
                     </span>
-                    <h3 className="mt-4 text-xl font-semibold text-white">
+                    <h3 className="mt-4 text-xl font-semibold text-ink">
                       {title}
                     </h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 text-sm leading-6 text-muted">
                       {summary}
                     </p>
                   </div>
@@ -313,11 +313,11 @@ export default function ChatGptRecommendationGuidePage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">1. Citations</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Earn the right references, not the most links
                 </h2>
               </div>
-              <div className="space-y-4 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-4 text-pretty text-base leading-7 text-muted">
                 <p>
                   Start with places that help a buyer validate the choice:
                   trade publications, local or specialist directories,
@@ -338,11 +338,11 @@ export default function ChatGptRecommendationGuidePage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">2. Structured data</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Make visible facts machine-readable
                 </h2>
               </div>
-              <div className="space-y-4 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-4 text-pretty text-base leading-7 text-muted">
                 <p>
                   Use the most specific valid Schema.org types for the business
                   and page: Organization or LocalBusiness for the entity,
@@ -357,7 +357,7 @@ export default function ChatGptRecommendationGuidePage() {
                   clarity layer, not a hidden place to make claims and not a
                   guarantee that ChatGPT will mention the company. Review the{" "}
                   <a
-                    className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                    className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                     href="https://schema.org/Organization"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -372,11 +372,11 @@ export default function ChatGptRecommendationGuidePage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">3. Reviews</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Build authentic review coverage where the category lives
                 </h2>
               </div>
-              <div className="space-y-4 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-4 text-pretty text-base leading-7 text-muted">
                 <p>
                   Claim and maintain the review profiles buyers use for your
                   industry or location. Ask real customers for honest feedback,
@@ -395,11 +395,11 @@ export default function ChatGptRecommendationGuidePage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">4. Entity consistency</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Resolve who you are before asking to be compared
                 </h2>
               </div>
-              <div className="space-y-4 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-4 text-pretty text-base leading-7 text-muted">
                 <p>
                   Write one canonical fact sheet: company name, aliases,
                   domain, category, one-sentence description, market, service
@@ -420,11 +420,11 @@ export default function ChatGptRecommendationGuidePage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">5. Crawlability</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Let OAI-SearchBot reach the pages that prove the claim
                 </h2>
               </div>
-              <div className="space-y-4 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-4 text-pretty text-base leading-7 text-muted">
                 <p>
                   OpenAI&apos;s publisher guidance says site content must not
                   block OAI-SearchBot if it is to be included in ChatGPT
@@ -434,12 +434,12 @@ export default function ChatGptRecommendationGuidePage() {
                   allows it.
                 </p>
                 <Link
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 underline underline-offset-4"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4"
                   href="/how-to-check-if-oai-searchbot-is-blocked"
                 >
                   Check OAI-SearchBot access step by step <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
-                <pre className="overflow-x-auto rounded-[20px] bg-black/30 p-5 text-sm leading-6 text-zinc-300 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+                <pre className="overflow-x-auto rounded-[20px] bg-white p-5 text-sm leading-6 text-slate-700 inset-ring inset-ring-line">
                   <code>{"User-agent: OAI-SearchBot\nAllow: /"}</code>
                 </pre>
                 <p className="text-sm leading-6">
@@ -448,7 +448,7 @@ export default function ChatGptRecommendationGuidePage() {
                   GPTBot is a separate control for potential model training.
                   Confirm the current distinction in{" "}
                   <a
-                    className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                    className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                     href="https://help.openai.com/en/articles/12627856-publishers-and-developers-faq"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -464,7 +464,7 @@ export default function ChatGptRecommendationGuidePage() {
               <p className="eyebrow">Measure the result</p>
               <h2
                 id="measurement-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Separate technical readiness from actual recommendations
               </h2>
@@ -491,10 +491,10 @@ export default function ChatGptRecommendationGuidePage() {
                 ].map(({ title, text, href, label }) => (
                   <div
                     key={title}
-                    className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8"
+                    className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8"
                   >
-                    <h3 className="font-semibold text-white">{title}</h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">
+                    <h3 className="font-semibold text-ink">{title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-muted">
                       {text}
                     </p>
                     <Button asChild variant="link" className="mt-4 px-0">
@@ -511,7 +511,7 @@ export default function ChatGptRecommendationGuidePage() {
               <p className="eyebrow">Common questions</p>
               <h2
                 id="recommendation-faq-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 ChatGPT business recommendation FAQ
               </h2>
@@ -519,12 +519,12 @@ export default function ChatGptRecommendationGuidePage() {
                 {faqs.map(({ question, answer }) => (
                   <details
                     key={question}
-                    className="group rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="group rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <summary className="cursor-pointer list-none text-balance font-semibold text-white [&::-webkit-details-marker]:hidden">
+                    <summary className="cursor-pointer list-none text-balance font-semibold text-ink [&::-webkit-details-marker]:hidden">
                       {question}
                     </summary>
-                    <p className="mt-3 text-pretty text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 text-pretty text-sm leading-6 text-muted">
                       {answer}
                     </p>
                   </details>
@@ -534,7 +534,7 @@ export default function ChatGptRecommendationGuidePage() {
 
             <AiVisibilityLinkCluster currentPath="/how-to-get-chatgpt-to-recommend-your-business" />
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -545,12 +545,7 @@ export default function ChatGptRecommendationGuidePage() {
                     See what four AI providers say before deciding what to fix.
                   </h2>
                 </div>
-                <MarketingCheckoutButton
-                  label="Run the $9 audit"
-                  variant="secondary"
-                  size="lg"
-                  buttonClassName="bg-zinc-950 text-white hover:bg-zinc-800"
-                />
+                <MarketingCheckoutButton label="Run the $9 audit" size="lg" />
               </div>
             </section>
           </div>

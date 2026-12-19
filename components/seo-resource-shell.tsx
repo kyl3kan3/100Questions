@@ -121,32 +121,32 @@ export function SeoResourceShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
-        <header className="border-b border-white/[0.07]">
+        <header className="border-b border-line">
           <div className="page-shell py-16 sm:py-20 lg:py-24">
-            <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-              <Link className="hover:text-zinc-200" href="/">
+            <nav className="text-xs text-muted" aria-label="Breadcrumb">
+              <Link className="hover:text-ink" href="/">
                 Home
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <Link className="hover:text-zinc-200" href="/resources">
+              <Link className="hover:text-ink" href="/resources">
                 Resources
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <span className="text-zinc-300">{breadcrumb}</span>
+              <span className="text-slate-700">{breadcrumb}</span>
             </nav>
             <Badge
               variant="outline"
-              className="mt-8 border-emerald-300/25 text-emerald-200"
+              className="mt-8 border-accent/20 text-accent"
             >
               {eyebrow}
             </Badge>
-            <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
               {title}
             </h1>
-            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
               {description}
             </p>
             <ContentByline
@@ -183,7 +183,7 @@ export function SeoResourceShell({
             <p className="eyebrow">Common questions</p>
             <h2
               id={faqId}
-              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
             >
               Use the resource without overstating the result
             </h2>
@@ -191,12 +191,12 @@ export function SeoResourceShell({
               {faqs.map((faq) => (
                 <article
                   key={faq.question}
-                  className="rounded-[22px] bg-white/[0.025] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]"
+                  className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line"
                 >
-                  <h3 className="font-semibold leading-6 text-white">
+                  <h3 className="font-semibold leading-6 text-ink">
                     {faq.question}
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     {faq.answer}
                   </p>
                 </article>
@@ -204,7 +204,7 @@ export function SeoResourceShell({
             </div>
           </section>
 
-          <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+          <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">
               Apply this resource
             </p>
@@ -213,17 +213,12 @@ export function SeoResourceShell({
                 <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em]">
                   Put {breadcrumb.toLowerCase()} into a measured workflow
                 </h2>
-                <p className="mt-3 max-w-2xl leading-7 text-zinc-800">
+                <p className="mt-3 max-w-2xl leading-7 text-slate-700">
                   Preserve the questions, conditions, answers, citations, and
                   failures so the next decision rests on inspectable evidence.
                 </p>
               </div>
-              <Button
-                asChild
-                size="lg"
-                variant="secondary"
-                className="bg-zinc-950 text-white hover:bg-zinc-800"
-              >
+              <Button asChild size="lg">
                 <Link href={closingHref}>
                   {closingLabel} <ArrowRight aria-hidden="true" />
                 </Link>

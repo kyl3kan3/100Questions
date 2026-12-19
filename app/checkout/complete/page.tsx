@@ -32,7 +32,7 @@ function StatusCard({
       <CardHeader>
         <CardTitle as="h1">{title}</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-5 text-sm leading-6 text-zinc-300">
+      <CardContent className="space-y-5 text-sm leading-6 text-slate-700">
         {children}
       </CardContent>
     </Card>
@@ -65,7 +65,7 @@ export default async function CheckoutCompletePage({
   }
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[#070908] px-4 py-12">
+    <main className="grid min-h-screen place-items-center bg-background px-4 py-12">
       <div className="flex w-full flex-col items-center gap-8">
         <Link href="/" aria-label="Return to 100 Questions home">
           <BrandMark />

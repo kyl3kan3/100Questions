@@ -134,21 +134,21 @@ const structuredData = {
 export default function AboutPage() {
   return (
     <>
-      <main className="min-h-screen bg-[#070908] text-zinc-100">
+      <main className="min-h-screen bg-background text-ink">
         <MarketingHeader />
 
         <section className="page-shell py-20 md:py-28">
           <div className="max-w-3xl animate-enter">
             <Badge
               variant="outline"
-              className="mb-7 border-emerald-300/25 text-emerald-200"
+              className="mb-7 border-accent/20 text-accent"
             >
               About 100 Questions
             </Badge>
-            <h1 className="text-balance text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-white sm:text-6xl">
+            <h1 className="text-balance text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-ink sm:text-6xl">
               A clearer way to measure whether AI finds your brand.
             </h1>
-            <p className="mt-7 max-w-2xl text-pretty text-lg leading-8 text-zinc-400">
+            <p className="mt-7 max-w-2xl text-pretty text-lg leading-8 text-muted">
               100 Questions turns a vague concern—“do AI systems recommend
               us?”—into a reviewable benchmark with frozen questions,
               web-grounded answers, source evidence, and explicit limits.
@@ -166,15 +166,15 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="border-y border-white/[0.07] bg-white/[0.018]">
+        <section className="border-y border-line bg-white">
           <div className="page-shell grid gap-12 py-16 md:grid-cols-2 md:py-20">
             <div>
               <p className="eyebrow">Why it exists</p>
-              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                 AI visibility should be inspectable, not mystical.
               </h2>
             </div>
-            <div className="space-y-5 text-pretty text-base leading-7 text-zinc-400">
+            <div className="space-y-5 text-pretty text-base leading-7 text-muted">
               <p>
                 AI answer systems can mention a brand, omit it, cite its
                 website, or favor a competitor. A single unexplained score
@@ -194,10 +194,10 @@ export default function AboutPage() {
         <section className="page-shell py-20 md:py-28">
           <div className="max-w-2xl">
             <p className="eyebrow">Measurement principles</p>
-            <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+            <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
               Trust comes from showing the work.
             </h2>
-            <p className="mt-5 text-pretty text-base leading-7 text-zinc-400">
+            <p className="mt-5 text-pretty text-base leading-7 text-muted">
               These principles shape the product, the public methodology, and
               the way every result is described.
             </p>
@@ -205,15 +205,15 @@ export default function AboutPage() {
 
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {principles.map(({ icon: Icon, title, description }) => (
-              <Card className="bg-[#0b0e0c]" key={title}>
+              <Card key={title}>
                 <CardContent className="p-6 sm:p-7">
-                  <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-300/10 text-emerald-300 shadow-[inset_0_0_0_1px_rgba(110,231,183,0.12)]">
+                  <div className="flex size-10 items-center justify-center rounded-xl bg-tint text-accent inset-ring inset-ring-accent/15">
                     <Icon aria-hidden="true" className="size-5" />
                   </div>
-                  <h3 className="mt-5 text-balance font-semibold text-white">
+                  <h3 className="mt-5 text-balance font-semibold text-ink">
                     {title}
                   </h3>
-                  <p className="mt-2 text-pretty text-sm leading-6 text-zinc-400">
+                  <p className="mt-2 text-pretty text-sm leading-6 text-muted">
                     {description}
                   </p>
                 </CardContent>
@@ -222,21 +222,21 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section id="kyle" className="scroll-mt-12 border-t border-white/[0.07] bg-white/[0.018]">
+        <section id="kyle" className="scroll-mt-12 border-t border-line bg-white">
           <div className="page-shell grid gap-10 py-16 md:grid-cols-[0.75fr_1.25fr] md:py-20">
             <div>
               <p className="eyebrow">Editorial accountability</p>
-              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+              <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                 Meet the person accountable for the product and guides.
               </h2>
             </div>
-            <div className="space-y-6 text-pretty text-base leading-7 text-zinc-400">
+            <div className="space-y-6 text-pretty text-base leading-7 text-muted">
               <div>
-                <h3 className="text-xl font-semibold text-white">{EDITORIAL_AUTHOR.name}</h3>
-                <p className="mt-1 text-sm text-emerald-200">{EDITORIAL_AUTHOR.role}</p>
+                <h3 className="text-xl font-semibold text-ink">{EDITORIAL_AUTHOR.name}</h3>
+                <p className="mt-1 text-sm text-accent">{EDITORIAL_AUTHOR.role}</p>
                 <p className="mt-4">{EDITORIAL_AUTHOR.description}</p>
                 <a
-                  className="mt-4 inline-flex min-h-10 items-center text-sm font-semibold text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                  className="mt-4 inline-flex min-h-10 items-center text-sm font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                   href={EDITORIAL_AUTHOR.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -245,30 +245,30 @@ export default function AboutPage() {
                 </a>
               </div>
               <div>
-                <h3 className="font-semibold text-white">Areas of responsibility</h3>
+                <h3 className="font-semibold text-ink">Areas of responsibility</h3>
                 <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                   {EDITORIAL_AUTHOR.areas.map((area) => (
-                    <li key={area} className="rounded-xl bg-white/[0.035] px-4 py-3 text-sm text-zinc-300">
+                    <li key={area} className="rounded-xl bg-background px-4 py-3 text-sm text-slate-700">
                       {area}
                     </li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold text-white">Editorial and testing method</h3>
+                <h3 className="font-semibold text-ink">Editorial and testing method</h3>
                 <ol className="mt-3 space-y-3 text-sm leading-6">
                   {EDITORIAL_METHOD.map((item, index) => (
                     <li key={item} className="flex gap-3">
-                      <span className="font-mono text-emerald-300">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="font-mono text-accent">{String(index + 1).padStart(2, "0")}</span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ol>
               </div>
-              <p className="rounded-2xl border border-amber-200/15 bg-amber-200/[0.035] p-4 text-sm leading-6 text-zinc-300">
+              <p className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-slate-700">
                 No unverified degrees, certifications, independent-review claims,
                 customer ratings, or professional credentials are published.
-                Corrections can be sent through the <Link className="text-emerald-300 hover:text-emerald-200" href="/contact">contact page</Link>.
+                Corrections can be sent through the <Link className="text-accent hover:text-blue-800" href="/contact">contact page</Link>.
               </p>
             </div>
           </div>
@@ -276,12 +276,12 @@ export default function AboutPage() {
 
         <FeaturedOnSection />
 
-        <section className="border-t border-white/[0.07]">
+        <section className="border-t border-line">
           <div className="page-shell py-20 md:py-24">
-            <div className="grid gap-10 rounded-[28px] bg-emerald-300/[0.025] p-7 shadow-[inset_0_0_0_1px_rgba(110,231,183,0.15)] sm:p-9 lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="grid gap-10 rounded-[28px] bg-tint p-7 inset-ring inset-ring-accent/15 sm:p-9 lg:grid-cols-[0.85fr_1.15fr]">
               <div>
                 <p className="eyebrow">What it is—and is not</p>
-                <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Directional evidence for better decisions.
                 </h2>
               </div>
@@ -307,14 +307,14 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="border-t border-white/[0.07]">
+        <section className="border-t border-line">
           <div className="page-shell flex flex-col gap-7 py-16 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="eyebrow">Verify the details</p>
-              <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+              <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                 Read the definitions before trusting the score.
               </h2>
-              <p className="mt-3 max-w-2xl text-pretty text-sm leading-6 text-zinc-400">
+              <p className="mt-3 max-w-2xl text-pretty text-sm leading-6 text-muted">
                 The methodology documents question construction, grounding
                 eligibility, denominators, coverage rules, retention, and known
                 limitations.
@@ -335,9 +335,9 @@ export default function AboutPage() {
 
 function Fact({ term, detail }: { term: string; detail: string }) {
   return (
-    <div className="rounded-2xl bg-black/20 p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]">
-      <dt className="font-medium text-zinc-200">{term}</dt>
-      <dd className="mt-2 text-pretty leading-6 text-zinc-400">{detail}</dd>
+    <div className="rounded-2xl bg-white p-5 inset-ring inset-ring-line">
+      <dt className="font-medium text-ink">{term}</dt>
+      <dd className="mt-2 text-pretty leading-6 text-muted">{detail}</dd>
     </div>
   );
 }

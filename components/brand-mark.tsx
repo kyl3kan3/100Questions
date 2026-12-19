@@ -18,7 +18,7 @@ function BrandMark({
       data-slot="brand-mark"
       role="img"
       aria-label={ariaLabel}
-      className={cn("inline-flex items-center gap-3", className)}
+      className={cn("inline-flex items-center gap-2 align-middle", className)}
       {...props}
     >
       <Image
@@ -27,11 +27,11 @@ function BrandMark({
         alt="100 Questions logo"
         width={40}
         height={40}
-        className="size-10 shrink-0 drop-shadow-[0_8px_18px_rgba(110,231,183,0.2)]"
+        className="size-8 shrink-0 sm:size-9"
         priority
       />
       {showName ? (
-        <span className="text-balance text-sm font-semibold tracking-[-0.015em] text-zinc-50">
+        <span className="whitespace-nowrap text-lg font-bold tracking-[-0.055em] text-ink sm:text-[1.35rem]">
           100 Questions
         </span>
       ) : null}

@@ -172,34 +172,34 @@ export default function AiVisibilityAuditChecklistPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
-        <header className="border-b border-white/[0.07]">
+        <header className="border-b border-line">
           <div className="page-shell py-16 sm:py-20 lg:py-24">
-            <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-              <Link className="hover:text-zinc-200" href="/">
+            <nav className="text-xs text-muted" aria-label="Breadcrumb">
+              <Link className="hover:text-ink" href="/">
                 Home
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <Link className="hover:text-zinc-200" href="/resources">
+              <Link className="hover:text-ink" href="/resources">
                 Resources
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <span className="text-zinc-300">
+              <span className="text-slate-700">
                 AI visibility audit checklist
               </span>
             </nav>
             <Badge
               variant="outline"
-              className="mt-8 border-emerald-300/25 text-emerald-200"
+              className="mt-8 border-accent/20 text-accent"
             >
               Free agency resource
             </Badge>
-            <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
               AI visibility audit checklist
             </h1>
-            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
               A reusable 24-point worksheet for reviewing whether a brand can
               be retrieved, understood, supported, and measured across
               AI-generated answers.
@@ -235,12 +235,12 @@ export default function AiVisibilityAuditChecklistPage() {
               <p className="eyebrow">How to use it</p>
               <h2
                 id="use-checklist-heading"
-                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 Audit first, prioritize second
               </h2>
             </div>
-            <div className="space-y-4 text-pretty leading-7 text-zinc-400">
+            <div className="space-y-4 text-pretty leading-7 text-muted">
               <p>
                 Complete the checklist against one brand and one defined
                 market. Attach URLs or evidence in the worksheet notes rather
@@ -260,13 +260,13 @@ export default function AiVisibilityAuditChecklistPage() {
                 <p className="eyebrow">24-point worksheet</p>
                 <h2
                   id="checklist-heading"
-                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
                 >
                   Work from access to evidence, then measurement
                 </h2>
               </div>
               <ClipboardCheck
-                className="hidden size-8 text-emerald-300 sm:block"
+                className="hidden size-8 text-accent sm:block"
                 aria-hidden="true"
               />
             </div>
@@ -274,17 +274,17 @@ export default function AiVisibilityAuditChecklistPage() {
               {checklist.map((section, sectionIndex) => (
                 <article
                   key={section.title}
-                  className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-7"
+                  className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-7"
                 >
                   <div className="flex items-start gap-4">
-                    <span className="font-mono text-xs text-emerald-300">
+                    <span className="font-mono text-xs text-accent">
                       {String(sectionIndex + 1).padStart(2, "0")}
                     </span>
                     <div>
-                      <h3 className="font-semibold text-white">
+                      <h3 className="font-semibold text-ink">
                         {section.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-6 text-zinc-400">
+                      <p className="mt-2 text-sm leading-6 text-muted">
                         {section.description}
                       </p>
                     </div>
@@ -293,10 +293,10 @@ export default function AiVisibilityAuditChecklistPage() {
                     {section.items.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-3 text-sm leading-6 text-zinc-300"
+                        className="flex items-start gap-3 text-sm leading-6 text-slate-700"
                       >
                         <span
-                          className="mt-1.5 size-3.5 shrink-0 rounded-sm border border-zinc-600"
+                          className="mt-1.5 size-3.5 shrink-0 rounded-sm border border-slate-400"
                           aria-hidden="true"
                         />
                         {item}
@@ -308,7 +308,7 @@ export default function AiVisibilityAuditChecklistPage() {
             </div>
           </section>
 
-          <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+          <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
             <CheckCircle2 className="size-6" aria-hidden="true" />
             <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
@@ -320,12 +320,7 @@ export default function AiVisibilityAuditChecklistPage() {
                   actions in a full sample report.
                 </h2>
               </div>
-              <Button
-                asChild
-                variant="secondary"
-                size="lg"
-                className="bg-zinc-950 text-white hover:bg-zinc-800"
-              >
+              <Button asChild size="lg">
                 <Link href="/sample-report">
                   Open the sample report <ArrowRight aria-hidden="true" />
                 </Link>

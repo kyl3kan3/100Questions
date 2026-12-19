@@ -163,29 +163,29 @@ export default function AiVisibilityToolsPricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">AI visibility tools pricing</span>
+                <span className="text-slate-700">AI visibility tools pricing</span>
               </nav>
               <Badge
                 variant="outline"
-                className="mt-8 border-emerald-300/25 text-emerald-200"
+                className="mt-8 border-accent/20 text-accent"
               >
                 $9 prepaid audit vs. $29–$1,000+/mo trackers · updated December 13, 2026
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 What AI visibility tools cost in 2026
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 Direct answer: A frozen cross-model AI visibility audit costs $9 once with 100 Questions (OpenAI, Claude, Gemini, and Grok; no subscription), while recurring daily monitoring subscriptions start around $29/month (Otterly Lite) and scale to $95–$495+/month or custom enterprise contracts. This page lists published prices across five options—vendor pages checked September 2, 2026; 100 Questions packages verified December 13, 2026.
               </p>
               <ContentByline
@@ -203,13 +203,13 @@ export default function AiVisibilityToolsPricingPage() {
               <p className="eyebrow">Sourced table</p>
               <h2
                 id="pricing-table-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Published prices as of September 2, 2026
               </h2>
-              <div className="mt-8 overflow-x-auto rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+              <div className="mt-8 overflow-x-auto rounded-[24px] inset-ring inset-ring-line">
                 <table className="min-w-[960px] text-left text-sm">
-                  <thead className="bg-[#0b0e0c] text-zinc-200">
+                  <thead className="bg-white text-ink">
                     <tr>
                       <th className="p-5 font-semibold">Product</th>
                       <th className="p-5 font-semibold">Model</th>
@@ -223,12 +223,12 @@ export default function AiVisibilityToolsPricingPage() {
                     {pricingRows.map((row) => (
                       <tr
                         key={row.product}
-                        className="border-t border-white/[0.07] bg-[#0b0e0c] align-top"
+                        className="border-t border-line bg-white align-top"
                       >
-                        <th className="p-5 font-semibold text-white">
+                        <th className="p-5 font-semibold text-ink">
                           {row.product}
                           <a
-                            className="mt-2 flex items-center gap-1 text-xs font-normal text-emerald-300 hover:text-emerald-200"
+                            className="mt-2 flex items-center gap-1 text-xs font-normal text-accent hover:text-blue-800"
                             href={row.source}
                             target={
                               row.source.startsWith("http") &&
@@ -248,17 +248,17 @@ export default function AiVisibilityToolsPricingPage() {
                             <span className="sr-only"> at {row.sourceLabel}</span>
                           </a>
                         </th>
-                        <td className="p-5 leading-6 text-zinc-300">{row.model}</td>
-                        <td className="p-5 leading-6 text-zinc-300">{row.entry}</td>
-                        <td className="p-5 leading-6 text-zinc-300">{row.mid}</td>
-                        <td className="p-5 leading-6 text-zinc-300">{row.enterprise}</td>
-                        <td className="max-w-xs p-5 leading-6 text-zinc-400">{row.notes}</td>
+                        <td className="p-5 leading-6 text-slate-700">{row.model}</td>
+                        <td className="p-5 leading-6 text-slate-700">{row.entry}</td>
+                        <td className="p-5 leading-6 text-slate-700">{row.mid}</td>
+                        <td className="p-5 leading-6 text-slate-700">{row.enterprise}</td>
+                        <td className="max-w-xs p-5 leading-6 text-muted">{row.notes}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <p className="mt-5 max-w-3xl text-xs leading-5 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-xs leading-5 text-muted">
                 Peec AI dollar amounts are from July 10, 2026 because the September
                 2, 2026 HTML page did not show dollars. All other rows were reviewed
                 from first-party pages on September 2, 2026.
@@ -266,27 +266,27 @@ export default function AiVisibilityToolsPricingPage() {
             </section>
 
             <section className="grid gap-5 lg:grid-cols-2" aria-labelledby="audit-vs-sub-heading">
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 sm:p-8">
+              <div className="rounded-[24px] bg-white p-6 sm:p-8">
                 <p className="eyebrow">Prepaid audit</p>
                 <h2
                   id="audit-vs-sub-heading"
-                  className="mt-4 text-2xl font-semibold text-white"
+                  className="mt-4 text-2xl font-semibold text-ink"
                 >
                   100 Questions is credits, not seats
                 </h2>
-                <p className="mt-4 text-sm leading-6 text-zinc-400">
+                <p className="mt-4 text-sm leading-6 text-muted">
                   The $9 introductory benchmark is a one-time prepaid credit, not a
                   monthly subscription. Later packages are $15 for one run, $39 for
                   three, or $99 for ten. Credits remain valid for 12 months. Answer
                   evidence is retained for 30 days.
                 </p>
               </div>
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 sm:p-8">
+              <div className="rounded-[24px] bg-white p-6 sm:p-8">
                 <p className="eyebrow">Subscriptions</p>
-                <h2 className="mt-4 text-2xl font-semibold text-white">
+                <h2 className="mt-4 text-2xl font-semibold text-ink">
                   Add-ons change the real total
                 </h2>
-                <p className="mt-4 text-sm leading-6 text-zinc-400">
+                <p className="mt-4 text-sm leading-6 text-muted">
                   Otterly, Profound, Peec, and AthenaHQ prices above are entry and
                   mid-tier signals. Engine add-ons, extra prompt packs, domains,
                   seats, and unpublished enterprise tiers can raise the annual
@@ -299,33 +299,33 @@ export default function AiVisibilityToolsPricingPage() {
               <p className="eyebrow">Interpretation limits</p>
               <h2
                 id="limitations-heading"
-                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 What this page does not claim
               </h2>
-              <ul className="mt-6 list-disc space-y-3 pl-5 text-sm leading-6 text-zinc-400">
+              <ul className="mt-6 list-disc space-y-3 pl-5 text-sm leading-6 text-muted">
                 {limitations.map((limitation) => (
                   <li key={limitation}>{limitation}</li>
                 ))}
               </ul>
-              <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
                 For job-based comparisons, see{" "}
                 <Link
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                   href="/ai-visibility-audit-vs-monitoring"
                 >
                   audit vs monitoring
                 </Link>
                 ,{" "}
                 <Link
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                   href="/profound-alternative"
                 >
                   Profound alternatives
                 </Link>
                 , and{" "}
                 <Link
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                   href="/otterly-alternative"
                 >
                   Otterly alternatives
@@ -338,7 +338,7 @@ export default function AiVisibilityToolsPricingPage() {
               <p className="eyebrow">Questions buyers ask</p>
               <h2
                 id="pricing-faq-heading"
-                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 Frequently asked questions
               </h2>
@@ -346,10 +346,10 @@ export default function AiVisibilityToolsPricingPage() {
                 {faqs.map(({ question, answer }) => (
                   <section
                     key={question}
-                    className="rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <h3 className="text-balance font-semibold text-white">{question}</h3>
-                    <p className="mt-3 text-pretty text-sm leading-6 text-zinc-400">
+                    <h3 className="text-balance font-semibold text-ink">{question}</h3>
+                    <p className="mt-3 text-pretty text-sm leading-6 text-muted">
                       {answer}
                     </p>
                   </section>
@@ -357,7 +357,7 @@ export default function AiVisibilityToolsPricingPage() {
               </div>
             </section>
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -368,12 +368,7 @@ export default function AiVisibilityToolsPricingPage() {
                     Run one prepaid benchmark for $9.
                   </h2>
                 </div>
-                <Button
-                  asChild
-                  variant="secondary"
-                  size="lg"
-                  className="bg-zinc-950 text-white hover:bg-zinc-800"
-                >
+                <Button asChild size="lg">
                   <Link href="/pricing">
                     View pricing <ArrowRight />
                   </Link>

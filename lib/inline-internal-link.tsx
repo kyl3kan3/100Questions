@@ -5,7 +5,7 @@ const MARKER_PATTERN = /\[\[([^|\]]+)\|([^\]]+)\]\]/g;
 const MARKER_STRIP_PATTERN = /\[\[([^|\]]+)\|([^\]]+)\]\]/g;
 
 export const DEFAULT_INLINE_INTERNAL_LINK_CLASS =
-  "text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200";
+  "text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800";
 
 export function stripInlineInternalLinkMarkers(text: string): string {
   return text.replace(MARKER_STRIP_PATTERN, "$2");

@@ -60,7 +60,7 @@ export function AiVisibilityLinkCluster({
       <p className="eyebrow">Related paths</p>
       <h2
         id="ai-visibility-paths-heading"
-        className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+        className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
       >
         Continue the AI visibility workflow
       </h2>
@@ -72,21 +72,21 @@ export function AiVisibilityLinkCluster({
             <Link
               key={href}
               href={href}
-              className="rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] transition hover:bg-white/[0.045]"
+              className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line transition hover:bg-tint"
             >
-              <h3 className="font-semibold text-emerald-300">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-400">
+              <h3 className="font-semibold text-accent">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted">
                 {description}
               </p>
             </Link>
           ))}
       </div>
-      <p className="mt-6 max-w-3xl text-sm leading-6 text-zinc-400">
+      <p className="mt-6 max-w-3xl text-sm leading-6 text-muted">
         When you are ready to compare actual answers across four AI providers,
         review the{" "}
         <Link
           href="/ai-search-visibility-tool"
-          className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+          className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
         >
           frozen 100-answer benchmark
         </Link>

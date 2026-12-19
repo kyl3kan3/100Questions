@@ -189,37 +189,37 @@ export default function AiVisibilityAuditVsMonitoringPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">Audit vs monitoring</span>
+                <span className="text-slate-700">Audit vs monitoring</span>
               </nav>
               <Badge
                 variant="outline"
-                className="mt-8 border-emerald-300/25 text-emerald-200"
+                className="mt-8 border-accent/20 text-accent"
               >
                 Buying guide · reviewed September 2, 2026
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 Do you need an AI visibility subscription? Snapshot benchmark vs
                 continuous GEO monitoring
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 Many teams buy a subscription because monitoring is the default
                 category story. The better question is which measurement job you
                 are hiring a product to do: a frozen evidence-linked snapshot, or
                 daily checks on a living prompt program.
               </p>
-              <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-400">
-                <strong className="font-medium text-zinc-300">Disclosure:</strong>{" "}
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
+                <strong className="font-medium text-slate-700">Disclosure:</strong>{" "}
                 100 Questions publishes this page and sells prepaid benchmark
                 credits. It is a snapshot with evidence, not a replacement for
                 daily tracking, Perplexity monitoring, or enterprise AEO operations.
@@ -239,13 +239,13 @@ export default function AiVisibilityAuditVsMonitoringPage() {
               <p className="eyebrow">Side by side</p>
               <h2
                 id="comparison-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Snapshot benchmark vs continuous monitor
               </h2>
-              <div className="mt-8 overflow-x-auto rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+              <div className="mt-8 overflow-x-auto rounded-[24px] inset-ring inset-ring-line">
                 <table className="min-w-[820px] text-left text-sm">
-                  <thead className="bg-[#0b0e0c] text-zinc-200">
+                  <thead className="bg-white text-ink">
                     <tr>
                       <th className="p-5 font-semibold">Dimension</th>
                       <th className="p-5 font-semibold">Prepaid audit (snapshot)</th>
@@ -256,13 +256,13 @@ export default function AiVisibilityAuditVsMonitoringPage() {
                     {comparisonRows.map((row) => (
                       <tr
                         key={row.dimension}
-                        className="border-t border-white/[0.07] bg-[#0b0e0c] align-top"
+                        className="border-t border-line bg-white align-top"
                       >
-                        <th className="p-5 font-semibold text-white">{row.dimension}</th>
-                        <td className="max-w-sm p-5 leading-6 text-zinc-300">
+                        <th className="p-5 font-semibold text-ink">{row.dimension}</th>
+                        <td className="max-w-sm p-5 leading-6 text-slate-700">
                           {row.snapshot}
                         </td>
-                        <td className="max-w-sm p-5 leading-6 text-zinc-400">
+                        <td className="max-w-sm p-5 leading-6 text-muted">
                           {row.monitor}
                         </td>
                       </tr>
@@ -273,26 +273,26 @@ export default function AiVisibilityAuditVsMonitoringPage() {
             </section>
 
             <section className="grid gap-5 lg:grid-cols-2" aria-labelledby="when-snapshot-heading">
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 sm:p-8">
+              <div className="rounded-[24px] bg-white p-6 sm:p-8">
                 <p className="eyebrow">When a snapshot is enough</p>
                 <h2
                   id="when-snapshot-heading"
-                  className="mt-4 text-2xl font-semibold text-white"
+                  className="mt-4 text-2xl font-semibold text-ink"
                 >
                   You need a bounded deliverable
                 </h2>
-                <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-6 text-zinc-400">
+                <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-6 text-muted">
                   {snapshotEnough.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 sm:p-8">
+              <div className="rounded-[24px] bg-white p-6 sm:p-8">
                 <p className="eyebrow">When to pay for monitoring</p>
-                <h2 className="mt-4 text-2xl font-semibold text-white">
+                <h2 className="mt-4 text-2xl font-semibold text-ink">
                   Continuity is the actual job
                 </h2>
-                <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-6 text-zinc-400">
+                <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-6 text-muted">
                   {monitoringBetter.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -304,18 +304,18 @@ export default function AiVisibilityAuditVsMonitoringPage() {
               <p className="eyebrow">12-month cash view</p>
               <h2
                 id="cash-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 What each model costs over a year
               </h2>
-              <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
                 This table compares common jobs, not every vendor bundle. Monitoring
                 figures use published entry tiers; add-ons and enterprise plans can
                 cost more. 100 Questions uses prepaid credits with no seat fees.
               </p>
-              <div className="mt-8 overflow-x-auto rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+              <div className="mt-8 overflow-x-auto rounded-[24px] inset-ring inset-ring-line">
                 <table className="min-w-[820px] text-left text-sm">
-                  <thead className="bg-[#0b0e0c] text-zinc-200">
+                  <thead className="bg-white text-ink">
                     <tr>
                       <th className="p-5 font-semibold">Scenario (12 months)</th>
                       <th className="p-5 font-semibold">Prepaid snapshot</th>
@@ -326,13 +326,13 @@ export default function AiVisibilityAuditVsMonitoringPage() {
                     {cashRows.map((row) => (
                       <tr
                         key={row.scenario}
-                        className="border-t border-white/[0.07] bg-[#0b0e0c] align-top"
+                        className="border-t border-line bg-white align-top"
                       >
-                        <th className="p-5 font-semibold text-white">{row.scenario}</th>
-                        <td className="max-w-sm p-5 leading-6 text-zinc-300">
+                        <th className="p-5 font-semibold text-ink">{row.scenario}</th>
+                        <td className="max-w-sm p-5 leading-6 text-slate-700">
                           {row.snapshot}
                         </td>
-                        <td className="max-w-sm p-5 leading-6 text-zinc-400">
+                        <td className="max-w-sm p-5 leading-6 text-muted">
                           {row.monitor}
                         </td>
                       </tr>
@@ -340,10 +340,10 @@ export default function AiVisibilityAuditVsMonitoringPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-5 max-w-3xl text-xs leading-5 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-xs leading-5 text-muted">
                 See sourced vendor prices in{" "}
                 <Link
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                   href="/ai-visibility-tools-pricing"
                 >
                   what AI visibility tools cost in 2026
@@ -356,11 +356,11 @@ export default function AiVisibilityAuditVsMonitoringPage() {
               <p className="eyebrow">Interpretation limits</p>
               <h2
                 id="limitations-heading"
-                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 What this guide does not claim
               </h2>
-              <ul className="mt-6 list-disc space-y-3 pl-5 text-sm leading-6 text-zinc-400">
+              <ul className="mt-6 list-disc space-y-3 pl-5 text-sm leading-6 text-muted">
                 {limitations.map((limitation) => (
                   <li key={limitation}>{limitation}</li>
                 ))}
@@ -371,7 +371,7 @@ export default function AiVisibilityAuditVsMonitoringPage() {
               <p className="eyebrow">Questions buyers ask</p>
               <h2
                 id="audit-faq-heading"
-                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 Frequently asked questions
               </h2>
@@ -379,26 +379,26 @@ export default function AiVisibilityAuditVsMonitoringPage() {
                 {faqs.map(({ question, answer }) => (
                   <section
                     key={question}
-                    className="rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <h3 className="text-balance font-semibold text-white">{question}</h3>
-                    <p className="mt-3 text-pretty text-sm leading-6 text-zinc-400">
+                    <h3 className="text-balance font-semibold text-ink">{question}</h3>
+                    <p className="mt-3 text-pretty text-sm leading-6 text-muted">
                       {answer}
                     </p>
                   </section>
                 ))}
               </div>
-              <p className="mt-6 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-sm leading-6 text-muted">
                 For product-specific alternatives, compare{" "}
                 <Link
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                   href="/otterly-alternative"
                 >
                   Otterly.AI alternatives
                 </Link>{" "}
                 and{" "}
                 <Link
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                   href="/profound-alternative"
                 >
                   Profound alternatives
@@ -407,7 +407,7 @@ export default function AiVisibilityAuditVsMonitoringPage() {
               </p>
             </section>
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -417,7 +417,7 @@ export default function AiVisibilityAuditVsMonitoringPage() {
                   <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em]">
                     Run one frozen benchmark for $9.
                   </h2>
-                  <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-800">
+                  <p className="mt-3 max-w-xl text-sm leading-6 text-slate-700">
                     Read the{" "}
                     <Link
                       className="font-medium underline underline-offset-4"
@@ -428,12 +428,7 @@ export default function AiVisibilityAuditVsMonitoringPage() {
                     to see what a snapshot deliverable includes.
                   </p>
                 </div>
-                <Button
-                  asChild
-                  variant="secondary"
-                  size="lg"
-                  className="bg-zinc-950 text-white hover:bg-zinc-800"
-                >
+                <Button asChild size="lg">
                   <Link href="/auth/sign-up">
                     Start a benchmark <ArrowRight />
                   </Link>

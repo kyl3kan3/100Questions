@@ -66,28 +66,28 @@ export default function GoogleAlertsChatGptMentionsPage() {
       />
 
       <section className="grid gap-5 lg:grid-cols-2" aria-labelledby="short-answer-heading">
-        <article className="rounded-[26px] bg-[#0b0e0c] p-7 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8">
-          <BellRing className="size-6 text-emerald-300" aria-hidden="true" />
+        <article className="rounded-[26px] bg-white p-7 inset-ring inset-ring-line sm:p-8">
+          <BellRing className="size-6 text-accent" aria-hidden="true" />
           <p className="eyebrow mt-5">What Google Alerts sees</p>
-          <h2 id="short-answer-heading" className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white">
+          <h2 id="short-answer-heading" className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ink">
             New matching Google Search results
           </h2>
-          <p className="mt-4 leading-7 text-zinc-400">
+          <p className="mt-4 leading-7 text-muted">
             Google says Alerts sends email when new results for a topic appear
             in Google Search. It is useful for public web mentions, news,
             product references, and named-query discovery.
           </p>
-          <a className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 underline underline-offset-4" href="https://support.google.com/websearch/answer/4815696?hl=en" target="_blank" rel="noreferrer">
+          <a className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4" href="https://support.google.com/websearch/answer/4815696?hl=en" target="_blank" rel="noreferrer">
             Read Google Search Help <ExternalLink className="size-4" aria-hidden="true" />
           </a>
         </article>
-        <article className="rounded-[26px] bg-[#0b0e0c] p-7 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8">
-          <MessageSquareText className="size-6 text-amber-300" aria-hidden="true" />
+        <article className="rounded-[26px] bg-white p-7 inset-ring inset-ring-line sm:p-8">
+          <MessageSquareText className="size-6 text-amber-900" aria-hidden="true" />
           <p className="eyebrow mt-5">What it does not see</p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white">
+          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ink">
             Brand inclusion inside a generated answer
           </h2>
-          <p className="mt-4 leading-7 text-zinc-400">
+          <p className="mt-4 leading-7 text-muted">
             A matching web result does not prove ChatGPT mentioned the brand,
             recommended it, used its site as a source, or described it
             correctly. Those are answer-level events that must be collected
@@ -98,12 +98,12 @@ export default function GoogleAlertsChatGptMentionsPage() {
 
       <section aria-labelledby="comparison-heading">
         <p className="eyebrow">Three different monitoring jobs</p>
-        <h2 id="comparison-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+        <h2 id="comparison-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
           Google Alerts complements AI visibility testing; it does not replace it
         </h2>
-        <div className="mt-8 overflow-x-auto rounded-[26px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+        <div className="mt-8 overflow-x-auto rounded-[26px] inset-ring inset-ring-line">
           <table className="w-full min-w-[760px] border-collapse text-left text-sm">
-            <thead className="bg-white/[0.05] text-zinc-200">
+            <thead className="bg-slate-100 text-ink">
               <tr>
                 {['Method', 'Evidence captured', 'Web results', 'AI mentions', 'AI citations', 'Best use'].map((heading) => (
                   <th key={heading} className="px-5 py-4 font-semibold">{heading}</th>
@@ -112,12 +112,12 @@ export default function GoogleAlertsChatGptMentionsPage() {
             </thead>
             <tbody>
               {comparison.map(([method, evidence, web, mentions, citations, use]) => (
-                <tr key={method} className="border-t border-white/[0.08] bg-[#0b0e0c] text-zinc-400">
-                  <th className="px-5 py-4 font-semibold text-white">{method}</th>
+                <tr key={method} className="border-t border-line bg-white text-muted">
+                  <th className="px-5 py-4 font-semibold text-ink">{method}</th>
                   <td className="max-w-xs px-5 py-4 leading-6">{evidence}</td>
                   {[web, mentions, citations].map((value, index) => (
                     <td key={index} className="px-5 py-4">
-                      {value ? <Check className="size-4 text-emerald-300" aria-label="Yes" /> : <X className="size-4 text-zinc-600" aria-label="No" />}
+                      {value ? <Check className="size-4 text-emerald-700" aria-label="Yes" /> : <X className="size-4 text-muted" aria-label="No" />}
                     </td>
                   ))}
                   <td className="px-5 py-4 leading-6">{use}</td>
@@ -131,7 +131,7 @@ export default function GoogleAlertsChatGptMentionsPage() {
       <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]" aria-labelledby="stack-heading">
         <div>
           <p className="eyebrow">A practical monitoring stack</p>
-          <h2 id="stack-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+          <h2 id="stack-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
             Preserve two evidence streams
           </h2>
         </div>
@@ -142,24 +142,24 @@ export default function GoogleAlertsChatGptMentionsPage() {
             ["Store answers, citations, competitors, and failures", "A result without its source evidence and test condition is not a reliable benchmark."],
             ["Rerun only when the decision calls for it", "Use a bounded rerun after meaningful content, entity, authority, or product changes. Buy continuous tracking only when daily alerts create value."],
           ].map(([title, description], index) => (
-            <li key={title} className="rounded-[20px] bg-white/[0.025] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
+            <li key={title} className="rounded-[20px] bg-white p-5 inset-ring inset-ring-line">
               <div className="flex gap-4">
-                <span className="font-mono text-xs text-emerald-300">0{index + 1}</span>
-                <div><h3 className="font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-zinc-400">{description}</p></div>
+                <span className="font-mono text-xs text-accent">0{index + 1}</span>
+                <div><h3 className="font-semibold text-ink">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{description}</p></div>
               </div>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+      <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
         <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">Measure the missing surface</p>
         <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em]">See whether four AI providers mention, cite, or replace your brand.</h2>
-            <p className="mt-3 max-w-2xl leading-7 text-zinc-800">Use one frozen 25-question set and preserve the evidence behind every finding.</p>
+            <p className="mt-3 max-w-2xl leading-7 text-slate-700">Use one frozen 25-question set and preserve the evidence behind every finding.</p>
           </div>
-          <Link className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-zinc-950 px-5 text-sm font-semibold text-white hover:bg-zinc-800" href="/ai-search-visibility-tool">
+          <Link className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-white hover:bg-slate-800" href="/ai-search-visibility-tool">
             See the tool <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>

@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Clock3, FileSearch, Gauge, LockKeyhole, RefreshCw } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ChevronRight, LockKeyhole } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -6,10 +6,7 @@ import { AnalyticsEvent } from "@/components/analytics-event";
 import { JsonLd } from "@/components/json-ld";
 import { MarketingCheckoutButton } from "@/components/marketing-checkout-button";
 import { MarketingHeader } from "@/components/marketing-header";
-import { PackageSignUpButton } from "@/components/package-sign-up-button";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PricingPlans } from "@/components/pricing-plans";
 import {
   BILLING_PACKAGES,
   CREDIT_VALIDITY_MONTHS,
@@ -19,7 +16,6 @@ import { buildFaqPageNode } from "@/lib/faq-schema";
 import { buildHomeProductStructuredData } from "@/lib/home-structured-data";
 import {
   BENCHMARK_PLANNED_ANSWER_COUNT,
-  BENCHMARK_RETENTION_DAYS,
   BENCHMARK_PRICING_SUMMARY,
   BENCHMARK_SCOPE,
   formatBenchmarkUnitPrice,
@@ -123,7 +119,7 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <AnalyticsEvent
         event="seo_landing_viewed"
         onceKey="pricing"
@@ -131,229 +127,175 @@ export default function PricingPage() {
       />
       <MarketingHeader />
       <main>
-        <header className="border-b border-white/[0.07]">
-          <div className="page-shell py-16 sm:py-20 lg:py-24">
-            <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-              <Link className="hover:text-zinc-200" href="/">Home</Link>{" "}
-              <span aria-hidden="true">/</span>{" "}
-              <span className="text-zinc-300">Pricing</span>
-            </nav>
-            <h1 className="mt-8 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
-              One credit. One complete{" "}
-              <strong className="font-semibold text-white">AI visibility benchmark</strong>.
-            </h1>
-            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
-              Get your <strong className="font-semibold text-zinc-200">first benchmark for $9</strong>.
-              Later single runs cost $15. Buy a pack if you plan to test again or cover multiple clients. Compare{" "}
-              <Link className="text-emerald-300 underline underline-offset-4" href="/ai-visibility-tools-pricing">
-                other vendors&apos; published AI visibility prices
-              </Link>
-              , read the{" "}
-              <Link className="text-emerald-300 underline underline-offset-4" href="/terms">
-                terms of service
-              </Link>
-              , or open the{" "}
-              <Link className="text-emerald-300 underline underline-offset-4" href="/support">
-                support center
-              </Link>{" "}
-              for billing questions.
-            </p>
-            <p className="mt-4 flex items-center gap-2 text-xs text-zinc-400">
-              <LockKeyhole className="size-3.5 shrink-0" aria-hidden="true" />
-              Private by default · {BENCHMARK_RETENTION_DAYS}-day answer retention on completed benchmarks
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <MarketingCheckoutButton label="Buy my first benchmark — $9" />
-              <Button asChild size="lg" variant="outline">
-                <Link href="/sample-report">Inspect the complete sample <ArrowRight aria-hidden="true" /></Link>
-              </Button>
-            </div>
-          </div>
-        </header>
-
-        <div className="page-shell space-y-20 py-16 sm:py-20 lg:py-24">
-          <section aria-labelledby="packages-heading">
-            <h2 id="packages-heading" className="max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
-              Pay for finished benchmarks, not dashboard access
-            </h2>
-            <div className="mt-9 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {BILLING_PACKAGES.map((billingPackage) => {
-                const featured = billingPackage.id === "three";
-                return (
-                  <Card key={billingPackage.id} className={featured ? "border border-emerald-300/25 bg-emerald-300/[0.035]" : "bg-[#0a0d0b]"}>
-                    <CardHeader>
-                      <div className="flex items-center justify-between gap-3">
-                        <CardTitle>{billingPackage.name}</CardTitle>
-                        {featured ? <Badge variant="success">For retesting</Badge> : null}
-                      </div>
-                      <p className="pt-3 text-4xl font-semibold tracking-[-0.05em] text-white">
-                        {formatPackagePrice(billingPackage.priceCents)}
-                      </p>
-                      <CardDescription>{billingPackage.description}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="pt-4">
-                      <p className="flex items-center gap-2 text-sm text-zinc-300">
-                        <Check className="size-4 text-emerald-300" aria-hidden="true" />
-                        {billingPackage.credits} complete benchmark{billingPackage.credits === 1 ? "" : "s"}
-                      </p>
-                      {billingPackage.id === "intro" ? (
-                        <>
-                          <MarketingCheckoutButton className="mt-6" label="Buy first benchmark" size="default" variant="secondary" />
-                          <p className="mt-3 text-base leading-7 text-zinc-400">
-                            {ANSWER_EVIDENCE_RETENTION_SENTENCE}
-                          </p>
-                        </>
-                      ) : (
-                        <PackageSignUpButton
-                          className="mt-6 w-full"
-                          packageId={billingPackage.id}
-                          variant={featured ? "default" : "secondary"}
-                        >
-                          Choose package
-                        </PackageSignUpButton>
-                      )}
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
-            <p className="mt-6 text-sm leading-6 text-zinc-400">
-              The introductory price is available once per customer. Credits remain valid for {CREDIT_VALIDITY_MONTHS} months. Stripe confirms applicable taxes before payment.
-            </p>
-            <div className="mt-8 rounded-[22px] border border-emerald-300/20 bg-emerald-300/[0.03] p-5">
-              <p className="text-sm leading-6 text-zinc-200">
-                <strong className="text-white">What one credit measures. </strong>
-                {BENCHMARK_SCOPE}
+        <section className="bg-linear-to-b from-tint to-background" aria-labelledby="pricing-heading">
+          <div className="page-shell pt-10 sm:pt-16">
+            <header className="mx-auto mb-10 text-center sm:mb-14">
+              <nav className="flex items-center justify-center gap-2 text-sm text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-accent" href="/">Home</Link>
+                <ChevronRight aria-hidden="true" className="size-3.5" />
+                <span aria-current="page">Pricing</span>
+              </nav>
+              <h1 id="pricing-heading" className="mt-6 text-balance text-4xl font-medium leading-[1.08] tracking-[-0.055em] sm:text-5xl lg:text-6xl">
+                AI visibility benchmark{" "}
+                <em className="font-serif font-normal tracking-[-0.035em]">pricing</em>
+              </h1>
+              <p className="mx-auto mt-5 max-w-2xl text-balance text-lg leading-7 text-muted">
+                One credit buys one complete audit. Pay once for a single report or
+                save with a pack. No subscription or seat fees.
+              </p>
+            </header>
+            <h2 className="sr-only">Prepaid packages</h2>
+            <PricingPlans />
+            <div className="mt-7 space-y-1.5 text-center text-sm leading-6 text-muted">
+              <p className="text-balance">
+                <LockKeyhole className="mr-1.5 inline size-3.5 align-[-0.1em]" aria-hidden="true" />
+                Private by default. {ANSWER_EVIDENCE_RETENTION_SENTENCE}
+              </p>
+              <p className="text-balance">
+                Credits last {CREDIT_VALIDITY_MONTHS} months. Stripe shows any applicable taxes
+                before payment. See our{" "}
+                <Link className="underline underline-offset-4 hover:text-accent" href="/terms">
+                  terms of service
+                </Link>.
               </p>
             </div>
-            <div className="mt-6 overflow-x-auto rounded-[22px] border border-white/[0.08] bg-[#0b0e0c]">
-              <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+          </div>
+        </section>
+
+        <div className="page-shell space-y-16 py-16 sm:space-y-24 sm:py-24">
+          <section className="grid gap-8 border-t border-line pt-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16" aria-labelledby="included-heading">
+            <div>
+              <h2 id="included-heading" className="text-balance text-3xl font-medium tracking-[-0.045em] sm:text-4xl">
+                Inside every report
+              </h2>
+              <p className="mt-4 max-w-xl text-pretty leading-7 text-muted">{BENCHMARK_SCOPE}</p>
+              <Link className="mt-5 inline-flex items-center gap-2 font-medium text-accent hover:underline hover:underline-offset-4" href="/sample-report">
+                View the sample report <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <ul className="grid content-start gap-x-5 gap-y-4 sm:grid-cols-2">
+              {included.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm leading-6">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-blue-100 text-accent">
+                    <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="comparison-heading">
+            <h2 id="comparison-heading" className="text-balance text-3xl font-medium tracking-[-0.045em] sm:text-4xl">
+              Compare packages
+            </h2>
+            <p className="mt-3 text-pretty leading-7 text-muted">
+              A first audit gives you a baseline. To see what changed after an update,
+              run the same questions again and compare the answers.
+            </p>
+            <div
+              className="mt-7 overflow-x-auto rounded-3xl border border-line bg-white focus-visible:outline-2 focus-visible:outline-accent"
+              role="region"
+              aria-labelledby="comparison-heading"
+              tabIndex={0}
+            >
+              <table className="w-full min-w-[850px] border-collapse text-left text-sm">
                 <caption className="sr-only">Comparison of 100 Questions prepaid AI visibility benchmark packages</caption>
-                <thead className="border-b border-white/[0.08] text-xs uppercase tracking-[0.12em] text-zinc-400">
-                  <tr>
-                    <th scope="col" className="p-4">Package</th>
-                    <th scope="col" className="p-4">Credits</th>
-                    <th scope="col" className="p-4">Total Price</th>
-                    <th scope="col" className="p-4">Cost / Benchmark</th>
-                    <th scope="col" className="p-4">Planned AI Checks</th>
-                    <th scope="col" className="p-4">Best For</th>
+                <thead className="border-b border-line bg-tint text-ink">
+                  <tr className="whitespace-nowrap [&>th]:p-5 [&>th]:font-medium">
+                    <th scope="col">Package</th>
+                    <th scope="col">Credits</th>
+                    <th scope="col">Total price</th>
+                    <th scope="col">Cost per benchmark</th>
+                    <th scope="col">Planned AI checks</th>
+                    <th scope="col">Best for</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.06] text-zinc-300">
+                <tbody className="divide-y divide-line">
                   {BILLING_PACKAGES.map((pkg) => (
-                    <tr key={pkg.id}>
-                      <th scope="row" className="p-4 font-semibold text-white">{pkg.name}</th>
-                      <td className="p-4 font-mono tabular-nums">{pkg.credits}</td>
-                      <td className="p-4 font-mono tabular-nums">{formatPackagePrice(pkg.priceCents)}</td>
-                      <td className="p-4 font-mono tabular-nums">{formatBenchmarkUnitPrice(pkg)}</td>
-                      <td className="p-4">{pkg.credits * BENCHMARK_PLANNED_ANSWER_COUNT} ({pkg.credits} {pkg.credits === 1 ? "run" : "runs"} × {BENCHMARK_PLANNED_ANSWER_COUNT})</td>
-                      <td className="p-4 text-zinc-400">{pkg.description}</td>
+                    <tr key={pkg.id} className="tabular-nums transition-colors hover:bg-background [&>td]:p-5">
+                      <th scope="row" className="whitespace-nowrap p-5 font-medium">{pkg.name}</th>
+                      <td>{pkg.credits}</td>
+                      <td>{formatPackagePrice(pkg.priceCents)}</td>
+                      <td>{formatBenchmarkUnitPrice(pkg)}</td>
+                      <td className="whitespace-nowrap">{pkg.credits * BENCHMARK_PLANNED_ANSWER_COUNT} ({pkg.credits} × {BENCHMARK_PLANNED_ANSWER_COUNT})</td>
+                      <td className="min-w-48 leading-6 text-muted">{pkg.description}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </section>
-
-          <section className="grid gap-8 lg:grid-cols-[0.68fr_1.32fr]" aria-labelledby="included-heading">
-            <div>
-              <h2 id="included-heading" className="text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
-                The same evidence, regardless of package
-              </h2>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {included.map((item) => (
-                <p key={item} className="flex gap-3 rounded-2xl bg-white/[0.035] p-4 text-sm leading-6 text-zinc-300 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
-                  <Check className="mt-1 size-4 shrink-0 text-emerald-300" aria-hidden="true" />
-                  <span>{item}</span>
-                </p>
-              ))}
-            </div>
-          </section>
-
-          <section className="rounded-[26px] border border-emerald-300/15 bg-emerald-300/[0.025] p-7 sm:p-9" aria-labelledby="research-proof-heading">
-            <h2 id="research-proof-heading" className="max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
-              The open Index publishes the evidence standard behind the product
-            </h2>
-            <p className="mt-4 max-w-3xl text-pretty leading-7 text-zinc-400">
-              Review a frozen 25-product study with 80 grounded answers, 210
-              cited domains, provider-level results, answer evidence, protocol,
-              adjudications, and file hashes before buying a private benchmark.
-            </p>
-            <Link className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 underline underline-offset-4" href="/ai-visibility-index">
-              Explore the 2026 AI Visibility Index <ArrowRight className="size-4" aria-hidden="true" />
+            <Link className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline hover:underline-offset-4" href="/ai-visibility-tools-pricing">
+              Compare prices across AI visibility tools <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </Link>
           </section>
 
-          <section aria-labelledby="fit-heading">
-            <h2 id="fit-heading" className="max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
-              Best for a bounded decision—not continuous monitoring
-            </h2>
-            <div className="mt-8 grid gap-5 lg:grid-cols-2">
-              <article className="rounded-[26px] bg-[#0b0e0c] p-7 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-                <Gauge className="size-6 text-emerald-300" aria-hidden="true" />
-                <h3 className="mt-5 text-xl font-semibold text-white">Use 100 Questions for</h3>
-                <ul className="mt-5 space-y-3 text-sm leading-6 text-zinc-400">
-                  {PRODUCT_BEST_FITS.map((item) => <li key={item}>• {item}</li>)}
-                </ul>
-              </article>
-              <article className="rounded-[26px] bg-[#0b0e0c] p-7 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-                <Clock3 className="size-6 text-amber-300" aria-hidden="true" />
-                <h3 className="mt-5 text-xl font-semibold text-white">Choose continuous monitoring when</h3>
-                <ul className="mt-5 space-y-3 text-sm leading-6 text-zinc-400">
-                  {PRODUCT_LIMITATIONS.map((item) => <li key={item}>• {item}</li>)}
-                </ul>
-                <Link className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 underline underline-offset-4" href="/ai-seo-tools">
-                  Compare measurement models <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-              </article>
+          <section className="grid gap-8 lg:grid-cols-2 lg:gap-16" aria-label="When to use a benchmark">
+            <div>
+              <h2 className="text-2xl font-medium tracking-[-0.035em]">When to use 100 Questions</h2>
+              <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-muted marker:text-accent">
+                {PRODUCT_BEST_FITS.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <Link className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline hover:underline-offset-4" href="/ai-seo-tools">
+                Compare measurement tools <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div>
+              <h2 className="text-2xl font-medium tracking-[-0.035em]">Limits of a single audit</h2>
+              <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-muted marker:text-accent">
+                {PRODUCT_LIMITATIONS.map((item) => <li key={item}>{item}</li>)}
+              </ul>
             </div>
           </section>
 
-          <section className="grid gap-5 md:grid-cols-3" aria-label="How benchmark credits are used">
-            {[
-              [Gauge, "Baseline", "Measure the same 25 buyer questions across four providers before the project starts."],
-              [FileSearch, "Implementation review", "Use answer and source evidence to prioritize technical, content, and authority work."],
-              [RefreshCw, "Comparable rerun", "Reuse the frozen questions after meaningful work and compare directional movement."],
-            ].map(([Icon, title, description]) => {
-              const IconComponent = Icon as typeof Gauge;
-              return (
-                <article key={String(title)} className="rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-                  <IconComponent className="size-5 text-emerald-300" aria-hidden="true" />
-                  <h3 className="mt-5 font-semibold text-white">{String(title)}</h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">{String(description)}</p>
-                </article>
-              );
-            })}
+          <section className="flex flex-col gap-6 rounded-3xl bg-tint p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between" aria-labelledby="research-proof-heading">
+            <div>
+              <h2 id="research-proof-heading" className="text-balance text-2xl font-medium tracking-[-0.035em]">
+                See the evidence behind a benchmark
+              </h2>
+              <p className="mt-3 max-w-2xl text-pretty leading-7 text-muted">
+                Our open study covers 25 products, 80 answers and 210 cited domains.
+                Review the questions, sources and results for each AI provider.
+              </p>
+            </div>
+            <Link className="inline-flex items-center gap-2 font-medium text-accent hover:underline hover:underline-offset-4" href="/ai-visibility-index">
+              Explore the 2026 AI Visibility Index <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+            </Link>
           </section>
 
-          <section aria-labelledby="pricing-faq-heading">
-            <h2 id="pricing-faq-heading" className="max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
-              Know what you are buying before checkout
-            </h2>
-            <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          <section className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16" aria-labelledby="pricing-faq-heading">
+            <div>
+              <h2 id="pricing-faq-heading" className="text-balance text-3xl font-medium tracking-[-0.045em] sm:text-4xl">
+                Pricing questions
+              </h2>
+              <Link className="mt-5 inline-flex items-center gap-2 font-medium text-accent hover:underline hover:underline-offset-4" href="/support">
+                Visit the support center <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="divide-y divide-line border-y border-line">
               {pricingFaqs.map(({ question, answer }) => (
-                <article key={question} className="rounded-[22px] bg-white/[0.025] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
-                  <h3 className="font-semibold text-white">{question}</h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">{answer}</p>
-                </article>
+                <details key={question} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium tracking-[-0.025em] hover:text-accent [&::-webkit-details-marker]:hidden">
+                    {question}
+                    <ChevronDown aria-hidden="true" className="size-5 shrink-0 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="max-w-prose pb-6 text-pretty leading-7 text-muted">{answer}</p>
+                </details>
               ))}
             </div>
           </section>
 
-          <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em]">Get your first benchmark for $9.</h2>
-                <p className="mt-3 max-w-2xl leading-7 text-zinc-800">Review the evidence, export the report, and decide whether a later rerun is worth buying.</p>
-              </div>
-              <div>
-                <MarketingCheckoutButton buttonClassName="bg-zinc-950 text-white hover:bg-zinc-800" label="Buy my first benchmark — $9" variant="secondary" />
-                <p className="mt-3 text-base leading-7 text-zinc-800">
-                  {ANSWER_EVIDENCE_RETENTION_SENTENCE}
-                </p>
-              </div>
-            </div>
+          <section className="rounded-3xl bg-tint bg-[url('/observatory.webp')] bg-cover bg-center px-5 pt-14 pb-48 text-center sm:pt-20 lg:pb-52">
+            <h2 className="mx-auto max-w-2xl text-balance text-3xl font-medium tracking-[-0.045em] sm:text-4xl">
+              Get your first benchmark for $9
+            </h2>
+            <MarketingCheckoutButton
+              className="mx-auto mt-6 w-fit"
+              label="Buy my first benchmark — $9"
+            />
+            <p className="mx-auto mt-4 max-w-lg text-balance text-sm leading-6">
+              {ANSWER_EVIDENCE_RETENTION_SENTENCE}
+            </p>
           </section>
         </div>
       </main>

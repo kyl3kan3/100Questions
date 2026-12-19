@@ -55,22 +55,22 @@ export default function ChatGptCitationsVsBrandMentionsPage() {
     >
       <section className="grid gap-6 lg:grid-cols-2" aria-labelledby="definitions-heading">
         <h2 id="definitions-heading" className="sr-only">Citation and mention definitions</h2>
-        <article className="rounded-[26px] bg-[#0b0e0c] p-7 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8">
-          <MessageSquareText className="size-6 text-emerald-300" aria-hidden="true" />
+        <article className="rounded-[26px] bg-white p-7 inset-ring inset-ring-line sm:p-8">
+          <MessageSquareText className="size-6 text-accent" aria-hidden="true" />
           <p className="eyebrow mt-5">Brand mention</p>
-          <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white">The answer names the brand</h3>
-          <p className="mt-4 leading-7 text-zinc-400">
+          <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ink">The answer names the brand</h3>
+          <p className="mt-4 leading-7 text-muted">
             Count a target mention when the answer text names the target,
             product, or a defined alias. Then classify prominence: lead
             recommendation, shortlist, incidental mention, or absence. A link
             is not required for a mention.
           </p>
         </article>
-        <article className="rounded-[26px] bg-[#0b0e0c] p-7 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8">
-          <Link2 className="size-6 text-emerald-300" aria-hidden="true" />
+        <article className="rounded-[26px] bg-white p-7 inset-ring inset-ring-line sm:p-8">
+          <Link2 className="size-6 text-accent" aria-hidden="true" />
           <p className="eyebrow mt-5">Citation</p>
-          <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white">The answer supplies a source</h3>
-          <p className="mt-4 leading-7 text-zinc-400">
+          <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ink">The answer supplies a source</h3>
+          <p className="mt-4 leading-7 text-muted">
             Count a citation when the grounded response returns a source URL
             or explicit attribution. Classify whether it belongs to the
             claimed domain or a third party. The source may support a category
@@ -81,19 +81,19 @@ export default function ChatGptCitationsVsBrandMentionsPage() {
 
       <section aria-labelledby="matrix-heading">
         <p className="eyebrow">The four possible outcomes</p>
-        <h2 id="matrix-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+        <h2 id="matrix-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
           Mention and citation are independent answer events
         </h2>
-        <div className="mt-8 grid gap-px overflow-hidden rounded-[26px] bg-white/[0.08] md:grid-cols-2">
+        <div className="mt-8 grid gap-px overflow-hidden rounded-[26px] bg-line ring-1 ring-line md:grid-cols-2">
           {[
             ["Mentioned + owned domain cited", "The brand enters the answer and its site appears in the source set. Inspect whether the cited page supports the specific claim."],
             ["Mentioned + no owned citation", "The brand is visible, but the answer may rely on third-party corroboration, model knowledge, or another source. This is still a valid mention."],
             ["Not mentioned + owned domain cited", "The site contributes evidence to the answer without winning brand inclusion. The cited page may be useful but weakly connected to the entity or buying decision."],
             ["Neither mentioned nor cited", "The question produced no direct target visibility. Review which competitors and sources appeared before choosing an action."],
           ].map(([title, description]) => (
-            <article key={title} className="bg-[#0b0e0c] p-6 sm:p-8">
-              <h3 className="font-semibold text-white">{title}</h3>
-              <p className="mt-3 text-sm leading-6 text-zinc-400">{description}</p>
+            <article key={title} className="bg-white p-6 sm:p-8">
+              <h3 className="font-semibold text-ink">{title}</h3>
+              <p className="mt-3 text-sm leading-6 text-muted">{description}</p>
             </article>
           ))}
         </div>
@@ -102,7 +102,7 @@ export default function ChatGptCitationsVsBrandMentionsPage() {
       <section aria-labelledby="scoring-heading" className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
         <div>
           <p className="eyebrow">How to score the signals</p>
-          <h2 id="scoring-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+          <h2 id="scoring-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
             Preserve the event before calculating the rate
           </h2>
         </div>
@@ -113,20 +113,20 @@ export default function ChatGptCitationsVsBrandMentionsPage() {
             ["Claimed-domain citation rate", "Eligible answers citing the submitted domain ÷ eligible answers."],
             ["Third-party source frequency", "Answer-event frequency plus the number of distinct buyer questions reached by each domain."],
           ].map(([title, description]) => (
-            <div key={title} className="rounded-[20px] bg-white/[0.025] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
-              <h3 className="font-semibold text-zinc-200">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-400">{description}</p>
+            <div key={title} className="rounded-[20px] bg-white p-5 inset-ring inset-ring-line">
+              <h3 className="font-semibold text-ink">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section aria-labelledby="example-heading" className="rounded-[28px] border border-emerald-300/15 bg-emerald-300/[0.035] p-7 sm:p-9">
+      <section aria-labelledby="example-heading" className="rounded-[28px] border border-accent/20 bg-tint p-7 sm:p-9">
         <p className="eyebrow">Worked example</p>
-        <h2 id="example-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+        <h2 id="example-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
           One answer, three separate observations
         </h2>
-        <p className="mt-5 max-w-3xl rounded-2xl bg-white/[0.035] p-5 text-sm leading-6 text-zinc-300 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
+        <p className="mt-5 max-w-3xl rounded-2xl bg-white p-5 text-sm leading-6 text-slate-700 inset-ring inset-ring-line">
           “For a small marketing team, consider Acme for simple audits and
           Beacon for continuous monitoring.” Sources: an independent category
           roundup and beacon.example/pricing.
@@ -137,13 +137,13 @@ export default function ChatGptCitationsVsBrandMentionsPage() {
             "Beacon: shortlist mention, owned-domain citation",
             "Category roundup: third-party citation, not a brand mention",
           ].map((item) => (
-            <li key={item} className="flex gap-3 text-sm leading-6 text-zinc-300">
-              <Check className="mt-1 size-4 shrink-0 text-emerald-300" aria-hidden="true" />
+            <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700">
+              <Check className="mt-1 size-4 shrink-0 text-accent" aria-hidden="true" />
               <span>{item}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-5 text-xs leading-5 text-zinc-400">
+        <p className="mt-5 text-xs leading-5 text-muted">
           Illustrative answer only. Real tests must preserve the provider,
           model, timestamp, question, full response, and returned source URLs.
         </p>
@@ -151,7 +151,7 @@ export default function ChatGptCitationsVsBrandMentionsPage() {
 
       <section aria-labelledby="actions-heading">
         <p className="eyebrow">Act on the observed gap</p>
-        <h2 id="actions-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+        <h2 id="actions-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
           A mention problem and a citation problem need different work
         </h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -161,38 +161,38 @@ export default function ChatGptCitationsVsBrandMentionsPage() {
             ["Owned citation gap", "Publish an original, directly relevant source page with extractable facts, clear authorship, supporting evidence, and stable crawlable URLs."],
             ["Third-party citation gap", "Identify the domains repeatedly used for the buyer question, then pursue legitimate coverage, data contributions, listings, or expert references where editorially appropriate."],
           ].map(([title, description]) => (
-            <article key={title} className="rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-              <h3 className="font-semibold text-white">{title}</h3>
-              <p className="mt-3 text-sm leading-6 text-zinc-400">{description}</p>
+            <article key={title} className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line">
+              <h3 className="font-semibold text-ink">{title}</h3>
+              <p className="mt-3 text-sm leading-6 text-muted">{description}</p>
             </article>
           ))}
         </div>
-        <p className="mt-6 max-w-3xl leading-7 text-zinc-400">
+        <p className="mt-6 max-w-3xl leading-7 text-muted">
           These actions support both{" "}
-          <Link className="text-emerald-300 underline underline-offset-4" href="/aeo-vs-geo">
+          <Link className="text-accent underline underline-offset-4" href="/aeo-vs-geo">
             AEO and GEO
           </Link>
           : answer-ready pages help selection, while corroborating sources help
           generative engines verify the entity and its claims. Log cited URLs with the{" "}
-          <Link className="text-emerald-300 underline underline-offset-4" href="/llm-citation-audit-template">
+          <Link className="text-accent underline underline-offset-4" href="/llm-citation-audit-template">
             LLM citation audit template
           </Link>{" "}
           and read why{" "}
-          <Link className="text-emerald-300 underline underline-offset-4" href="/can-google-alerts-track-chatgpt-mentions">
+          <Link className="text-accent underline underline-offset-4" href="/can-google-alerts-track-chatgpt-mentions">
             Google Alerts will not surface ChatGPT answer changes
           </Link>
           .
         </p>
       </section>
 
-      <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+      <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
         <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">See both signals together</p>
         <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em]">Measure mentions, prominence, citations, and competitors across four providers.</h2>
-            <p className="mt-3 max-w-2xl leading-7 text-zinc-800">The $9 first audit preserves every answer and source behind the result.</p>
+            <p className="mt-3 max-w-2xl leading-7 text-slate-700">The $9 first audit preserves every answer and source behind the result.</p>
           </div>
-          <Button asChild size="lg" variant="secondary" className="bg-zinc-950 text-white hover:bg-zinc-800">
+          <Button asChild size="lg">
             <Link href="/ai-search-visibility-tool">See the visibility tool <ArrowRight aria-hidden="true" /></Link>
           </Button>
         </div>

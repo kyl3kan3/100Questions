@@ -164,31 +164,31 @@ const structuredData = {
 export default function SupportPage() {
   return (
     <>
-      <main className="min-h-screen bg-[#070908] text-zinc-100">
+      <main className="min-h-screen bg-background text-ink">
         <MarketingHeader />
 
-        <header className="border-b border-white/[0.07]">
+        <header className="border-b border-line">
           <div className="page-shell py-16 sm:py-20 lg:py-24">
-            <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-              <Link className="hover:text-zinc-200" href="/">
+            <nav className="text-xs text-muted" aria-label="Breadcrumb">
+              <Link className="hover:text-ink" href="/">
                 Home
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <span className="text-zinc-300">Support</span>
+              <span className="text-slate-700">Support</span>
             </nav>
 
             <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_19rem] lg:items-end">
               <div className="max-w-4xl">
                 <Badge
                   variant="outline"
-                  className="border-emerald-300/25 text-emerald-200"
+                  className="border-accent/20 text-accent"
                 >
                   Support center
                 </Badge>
-                <h1 className="mt-6 text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+                <h1 className="mt-6 text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                   Get unstuck without losing the evidence.
                 </h1>
-                <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+                <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                   Find the right next step for account access, prepaid credits,
                   benchmark runs, reports, exports, and the public readiness
                   tools. Sensitive account and payment details stay private.
@@ -214,7 +214,7 @@ export default function SupportPage() {
             <p className="eyebrow">Choose a help route</p>
             <h2
               id="choose-help-heading"
-              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
             >
               Start with the part of the product you are using.
             </h2>
@@ -224,19 +224,19 @@ export default function SupportPage() {
             {supportRoutes.map(({ icon: Icon, title, description, href, label }) => (
               <article
                 key={title}
-                className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-7"
+                className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-7"
               >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-emerald-300/10 text-emerald-300 shadow-[inset_0_0_0_1px_rgba(110,231,183,0.14)]">
+                <div className="flex size-11 items-center justify-center rounded-xl bg-tint text-accent inset-ring inset-ring-accent/15">
                   <Icon className="size-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-white">
+                <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-ink">
                   {title}
                 </h3>
-                <p className="mt-3 text-pretty text-sm leading-6 text-zinc-400">
+                <p className="mt-3 text-pretty text-sm leading-6 text-muted">
                   {description}
                 </p>
                 <Link
-                  className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-emerald-300 hover:text-emerald-200"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-blue-800"
                   href={href}
                 >
                   {label} <ArrowRight className="size-4" aria-hidden="true" />
@@ -246,15 +246,15 @@ export default function SupportPage() {
           </div>
         </section>
 
-        <section className="border-y border-white/[0.07] bg-white/[0.018]">
+        <section className="border-y border-line bg-white">
           <div className="page-shell py-16 sm:py-20">
             <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
               <div>
                 <p className="eyebrow">Before escalating</p>
-                <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Three details make support faster.
                 </h2>
-                <p className="mt-4 text-pretty text-sm leading-6 text-zinc-400">
+                <p className="mt-4 text-pretty text-sm leading-6 text-muted">
                   Preserve enough context to reproduce the problem without
                   sharing private report or payment data in public.
                 </p>
@@ -264,13 +264,13 @@ export default function SupportPage() {
                 {troubleshootingSteps.map(({ title, description }, index) => (
                   <li
                     key={title}
-                    className="rounded-[22px] bg-[#0b0e0c] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]"
+                    className="rounded-[22px] bg-white p-5 inset-ring inset-ring-line"
                   >
-                    <span className="font-mono text-xs text-emerald-300">
+                    <span className="font-mono text-xs text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="mt-4 font-semibold text-white">{title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-zinc-400">
+                    <h3 className="mt-4 font-semibold text-ink">{title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted">
                       {description}
                     </p>
                   </li>
@@ -282,15 +282,15 @@ export default function SupportPage() {
 
         <section className="page-shell py-16 sm:py-20" aria-labelledby="safe-report-heading">
           <div className="grid gap-5 lg:grid-cols-2">
-            <article className="rounded-[26px] border border-emerald-300/15 bg-emerald-300/[0.035] p-6 sm:p-8">
-              <BookOpen className="size-6 text-emerald-300" aria-hidden="true" />
+            <article className="rounded-[26px] border border-accent/20 bg-tint p-6 sm:p-8">
+              <BookOpen className="size-6 text-accent" aria-hidden="true" />
               <h2
                 id="safe-report-heading"
-                className="mt-5 text-2xl font-semibold tracking-[-0.03em] text-white"
+                className="mt-5 text-2xl font-semibold tracking-[-0.03em] text-ink"
               >
                 Include useful context
               </h2>
-              <ul className="mt-5 space-y-3 text-sm leading-6 text-zinc-400">
+              <ul className="mt-5 space-y-3 text-sm leading-6 text-muted">
                 <li>• Run ID or exact public URL</li>
                 <li>• Time of the problem and action attempted</li>
                 <li>• Browser, export type, or public endpoint used</li>
@@ -298,12 +298,12 @@ export default function SupportPage() {
               </ul>
             </article>
 
-            <article className="rounded-[26px] border border-amber-300/15 bg-amber-300/[0.03] p-6 sm:p-8">
-              <LockKeyhole className="size-6 text-amber-200" aria-hidden="true" />
-              <h2 className="mt-5 text-2xl font-semibold tracking-[-0.03em] text-white">
+            <article className="rounded-[26px] border border-amber-200 bg-amber-50 p-6 sm:p-8">
+              <LockKeyhole className="size-6 text-amber-900" aria-hidden="true" />
+              <h2 className="mt-5 text-2xl font-semibold tracking-[-0.03em] text-ink">
                 Keep sensitive details private
               </h2>
-              <ul className="mt-5 space-y-3 text-sm leading-6 text-zinc-400">
+              <ul className="mt-5 space-y-3 text-sm leading-6 text-muted">
                 <li>• Do not post receipts, tokens, or account email addresses</li>
                 <li>• Do not attach private reports or raw benchmark answers</li>
                 <li>• Do not disclose security findings in a public issue</li>
@@ -315,7 +315,7 @@ export default function SupportPage() {
 
         <section
           id="common-questions"
-          className="border-y border-white/[0.07] bg-white/[0.018]"
+          className="border-y border-line bg-white"
           aria-labelledby="common-questions-heading"
         >
           <div className="page-shell py-16 sm:py-20">
@@ -323,7 +323,7 @@ export default function SupportPage() {
               <p className="eyebrow">Common questions</p>
               <h2
                 id="common-questions-heading"
-                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Resolve the most common issues first.
               </h2>
@@ -333,12 +333,12 @@ export default function SupportPage() {
               {supportFaqs.map(({ question, answer }) => (
                 <details
                   key={question}
-                  className="group rounded-[20px] bg-[#0b0e0c] px-5 py-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)] open:bg-white/[0.035] sm:px-6"
+                  className="group rounded-[20px] bg-white px-5 py-4 inset-ring inset-ring-line open:bg-tint/40 sm:px-6"
                 >
-                  <summary className="cursor-pointer list-none pr-8 font-medium text-zinc-100 marker:content-none">
+                  <summary className="cursor-pointer list-none pr-8 font-medium text-ink marker:content-none">
                     {question}
                   </summary>
-                  <p className="mt-4 max-w-4xl text-pretty text-sm leading-6 text-zinc-400">
+                  <p className="mt-4 max-w-4xl text-pretty text-sm leading-6 text-muted">
                     {answer}
                   </p>
                 </details>
@@ -348,7 +348,7 @@ export default function SupportPage() {
         </section>
 
         <section className="page-shell py-16 sm:py-20">
-          <div className="grid gap-8 rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="grid gap-8 rounded-[28px] bg-tint p-7 text-ink sm:p-9 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <div className="flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.13em]">
                 <LifeBuoy className="size-5" aria-hidden="true" />
@@ -357,7 +357,7 @@ export default function SupportPage() {
               <h2 className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.04em]">
                 Use the route that matches the sensitivity of the issue.
               </h2>
-              <p className="mt-3 max-w-3xl leading-7 text-zinc-800">
+              <p className="mt-3 max-w-3xl leading-7 text-slate-700">
                 Account, billing, privacy, and security issues need a private
                 path. Reproducible public-site, download, checker, or API bugs
                 can use the public issue tracker after sensitive details are
@@ -366,14 +366,14 @@ export default function SupportPage() {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <Button asChild size="lg" className="bg-zinc-950 text-white hover:bg-zinc-800">
+              <Button asChild size="lg">
                 <Link href="/contact">Open contact options</Link>
               </Button>
               <Button
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-zinc-950/20 bg-transparent text-zinc-950 hover:bg-zinc-950/10"
+                className="border-ink/20 bg-transparent text-ink hover:bg-ink/5"
               >
                 <a
                   href="https://github.com/kyl3kan3/100Questions/issues"

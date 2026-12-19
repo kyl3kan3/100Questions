@@ -413,12 +413,12 @@ export function RunProgress({ initialRun }: { initialRun: RunState }) {
 
   return (
     <div className="space-y-6">
-      <Card className="bg-[#0b0e0c]">
-        <CardHeader className="border-b border-white/[0.07] pb-5">
+      <Card>
+        <CardHeader className="border-b border-line pb-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="eyebrow mb-2">Benchmark run</p>
-              <h1 className="text-balance text-2xl font-semibold tracking-[-0.025em] text-zinc-50">
+              <h1 className="text-balance text-2xl font-semibold tracking-[-0.025em] text-ink">
                 {run.subjectName}
               </h1>
               <CardDescription className="mt-1">{run.canonicalDomain}</CardDescription>
@@ -427,27 +427,27 @@ export function RunProgress({ initialRun }: { initialRun: RunState }) {
           </div>
         </CardHeader>
         <CardContent>
-          <div aria-live="polite" className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+          <div aria-live="polite" className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
             <span className="min-w-0">{statusMessage(run.status)}</span>
             <span className="shrink-0 font-mono tabular-nums">{completedCalls}/{run.providerCallsPlanned} calls</span>
           </div>
           <Progress value={progress} aria-label="Benchmark progress" />
-          <div className="mt-5 grid gap-3 text-xs text-zinc-400 sm:grid-cols-3">
+          <div className="mt-5 grid gap-3 text-xs text-muted sm:grid-cols-3">
             <Stat label="Questions" value={`${run.questionsGenerated}/${run.questionCountPlanned}`} />
             <Stat label="Grounded answers" value={String(run.eligibleProviderCalls)} />
             <Stat label="Unavailable" value={String(run.failedProviderCalls)} />
           </div>
           {run.failureMessage ? (
-            <p className="mt-5 flex items-start gap-2 rounded-xl bg-red-400/10 px-4 py-3 text-sm text-red-200">
+            <p className="mt-5 flex items-start gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
               <AlertTriangle className="mt-0.5 size-4 shrink-0" /> {run.failureMessage}
             </p>
           ) : null}
           {updateError ? (
-            <p role="status" aria-live="polite" className="mt-3 text-xs text-amber-200">
+            <p role="status" aria-live="polite" className="mt-3 text-xs text-amber-900">
               {updateError}{" "}
               {updateNeedsSignIn ? (
                 <Link
-                  className="font-semibold underline underline-offset-4 hover:text-amber-100"
+                  className="font-semibold underline underline-offset-4 hover:text-amber-950"
                   href="/auth/sign-in"
                 >
                   Sign in again, then reopen this benchmark from the dashboard.
@@ -473,10 +473,10 @@ export function RunProgress({ initialRun }: { initialRun: RunState }) {
 
       <Card
         aria-labelledby="evidence-heading"
-        className="bg-[#0b0e0c]"
+        className="bg-white"
         role="region"
       >
-        <CardHeader className="border-b border-white/[0.07] pb-5">
+        <CardHeader className="border-b border-line pb-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="min-w-0">
               <CardTitle as="h2" id="evidence-heading">Question evidence</CardTitle>
@@ -503,9 +503,9 @@ export function RunProgress({ initialRun }: { initialRun: RunState }) {
             ))
           ) : (
             <div className="flex min-h-36 flex-col items-center justify-center text-center">
-              <Search aria-hidden="true" className="mb-3 size-5 text-zinc-400" />
-              <p className="text-sm text-zinc-400">No answers in this view yet.</p>
-              <p className="mt-1 text-xs text-zinc-400">Answer evidence loads once the run reaches a terminal state.</p>
+              <Search aria-hidden="true" className="mb-3 size-5 text-muted" />
+              <p className="text-sm text-muted">No answers in this view yet.</p>
+              <p className="mt-1 text-xs text-muted">Answer evidence loads once the run reaches a terminal state.</p>
             </div>
           )}
         </CardContent>
@@ -644,7 +644,7 @@ function ExecutiveVerdict({
   const verdict = executiveVerdict(subjectName, summary, visibility);
 
   return (
-    <Card className="bg-[#0b0e0c] shadow-[0_20px_60px_rgba(0,0,0,0.22),inset_0_0_0_1px_rgba(255,255,255,0.07)]">
+    <Card className="bg-white shadow-md shadow-ink/5">
       <CardContent className="p-6 sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
@@ -656,21 +656,21 @@ function ExecutiveVerdict({
             </div>
             <h2
               id="results-heading"
-              className="mt-4 text-balance text-2xl font-semibold tracking-[-0.035em] text-white sm:text-3xl"
+              className="mt-4 text-balance text-2xl font-semibold tracking-[-0.035em] text-ink sm:text-3xl"
             >
               {verdict}
             </h2>
-            <p className="mt-3 max-w-2xl text-pretty text-sm leading-6 text-zinc-400">
+            <p className="mt-3 max-w-2xl text-pretty text-sm leading-6 text-muted">
               Reached {summary.reachedDiscoveryQuestionCount} of{" "}
               {summary.evaluatedDiscoveryQuestionCount} evaluated buyer questions across{" "}
               {summary.groundedProviderCount} {plural(summary.groundedProviderCount, "grounded provider")}. Question reach and provider breadth are counted separately.
             </p>
           </div>
           <div className="shrink-0 lg:text-right">
-            <p className="text-5xl font-semibold tracking-[-0.06em] text-white tabular-nums">
+            <p className="text-5xl font-semibold tracking-[-0.06em] text-ink tabular-nums">
               {percent(visibility.value)}
             </p>
-            <p className="mt-1 text-xs text-zinc-400">
+            <p className="mt-1 text-xs text-muted">
               of grounded discovery answers
             </p>
           </div>
@@ -687,35 +687,35 @@ function OpportunityThemesSection({ themes }: { themes: OpportunityTheme[] }) {
         <p className="eyebrow">Opportunity themes</p>
         <h2
           id="opportunity-themes-heading"
-          className="mt-2 text-xl font-semibold tracking-[-0.025em] text-white"
+          className="mt-2 text-xl font-semibold tracking-[-0.025em] text-ink"
         >
           Where visibility breaks down
         </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-zinc-400">
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
           Ranked by missed grounded provider answers, grouped into distinct buyer-question themes.
         </p>
       </div>
       {themes.length ? (
         <div className="grid gap-4 md:grid-cols-3">
           {themes.map((theme, index) => (
-            <Card key={theme.category} className="bg-[#0b0e0c]">
+            <Card key={theme.category} className="bg-white">
               <CardContent className="p-5">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="flex size-7 items-center justify-center rounded-full bg-amber-300/12 text-xs font-semibold text-amber-200">
+                  <span className="flex size-7 items-center justify-center rounded-full bg-amber-50 text-xs font-semibold text-amber-900">
                     {index + 1}
                   </span>
                   <Badge variant="secondary">
                     {theme.questionCount} {plural(theme.questionCount, "question")}
                   </Badge>
                 </div>
-                <h3 className="mt-4 text-base font-semibold text-zinc-100">
+                <h3 className="mt-4 text-base font-semibold text-ink">
                   {theme.category}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-zinc-400">
+                <p className="mt-2 text-sm leading-6 text-muted">
                   Missed in {theme.missedProviderAnswerCount} of{" "}
                   {theme.groundedProviderAnswerCount} grounded provider answers.
                 </p>
-                <p className="mt-3 text-xs leading-5 text-zinc-400">
+                <p className="mt-3 text-xs leading-5 text-muted">
                   {theme.unanimousMissCount > 0
                     ? `${theme.unanimousMissCount} unanimous ${plural(theme.unanimousMissCount, "miss")}. `
                     : ""}
@@ -731,8 +731,8 @@ function OpportunityThemesSection({ themes }: { themes: OpportunityTheme[] }) {
           ))}
         </div>
       ) : (
-        <Card className="bg-[#0b0e0c]">
-          <CardContent className="p-5 text-sm text-zinc-400">
+        <Card>
+          <CardContent className="p-5 text-sm text-muted">
             No question theme contained a grounded visibility gap.
           </CardContent>
         </Card>
@@ -751,10 +751,10 @@ function ProviderAgreement({
   summary: InsightSummary;
 }) {
   return (
-    <Card className="bg-[#0b0e0c]">
+    <Card>
       <CardHeader>
         <div className="flex items-start gap-3">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sky-300/10 text-sky-200">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-800">
             <Network aria-hidden="true" className="size-4" />
           </div>
           <div>
@@ -782,21 +782,21 @@ function ProviderAgreement({
             return (
               <div
                 key={provider}
-                className="flex flex-col gap-2 rounded-xl bg-white/[0.025] px-4 py-3 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.055)] sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-2 rounded-xl bg-background px-4 py-3 inset-ring inset-ring-line sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
-                  <p className="text-sm font-medium text-zinc-200">
+                  <p className="text-sm font-medium text-ink">
                     {providerLabels[provider]}
                   </p>
-                  <p className="mt-1 text-xs text-zinc-400 tabular-nums">
+                  <p className="mt-1 text-xs text-muted tabular-nums">
                     {visibility.numerator} of {visibility.denominator} grounded discovery answers
                   </p>
                 </div>
                 <div className="sm:text-right">
-                  <p className="text-xl font-semibold text-white tabular-nums">
+                  <p className="text-xl font-semibold text-ink tabular-nums">
                     {percent(visibility.value)}
                   </p>
-                  <p className="mt-1 text-xs text-zinc-400">
+                  <p className="mt-1 text-xs text-muted">
                     {providerDifference(delta)}
                   </p>
                 </div>
@@ -811,12 +811,12 @@ function ProviderAgreement({
 
 function AgreementStat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl bg-white/[0.025] p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.055)]">
-      <p className="text-xs text-zinc-400">{label}</p>
-      <p className="mt-2 text-2xl font-semibold text-white tabular-nums">
+    <div className="rounded-xl bg-background p-4 inset-ring inset-ring-line">
+      <p className="text-xs text-muted">{label}</p>
+      <p className="mt-2 text-2xl font-semibold text-ink tabular-nums">
         {value}
       </p>
-      <p className="mt-1 text-xs text-zinc-400">distinct questions</p>
+      <p className="mt-1 text-xs text-muted">distinct questions</p>
     </div>
   );
 }
@@ -827,10 +827,10 @@ function SourceIntelligence({ sources }: { sources: SourceSignal[] }) {
   );
 
   return (
-    <Card className="bg-[#0b0e0c]">
+    <Card>
       <CardHeader className="pb-4">
         <div className="flex items-start gap-3">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-zinc-300">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
             <BookOpenText aria-hidden="true" className="size-4" />
           </div>
           <div>
@@ -845,10 +845,10 @@ function SourceIntelligence({ sources }: { sources: SourceSignal[] }) {
         {recurringSources.slice(0, 6).map((source) => (
           <div
             key={source.domain}
-            className="rounded-xl bg-white/[0.025] px-4 py-3 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.055)]"
+            className="rounded-xl bg-background px-4 py-3 inset-ring inset-ring-line"
           >
             <a
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 underline-offset-4 hover:text-white hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink underline-offset-4 hover:text-accent hover:underline"
               href={source.url}
               rel="noreferrer"
               target="_blank"
@@ -856,13 +856,13 @@ function SourceIntelligence({ sources }: { sources: SourceSignal[] }) {
               {source.domain}
               <ExternalLink aria-hidden="true" className="size-3" />
             </a>
-            <p className="mt-1 text-xs leading-5 text-zinc-400">
+            <p className="mt-1 text-xs leading-5 text-muted">
               {source.questionCount} {plural(source.questionCount, "question")} · {source.providerCount} {plural(source.providerCount, "provider")} · {source.missedAnswerCount} missed answer {plural(source.missedAnswerCount, "event")}
             </p>
           </div>
         ))}
         {recurringSources.length === 0 ? (
-          <p className="rounded-xl bg-white/[0.025] p-4 text-sm text-zinc-400">
+          <p className="rounded-xl bg-background p-4 text-sm text-muted">
             No recurring external source domains were detected.
           </p>
         ) : null}
@@ -881,10 +881,10 @@ function ReliabilityPanel({
   unscoredDiscoveryCount: number;
 }) {
   return (
-    <Card className="bg-[#0b0e0c]">
+    <Card>
       <CardHeader>
         <div className="flex items-start gap-3">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-300/10 text-emerald-300">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-tint text-accent">
             <ShieldCheck aria-hidden="true" className="size-4" />
           </div>
           <div>
@@ -902,7 +902,7 @@ function ReliabilityPanel({
           <ReliabilityStat label="Grounded answers" value={metrics.coverage.numerator} />
           <ReliabilityStat label="Excluded discovery answers" value={unscoredDiscoveryCount} />
         </div>
-        <p className="mt-4 text-pretty text-xs leading-5 text-zinc-400">
+        <p className="mt-4 text-pretty text-xs leading-5 text-muted">
           {metrics.provisional
             ? "Overall answer coverage was below 90%, so percentages should be treated as directional."
             : "Overall answer coverage met the 90% reliability threshold."}{" "}
@@ -915,9 +915,9 @@ function ReliabilityPanel({
 
 function ReliabilityStat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl bg-white/[0.025] p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.055)]">
-      <p className="text-xs text-zinc-400">{label}</p>
-      <p className="mt-2 text-xl font-semibold text-white tabular-nums">{value}</p>
+    <div className="rounded-xl bg-background p-4 inset-ring inset-ring-line">
+      <p className="text-xs text-muted">{label}</p>
+      <p className="mt-2 text-xl font-semibold text-ink tabular-nums">{value}</p>
     </div>
   );
 }
@@ -933,7 +933,7 @@ function ActionPlanSection({
   const additional = items.slice(3);
 
   return (
-    <Card className="border border-emerald-300/15 bg-emerald-300/[0.025]">
+    <Card className="border border-accent/20 bg-tint">
       <CardHeader>
         <p className="eyebrow">Prioritized action plan</p>
         <CardTitle as="h2" className="text-xl">What to do next</CardTitle>
@@ -951,17 +951,17 @@ function ActionPlanSection({
             />
           ))
         ) : (
-          <p className="rounded-xl bg-white/[0.03] p-4 text-sm text-zinc-400">
+          <p className="rounded-xl bg-background p-4 text-sm text-muted">
             This run did not contain enough stored evidence for a responsible action plan.
           </p>
         )}
         {additional.length ? (
-          <details className="group rounded-2xl bg-black/15 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-5 py-4 text-sm font-medium text-zinc-200 marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-300/60">
+          <details className="group rounded-2xl bg-white inset-ring inset-ring-line">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-5 py-4 text-sm font-medium text-ink marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent">
               Show {additional.length} additional {plural(additional.length, "action")}
-              <ChevronDown aria-hidden="true" className="size-4 text-zinc-400 transition-transform group-open:rotate-180" />
+              <ChevronDown aria-hidden="true" className="size-4 text-muted transition-transform group-open:rotate-180" />
             </summary>
-            <div className="space-y-3 border-t border-white/[0.07] p-3">
+            <div className="space-y-3 border-t border-line p-3">
               {additional.map((item) => (
                 <ActionPlanItem
                   evidenceQuestions={evidenceQuestions}
@@ -996,25 +996,25 @@ function ActionPlanItem({
   ];
 
   return (
-    <article className="rounded-2xl bg-black/20 p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
+    <article className="rounded-2xl bg-white p-5 inset-ring inset-ring-line">
       <div className="flex items-start gap-4">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-emerald-300 text-sm font-semibold text-emerald-950">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-tint text-sm font-semibold text-accent">
           {item.rank}
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-medium text-zinc-100">{item.title}</h3>
+            <h3 className="font-medium text-ink">{item.title}</h3>
             <Badge variant="secondary">{item.confidence} confidence</Badge>
           </div>
-          <p className="mt-2 text-sm leading-6 text-zinc-300">{item.action}</p>
-          <p className="mt-2 text-xs leading-5 text-zinc-400">
+          <p className="mt-2 text-sm leading-6 text-slate-700">{item.action}</p>
+          <p className="mt-2 text-xs leading-5 text-muted">
             Why: {item.rationale}
           </p>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
             {linkedQuestions.slice(0, 4).map((question, index) => (
               <a
                 aria-label={`View evidence for ${question.question.text}`}
-                className="text-emerald-300 underline-offset-4 hover:text-emerald-200 hover:underline"
+                className="text-accent underline-offset-4 hover:text-blue-800 hover:underline"
                 href={`#question-evidence-${question.question.id}`}
                 key={question.question.id}
               >
@@ -1024,7 +1024,7 @@ function ActionPlanItem({
             {item.sourceUrls.slice(0, 3).map((url, index) => (
               <a
                 aria-label={`Open source ${index + 1} for ${item.title}`}
-                className="inline-flex items-center gap-1 text-zinc-300 underline-offset-4 hover:text-white hover:underline"
+                className="inline-flex items-center gap-1 text-slate-700 underline-offset-4 hover:text-ink hover:underline"
                 href={url}
                 key={url}
                 rel="noreferrer"
@@ -1048,10 +1048,10 @@ function BaselineComparison({ comparison }: { comparison: ComparisonPayload }) {
     ["Competitor mentions", comparison.metrics.competitorMentions, false],
   ] as const;
   return (
-    <Card className="bg-[#0b0e0c]">
+    <Card>
       <CardHeader>
         <div className="flex items-center gap-3">
-          <TrendingUp className="size-5 text-emerald-300" />
+          <TrendingUp className="size-5 text-accent" />
           <div>
             <CardTitle as="h2" className="text-base">Benchmark history</CardTitle>
             <CardDescription>
@@ -1062,22 +1062,22 @@ function BaselineComparison({ comparison }: { comparison: ComparisonPayload }) {
       </CardHeader>
       <CardContent>
         <BenchmarkTrend history={comparison.history} />
-        <div className="my-6 border-t border-white/[0.07]" />
+        <div className="my-6 border-t border-line" />
         <div className="mb-3">
-          <p className="text-sm font-medium text-zinc-200">Change from previous run</p>
-          <p className="mt-1 text-pretty text-xs leading-5 text-zinc-400">
+          <p className="text-sm font-medium text-ink">Change from previous run</p>
+          <p className="mt-1 text-pretty text-xs leading-5 text-muted">
             Directional movement between the latest snapshot and its direct baseline.
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {entries.map(([label, metric, ratio]) => <div key={label} className="rounded-xl bg-white/[0.03] p-4"><p className="text-xs text-zinc-400">{label}</p><p className="mt-2 text-xl font-semibold tabular-nums">{ratio ? percent(metric.current) : metric.current}</p><p className={`mt-1 text-xs tabular-nums ${metric.delta !== null && metric.delta > 0 ? "text-emerald-300" : metric.delta !== null && metric.delta < 0 ? "text-red-300" : "text-zinc-400"}`}>{formatDelta(metric.delta, ratio)}</p></div>)}
+          {entries.map(([label, metric, ratio]) => <div key={label} className="rounded-xl bg-background p-4"><p className="text-xs text-muted">{label}</p><p className="mt-2 text-xl font-semibold tabular-nums">{ratio ? percent(metric.current) : metric.current}</p><p className={`mt-1 text-xs tabular-nums ${metric.delta !== null && metric.delta > 0 ? "text-emerald-700" : metric.delta !== null && metric.delta < 0 ? "text-red-700" : "text-muted"}`}>{formatDelta(metric.delta, ratio)}</p></div>)}
         </div>
         {comparison.modelChanges.length ? (
-          <p className="mt-4 rounded-xl bg-amber-300/[0.06] px-4 py-3 text-xs leading-5 text-amber-100">
+          <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900">
             Model versions changed for {comparison.modelChanges.map(({ key }) => humanize(key)).join(", ")}. Treat deltas as directional because both product changes and model changes may contribute.
           </p>
         ) : (
-          <p className="mt-4 text-xs leading-5 text-zinc-400">
+          <p className="mt-4 text-xs leading-5 text-muted">
             Provider model versions were unchanged between the baseline and this run.
           </p>
         )}
@@ -1094,9 +1094,9 @@ const historySeries: Array<{
   label: string;
   color: string;
 }> = [
-  { key: "visibility", label: "Visibility", color: "#6ee7b7" },
-  { key: "citations", label: "Owned citations", color: "#7dd3fc" },
-  { key: "coverage", label: "Coverage", color: "#fcd34d" },
+  { key: "visibility", label: "Visibility", color: "var(--color-accent)" },
+  { key: "citations", label: "Owned citations", color: "#0f766e" },
+  { key: "coverage", label: "Coverage", color: "#b45309" },
 ];
 
 function BenchmarkTrend({ history }: { history: HistoryPoint[] }) {
@@ -1114,10 +1114,10 @@ function BenchmarkTrend({ history }: { history: HistoryPoint[] }) {
 
   return (
     <div>
-      <div className="rounded-2xl bg-white/[0.025] p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)] sm:p-5">
+      <div className="rounded-2xl bg-background p-4 inset-ring inset-ring-line sm:p-5">
         <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2">
           {historySeries.map((series) => (
-            <span className="inline-flex items-center gap-2 text-xs text-zinc-300" key={series.key}>
+            <span className="inline-flex items-center gap-2 text-xs text-slate-700" key={series.key}>
               <span
                 aria-hidden="true"
                 className="size-2 rounded-full"
@@ -1140,7 +1140,7 @@ function BenchmarkTrend({ history }: { history: HistoryPoint[] }) {
           {[0, 0.5, 1].map((tick) => (
             <g key={tick}>
               <line
-                stroke="rgba(255,255,255,0.08)"
+                stroke="var(--color-line)"
                 strokeDasharray={tick === 0 ? undefined : "4 6"}
                 x1={left}
                 x2={width - right}
@@ -1148,7 +1148,7 @@ function BenchmarkTrend({ history }: { history: HistoryPoint[] }) {
                 y2={y(tick)}
               />
               <text
-                fill="#71717a"
+                fill="var(--color-muted)"
                 fontSize="11"
                 textAnchor="end"
                 x={left - 9}
@@ -1178,7 +1178,7 @@ function BenchmarkTrend({ history }: { history: HistoryPoint[] }) {
                   <circle
                     cx={x(index)}
                     cy={y(value)}
-                    fill="#0b0e0c"
+                    fill="white"
                     key={`${series.key}-${snapshot.runId}`}
                     r="4"
                     stroke={series.color}
@@ -1192,11 +1192,11 @@ function BenchmarkTrend({ history }: { history: HistoryPoint[] }) {
               })}
             </g>
           ))}
-          <text fill="#71717a" fontSize="11" x={left} y={height - 7}>
+          <text fill="var(--color-muted)" fontSize="11" x={left} y={height - 7}>
             {formatSnapshotDate(history[0]?.completedAt ?? null)}
           </text>
           <text
-            fill="#71717a"
+            fill="var(--color-muted)"
             fontSize="11"
             textAnchor="end"
             x={width - right}
@@ -1212,24 +1212,24 @@ function BenchmarkTrend({ history }: { history: HistoryPoint[] }) {
           const current = index === history.length - 1;
           return (
             <li
-              className="rounded-2xl bg-white/[0.025] p-2 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]"
+              className="rounded-2xl bg-background p-2 inset-ring inset-ring-line"
               key={snapshot.runId}
             >
               <Link
-                className="block min-h-28 rounded-lg p-3 transition-[background-color] duration-150 hover:bg-white/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60"
+                className="block min-h-28 rounded-lg p-3 transition-[background-color] duration-150 hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 href={`/runs/${snapshot.runId}`}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-muted">
                     {formatSnapshotDate(snapshot.completedAt)}
                   </p>
                   {current ? <Badge variant="success">Current</Badge> : null}
                 </div>
-                <p className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-white tabular-nums">
+                <p className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ink tabular-nums">
                   {percent(snapshot.metrics.visibility)}
                 </p>
-                <p className="text-xs text-zinc-400">visibility</p>
-                <p className="mt-3 text-pretty text-[11px] leading-4 text-zinc-400">
+                <p className="text-xs text-muted">visibility</p>
+                <p className="mt-3 text-pretty text-[11px] leading-4 text-muted">
                   {index === 0
                     ? "Baseline snapshot"
                     : snapshot.modelChanges.length
@@ -1295,21 +1295,21 @@ function PlainMetric({
   tone?: "neutral" | "positive" | "negative";
 }) {
   return (
-    <Card className="bg-[#0b0e0c] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.065)]">
+    <Card>
       <CardContent className="p-5">
-        <p className="text-xs text-zinc-400">{label}</p>
+        <p className="text-xs text-muted">{label}</p>
         <p
           className={`mt-3 text-2xl font-semibold tracking-[-0.035em] tabular-nums ${
             tone === "positive"
-              ? "text-emerald-300"
+              ? "text-accent"
               : tone === "negative"
-                ? "text-amber-200"
-                : "text-white"
+                ? "text-amber-900"
+                : "text-ink"
           }`}
         >
           {value}
         </p>
-        <p className="mt-2 text-pretty text-[11px] leading-5 text-zinc-400">
+        <p className="mt-2 text-pretty text-[11px] leading-5 text-muted">
           {detail}
         </p>
       </CardContent>
@@ -1346,10 +1346,10 @@ function CompetitorComparison({
   ];
 
   return (
-    <Card className="bg-[#0b0e0c]">
+    <Card>
       <CardHeader className="pb-4">
         <div className="flex items-start gap-3">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-zinc-300">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
             <Users className="size-4" />
           </div>
           <div>
@@ -1366,27 +1366,27 @@ function CompetitorComparison({
           return (
             <div key={`${entry.subject ? "subject" : "competitor"}:${entry.name}`}>
               <div className="mb-1.5 flex items-center justify-between gap-4 text-xs">
-                <span className={`min-w-0 break-words ${entry.subject ? "font-medium text-emerald-300" : "text-zinc-300"}`}>
+                <span className={`min-w-0 break-words ${entry.subject ? "font-medium text-accent" : "text-slate-700"}`}>
                   {entry.name}{entry.subject ? " (you)" : ""}
                 </span>
-                <span className="shrink-0 font-mono text-zinc-400 tabular-nums">
+                <span className="shrink-0 font-mono text-muted tabular-nums">
                   {entry.answerCount}/{denominator} · {percent(value)}
                 </span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-white/[0.05]">
+              <div className="h-2 overflow-hidden rounded-full bg-line">
                 <div
-                  className={`h-full rounded-full ${entry.subject ? "bg-emerald-300" : "bg-zinc-500"}`}
+                  className={`h-full rounded-full ${entry.subject ? "bg-accent" : "bg-slate-500"}`}
                   style={{ width: `${Math.round(value * 100)}%` }}
                 />
               </div>
-              <p className="mt-1.5 text-xs text-zinc-400">
+              <p className="mt-1.5 text-xs text-muted">
                 {entry.questionCount} distinct {plural(entry.questionCount, "question")}
               </p>
             </div>
           );
         })}
         {competitors.length === 0 ? (
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted">
             No competitors were detected in grounded discovery answers.
           </p>
         ) : null}
@@ -1409,10 +1409,10 @@ function QuestionEvidenceRow({
 
   return (
     <details
-      className="group scroll-mt-24 rounded-2xl bg-white/[0.025] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.065)] open:bg-white/[0.04]"
+      className="group scroll-mt-24 rounded-2xl bg-background inset-ring inset-ring-line open:bg-white"
       id={`question-evidence-${insight.question.id}`}
     >
-      <summary className="cursor-pointer list-none rounded-2xl px-4 py-4 marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-300/60 sm:px-5">
+      <summary className="cursor-pointer list-none rounded-2xl px-4 py-4 marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent sm:px-5">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="mb-2 flex flex-wrap gap-2">
@@ -1426,13 +1426,13 @@ function QuestionEvidenceRow({
                 </Badge>
               ) : null}
             </div>
-            <p className="break-words text-pretty text-sm font-medium leading-6 text-zinc-200">
+            <p className="break-words text-pretty text-sm font-medium leading-6 text-ink">
               {insight.question.text}
             </p>
           </div>
           <ChevronDown
             aria-hidden="true"
-            className="mt-1 size-4 shrink-0 text-zinc-400 transition-transform group-open:rotate-180"
+            className="mt-1 size-4 shrink-0 text-muted transition-transform group-open:rotate-180"
           />
         </div>
         <div className="mt-4 grid gap-3 text-xs sm:grid-cols-3">
@@ -1454,7 +1454,7 @@ function QuestionEvidenceRow({
           />
         </div>
       </summary>
-      <div className="space-y-3 border-t border-white/[0.07] p-3 sm:p-4">
+      <div className="space-y-3 border-t border-line p-3 sm:p-4">
         {rows.map((row) => (
           <ProviderAnswer key={row.job?.id ?? `${row.question.id}:pending`} row={row} />
         ))}
@@ -1465,9 +1465,9 @@ function QuestionEvidenceRow({
 
 function QuestionSignal({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-black/15 px-3 py-2.5">
-      <p className="text-zinc-400">{label}</p>
-      <p className="mt-1 leading-5 text-zinc-300">{value}</p>
+    <div className="rounded-xl bg-white px-3 py-2.5">
+      <p className="text-muted">{label}</p>
+      <p className="mt-1 leading-5 text-slate-700">{value}</p>
     </div>
   );
 }
@@ -1478,11 +1478,11 @@ function ProviderAnswer({ row }: { row: ResultRow }) {
 
   return (
     <article
-      className="rounded-xl bg-black/20 p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.055)]"
+      className="rounded-xl bg-white p-4 inset-ring inset-ring-line"
       id={answer ? `evidence-${answer.id}` : undefined}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-medium text-zinc-200">{providerName}</h3>
+        <h3 className="text-sm font-medium text-ink">{providerName}</h3>
         <div className="flex flex-wrap gap-2">
           {answer?.scoreEligible ? (
             <Badge variant={answer.targetMentioned ? "success" : "warning"}>
@@ -1497,7 +1497,7 @@ function ProviderAnswer({ row }: { row: ResultRow }) {
       </div>
       {answer ? (
         <>
-          <p className="mt-4 whitespace-pre-wrap text-pretty text-sm leading-7 text-zinc-400">
+          <p className="mt-4 whitespace-pre-wrap text-pretty text-sm leading-7 text-muted">
             {answer.answerText}
           </p>
           {answer.sources.length ? (
@@ -1509,7 +1509,7 @@ function ProviderAnswer({ row }: { row: ResultRow }) {
                   .map((source) => (
                     <li key={source.url}>
                       <a
-                        className="flex items-start gap-2 text-xs leading-5 text-emerald-300 underline-offset-4 hover:text-emerald-200 hover:underline"
+                        className="flex items-start gap-2 text-xs leading-5 text-accent underline-offset-4 hover:text-blue-800 hover:underline"
                         href={source.url}
                         rel="noreferrer"
                         target="_blank"
@@ -1524,7 +1524,7 @@ function ProviderAnswer({ row }: { row: ResultRow }) {
               </ul>
             </div>
           ) : (
-            <p className="mt-4 text-xs text-amber-200">
+            <p className="mt-4 text-xs text-amber-900">
               No valid grounding sources were returned.
             </p>
           )}
@@ -1544,7 +1544,7 @@ function ProviderAnswer({ row }: { row: ResultRow }) {
                     />
                   ) : attribution.url && isSafeUrl(attribution.url) ? (
                     <a
-                      className="text-xs text-emerald-300 underline-offset-4 hover:text-emerald-200 hover:underline"
+                      className="text-xs text-accent underline-offset-4 hover:text-blue-800 hover:underline"
                       href={attribution.url}
                       key={`${attribution.label}:${index}`}
                       rel="noreferrer"
@@ -1559,7 +1559,7 @@ function ProviderAnswer({ row }: { row: ResultRow }) {
           ) : null}
         </>
       ) : (
-        <p className="mt-3 text-sm text-zinc-400">
+        <p className="mt-3 text-sm text-muted">
           {row.job?.errorMessage ?? "This provider call has not finished."}
         </p>
       )}
@@ -1583,7 +1583,7 @@ function Filter({
   return (
     <label className="block min-w-0">
       <span className="sr-only">{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)} className="h-10 w-full min-w-0 rounded-xl bg-white/[0.06] px-3 text-xs capitalize text-zinc-300 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.09)] outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/60">
+      <select value={value} onChange={(event) => onChange(event.target.value)} className="h-10 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 text-xs capitalize text-slate-700 outline-none focus-visible:ring-2 focus-visible:ring-accent">
         {options.map((option) => (
           <option key={option} value={option}>
             {formatOption?.(option) ??
@@ -1598,7 +1598,7 @@ function Filter({
 }
 
 function Stat({ label, value, detail }: { label: string; value: string; detail?: string }) {
-  return <div className="rounded-xl bg-white/[0.03] px-3 py-3"><p>{label}</p><p className="mt-1 font-mono text-zinc-300 tabular-nums">{value}</p>{detail ? <p className="mt-1 text-[10px] text-zinc-400">{detail}</p> : null}</div>;
+  return <div className="rounded-xl bg-background px-3 py-3"><p>{label}</p><p className="mt-1 font-mono text-slate-700 tabular-nums">{value}</p>{detail ? <p className="mt-1 text-[10px] text-muted">{detail}</p> : null}</div>;
 }
 
 function StatusBadge({ status }: { status: string }) {
@@ -1610,7 +1610,7 @@ function StatusBadge({ status }: { status: string }) {
 }
 
 function LoadingCard({ terminal }: { terminal: boolean }) {
-  return <Card className="bg-[#0b0e0c]"><CardContent className="flex min-h-32 items-center justify-center gap-2 text-sm text-zinc-400"><LoaderCircle className="size-4 animate-spin" /> {terminal ? "Loading your search results…" : "Your search results will appear when processing completes."}</CardContent></Card>;
+  return <Card><CardContent className="flex min-h-32 items-center justify-center gap-2 text-sm text-muted"><LoaderCircle className="size-4 animate-spin" /> {terminal ? "Loading your search results…" : "Your search results will appear when processing completes."}</CardContent></Card>;
 }
 
 function statusMessage(status: string) {

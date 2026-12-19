@@ -66,11 +66,11 @@ export default function AiVisibilityReportTemplatePage() {
       <section className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]" aria-labelledby="report-use-heading">
         <div>
           <p className="eyebrow">A report, not a scorecard screenshot</p>
-          <h2 id="report-use-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+          <h2 id="report-use-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
             Let readers reconstruct the result
           </h2>
         </div>
-        <div className="space-y-4 text-pretty leading-7 text-zinc-400">
+        <div className="space-y-4 text-pretty leading-7 text-muted">
           <p>
             Fill the template only after the collection is complete. Write the
             executive summary last so it reflects eligible results rather than
@@ -85,34 +85,34 @@ export default function AiVisibilityReportTemplatePage() {
       </section>
 
       <section className="grid gap-6 lg:grid-cols-2" aria-labelledby="report-audience-heading">
-        <article className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8">
-          <h2 id="report-audience-heading" className="text-xl font-semibold text-white">
+        <article className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8">
+          <h2 id="report-audience-heading" className="text-xl font-semibold text-ink">
             Who this template is for
           </h2>
-          <p className="mt-3 text-sm leading-6 text-zinc-400">
+          <p className="mt-3 text-sm leading-6 text-muted">
             {renderInlineInternalLinks(
               reportAudienceCopy,
-              "text-emerald-300 underline underline-offset-4",
+              "text-accent underline underline-offset-4",
             )}
           </p>
         </article>
-        <article className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8">
-          <h2 className="text-xl font-semibold text-white">Pair with other resources</h2>
-          <p className="mt-3 text-sm leading-6 text-zinc-400">
+        <article className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8">
+          <h2 className="text-xl font-semibold text-ink">Pair with other resources</h2>
+          <p className="mt-3 text-sm leading-6 text-muted">
             Build the question set with the{" "}
-            <Link className="text-emerald-300 underline underline-offset-4" href="/ai-visibility-prompts">
+            <Link className="text-accent underline underline-offset-4" href="/ai-visibility-prompts">
               AI visibility prompt library
             </Link>
             , track reruns in the{" "}
-            <Link className="text-emerald-300 underline underline-offset-4" href="/ai-search-prompt-tracking-spreadsheet">
+            <Link className="text-accent underline underline-offset-4" href="/ai-search-prompt-tracking-spreadsheet">
               prompt tracking spreadsheet
             </Link>
             , and compare software on{" "}
-            <Link className="text-emerald-300 underline underline-offset-4" href="/profound-alternative">
+            <Link className="text-accent underline underline-offset-4" href="/profound-alternative">
               Profound alternatives
             </Link>{" "}
             or{" "}
-            <Link className="text-emerald-300 underline underline-offset-4" href="/otterly-alternative">
+            <Link className="text-accent underline underline-offset-4" href="/otterly-alternative">
               Otterly alternatives
             </Link>{" "}
             if you are choosing a monitoring vendor.
@@ -124,18 +124,18 @@ export default function AiVisibilityReportTemplatePage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">Six required sections</p>
-            <h2 id="report-sections-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+            <h2 id="report-sections-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
               From protocol to next action
             </h2>
           </div>
-          <FileText className="hidden size-8 text-emerald-300 sm:block" aria-hidden="true" />
+          <FileText className="hidden size-8 text-accent sm:block" aria-hidden="true" />
         </div>
         <div className="mt-8 grid gap-5 lg:grid-cols-2">
           {sections.map(([title, description], index) => (
-            <article key={title} className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-              <span className="font-mono text-xs text-emerald-300">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="mt-4 font-semibold text-white">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-400">{description}</p>
+            <article key={title} className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line">
+              <span className="font-mono text-xs text-accent">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="mt-4 font-semibold text-ink">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
             </article>
           ))}
         </div>

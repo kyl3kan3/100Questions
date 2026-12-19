@@ -189,43 +189,43 @@ export default function AiVisibilityAuditPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">AI visibility audit</span>
+                <span className="text-slate-700">AI visibility audit</span>
               </nav>
-              <h1 className="mt-8 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-8 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 AI visibility audit service
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 Order a prepaid{" "}
-                <strong className="font-semibold text-zinc-200">
+                <strong className="font-semibold text-ink">
                   AI visibility audit
                 </strong>
                 : one frozen set of 25 buyer questions across OpenAI, Claude,
                 Gemini, and Grok—up to{" "}
-                <strong className="font-semibold text-zinc-200">
+                <strong className="font-semibold text-ink">
                   100 grounded answers
                 </strong>{" "}
                 with competitors, citations, and five prioritized fixes. New to
                 the topic? Read{" "}
                 <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800"
                   href="/ai-visibility"
                 >
                   what is AI visibility?
                 </Link>{" "}
                 or run the{" "}
                 <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800"
                   href="/ai-visibility-checker"
                 >
                   free AI visibility checker
@@ -248,7 +248,7 @@ export default function AiVisibilityAuditPage() {
                   </Link>
                 </Button>
               </div>
-              <p className="mt-4 max-w-2xl text-xs leading-5 text-zinc-400">
+              <p className="mt-4 max-w-2xl text-xs leading-5 text-muted">
                 First-purchase price. No subscription. Normal single-run price
                 is $15. Results are directional and do not guarantee placement.
               </p>
@@ -262,12 +262,12 @@ export default function AiVisibilityAuditPage() {
                   <p className="eyebrow">What the audit measures</p>
                   <h2
                     id="audit-definition-heading"
-                    className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                    className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
                   >
                     One score cannot explain AI visibility
                   </h2>
                 </div>
-                <p className="text-pretty text-lg leading-8 text-zinc-300">
+                <p className="text-pretty text-lg leading-8 text-slate-700">
                   A brand mention is only the start. The audit separates whether
                   you appeared, where you appeared, who displaced you, which
                   domains were cited, and how much of the planned test completed
@@ -276,14 +276,14 @@ export default function AiVisibilityAuditPage() {
               </div>
               <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 {metrics.map(({ icon: Icon, title, description }) => (
-                  <Card key={title} className="bg-[#0a0d0b]">
+                  <Card key={title} className="bg-white">
                     <CardHeader>
-                      <div className="mb-3 flex size-9 items-center justify-center rounded-xl bg-emerald-300/10 text-emerald-300">
+                      <div className="mb-3 flex size-9 items-center justify-center rounded-xl bg-tint text-accent">
                         <Icon className="size-4" aria-hidden="true" />
                       </div>
                       <CardTitle>{title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="pt-0 text-sm leading-6 text-zinc-400">
+                    <CardContent className="pt-0 text-sm leading-6 text-muted">
                       {description}
                     </CardContent>
                   </Card>
@@ -295,7 +295,7 @@ export default function AiVisibilityAuditPage() {
               <p className="eyebrow">What you receive</p>
               <h2
                 id="deliverables-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 A client-ready AI visibility audit with the evidence attached
               </h2>
@@ -303,9 +303,9 @@ export default function AiVisibilityAuditPage() {
                 {PRODUCT_FEATURES.map((feature) => (
                   <div
                     key={feature}
-                    className="flex items-center gap-3 rounded-[20px] bg-[#0b0e0c] p-5 text-sm text-zinc-200 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="flex items-center gap-3 rounded-[20px] bg-white p-5 text-sm text-ink inset-ring inset-ring-line"
                   >
-                    <Check className="size-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                    <Check className="size-4 shrink-0 text-accent" aria-hidden="true" />
                     {feature}
                   </div>
                 ))}
@@ -326,21 +326,21 @@ export default function AiVisibilityAuditPage() {
               <p className="eyebrow">How it works</p>
               <h2
                 id="workflow-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 From buyer questions to a prioritized action plan
               </h2>
-              <ol className="mt-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              <ol className="mt-8 divide-y divide-line border-y border-line">
                 {workflow.map(({ title, description }, index) => (
                   <li
                     key={title}
                     className="grid gap-3 py-6 sm:grid-cols-[3rem_14rem_1fr] sm:gap-6"
                   >
-                    <span className="font-mono text-sm text-emerald-300">
+                    <span className="font-mono text-sm text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="font-semibold text-zinc-100">{title}</h3>
-                    <p className="text-sm leading-6 text-zinc-400">{description}</p>
+                    <h3 className="font-semibold text-ink">{title}</h3>
+                    <p className="text-sm leading-6 text-muted">{description}</p>
                   </li>
                 ))}
               </ol>
@@ -352,38 +352,38 @@ export default function AiVisibilityAuditPage() {
                   <p className="eyebrow">Checker or audit?</p>
                   <h2
                     id="checker-comparison-heading"
-                    className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                    className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
                   >
                     Technical readiness and real answer visibility are different tests
                   </h2>
                 </div>
-                <div className="overflow-x-auto rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+                <div className="overflow-x-auto rounded-[24px] inset-ring inset-ring-line">
                   <table className="w-full min-w-[560px] text-left text-sm">
-                    <thead className="bg-white/[0.04] text-zinc-200">
+                    <thead className="bg-slate-100 text-ink">
                       <tr>
                         <th className="p-4 font-semibold">Question</th>
                         <th className="p-4 font-semibold">Free checker</th>
                         <th className="p-4 font-semibold">Paid audit</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/[0.08] text-zinc-400">
+                    <tbody className="divide-y divide-line text-muted">
                       <tr>
-                        <th className="p-4 font-medium text-zinc-200">What it tests</th>
+                        <th className="p-4 font-medium text-ink">What it tests</th>
                         <td className="p-4">Public website readiness signals</td>
                         <td className="p-4">Actual grounded AI answers</td>
                       </tr>
                       <tr>
-                        <th className="p-4 font-medium text-zinc-200">Providers</th>
+                        <th className="p-4 font-medium text-ink">Providers</th>
                         <td className="p-4">None</td>
                         <td className="p-4">OpenAI, Claude, Gemini, and Grok</td>
                       </tr>
                       <tr>
-                        <th className="p-4 font-medium text-zinc-200">Output</th>
+                        <th className="p-4 font-medium text-ink">Output</th>
                         <td className="p-4">Readiness findings and fixes</td>
                         <td className="p-4">Metrics, evidence, competitors, actions, exports</td>
                       </tr>
                       <tr>
-                        <th className="p-4 font-medium text-zinc-200">Cost</th>
+                        <th className="p-4 font-medium text-ink">Cost</th>
                         <td className="p-4">Free</td>
                         <td className="p-4">From {introPrice}</td>
                       </tr>
@@ -402,7 +402,7 @@ export default function AiVisibilityAuditPage() {
               <p className="eyebrow">Choose the right measurement model</p>
               <h2
                 id="fit-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Best for a bounded benchmark, not an always-on tracker
               </h2>
@@ -432,7 +432,7 @@ export default function AiVisibilityAuditPage() {
               <p className="eyebrow">AI visibility audit questions</p>
               <h2
                 id="faq-heading"
-                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Clear answers before you buy
               </h2>
@@ -440,12 +440,12 @@ export default function AiVisibilityAuditPage() {
                 {faqs.map(({ question, answer }) => (
                   <details
                     key={question}
-                    className="group rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="group rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <summary className="cursor-pointer list-none text-balance font-semibold text-white [&::-webkit-details-marker]:hidden">
+                    <summary className="cursor-pointer list-none text-balance font-semibold text-ink [&::-webkit-details-marker]:hidden">
                       {question}
                     </summary>
-                    <p className="mt-3 max-w-3xl text-pretty text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 max-w-3xl text-pretty text-sm leading-6 text-muted">
                       {answer}
                     </p>
                   </details>
@@ -453,7 +453,7 @@ export default function AiVisibilityAuditPage() {
               </div>
             </section>
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -466,8 +466,6 @@ export default function AiVisibilityAuditPage() {
                 </div>
                 <MarketingCheckoutButton
                   label={`Run my first audit — ${introPrice}`}
-                  variant="secondary"
-                  buttonClassName="bg-zinc-950 text-white hover:bg-zinc-800"
                 />
               </div>
             </section>
@@ -489,13 +487,13 @@ function DecisionCard({
   items: readonly string[];
 }) {
   return (
-    <article className="rounded-[24px] bg-[#0a0d0b] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8">
-      <div className="text-emerald-300 [&>svg]:size-5">{icon}</div>
-      <h3 className="mt-4 text-xl font-semibold text-white">{title}</h3>
+    <article className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8">
+      <div className="text-accent [&>svg]:size-5">{icon}</div>
+      <h3 className="mt-4 text-xl font-semibold text-ink">{title}</h3>
       <ul className="mt-5 space-y-3">
         {items.map((item) => (
-          <li key={item} className="flex gap-3 text-sm leading-6 text-zinc-300">
-            <Check className="mt-1 size-4 shrink-0 text-emerald-300" aria-hidden="true" />
+          <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700">
+            <Check className="mt-1 size-4 shrink-0 text-accent" aria-hidden="true" />
             <span>{item}</span>
           </li>
         ))}

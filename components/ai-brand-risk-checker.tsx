@@ -129,20 +129,20 @@ export function AiBrandRiskChecker() {
   return (
     <section
       id="checker"
-      className="scroll-mt-24 rounded-[28px] bg-[#0a0d0b] p-2 shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_18px_60px_-32px_rgba(0,0,0,0.9)]"
+      className="scroll-mt-24 rounded-[28px] bg-white p-2 border border-line shadow-lg shadow-ink/5"
       aria-labelledby="brand-risk-checker-heading"
     >
-      <div className="rounded-[20px] bg-[#0d110f] p-5 sm:p-7 lg:p-8">
+      <div className="rounded-[20px] bg-background p-5 sm:p-7 lg:p-8">
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
           <div>
             <p className="eyebrow">Free planning tool</p>
             <h2
               id="brand-risk-checker-heading"
-              className="mt-4 max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+              className="mt-4 max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
             >
               Build a structured AI brand risk review
             </h2>
-            <p className="mt-4 max-w-xl text-pretty text-sm leading-6 text-zinc-400">
+            <p className="mt-4 max-w-xl text-pretty text-sm leading-6 text-muted">
               Enter a domain and industry to create a review checklist for the
               five risks that matter most. The checklist organizes evidence;
               it does not pretend to have queried AI models.
@@ -186,9 +186,9 @@ export function AiBrandRiskChecker() {
         </div>
 
         {profile ? (
-          <div className="animate-enter mt-8 border-t border-white/[0.08] pt-8">
+          <div className="animate-enter mt-8 border-t border-line pt-8">
             <div className="grid gap-4 lg:grid-cols-[0.6fr_1.4fr]">
-              <aside className="rounded-[20px] bg-emerald-300 p-6 text-zinc-950">
+              <aside className="rounded-[20px] bg-tint p-6 text-ink">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]">
                   Review progress
                 </p>
@@ -196,16 +196,14 @@ export function AiBrandRiskChecker() {
                   {flagged}
                 </p>
                 <p className="mt-1 text-sm font-semibold">risk areas flagged</p>
-                <p className="mt-5 text-sm leading-6 text-zinc-800">
+                <p className="mt-5 text-sm leading-6 text-slate-700">
                   {reviewed} of {riskAreas.length} areas reviewed for {profile.domain}.
                   A flag is an investigation priority, not a severity score.
                 </p>
                 <div className="mt-5 flex flex-col gap-2">
                   <Button
                     type="button"
-                    variant="secondary"
                     onClick={() => void copyChecklist()}
-                    className="bg-zinc-950 text-white hover:bg-zinc-800"
                   >
                     {copied ? <Check aria-hidden="true" /> : <ClipboardCopy aria-hidden="true" />}
                     {copied ? "Checklist copied" : "Copy checklist"}
@@ -213,7 +211,6 @@ export function AiBrandRiskChecker() {
                   <Button
                     type="button"
                     variant="ghost"
-                    className="text-zinc-950 hover:bg-zinc-950/10 hover:text-zinc-950"
                     onClick={() => setStatuses({})}
                   >
                     <RotateCcw aria-hidden="true" /> Reset review
@@ -228,18 +225,18 @@ export function AiBrandRiskChecker() {
                     <article
                       key={area.id}
                       className={cn(
-                        "rounded-[20px] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-6",
+                        "rounded-[20px] p-5 inset-ring inset-ring-line sm:p-6",
                         status === "risk"
-                          ? "bg-amber-300/[0.08]"
+                          ? "bg-amber-50"
                           : status === "clear"
-                            ? "bg-emerald-300/[0.055]"
-                            : "bg-black/20",
+                            ? "bg-tint"
+                            : "bg-white",
                       )}
                     >
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div>
-                          <h3 className="font-semibold text-white">{area.title}</h3>
-                          <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
+                          <h3 className="font-semibold text-ink">{area.title}</h3>
+                          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
                             {area.description}
                           </p>
                         </div>
@@ -261,8 +258,8 @@ export function AiBrandRiskChecker() {
                       </div>
                       <ul className="mt-5 space-y-3">
                         {area.checks(profile).map((check) => (
-                          <li key={check} className="flex gap-3 text-sm leading-6 text-zinc-300">
-                            <AlertTriangle className="mt-1 size-4 shrink-0 text-amber-300" aria-hidden="true" />
+                          <li key={check} className="flex gap-3 text-sm leading-6 text-slate-700">
+                            <AlertTriangle className="mt-1 size-4 shrink-0 text-amber-900" aria-hidden="true" />
                             <span>{check}</span>
                           </li>
                         ))}
@@ -296,10 +293,10 @@ function StatusButton({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "min-h-10 rounded-xl px-3 text-xs font-semibold shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] transition-colors",
-        active && !risk && "bg-emerald-300 text-zinc-950",
-        active && risk && "bg-amber-300 text-zinc-950",
-        !active && "bg-white/[0.04] text-zinc-300 hover:bg-white/[0.08]",
+        "min-h-10 rounded-xl px-3 text-xs font-semibold inset-ring inset-ring-line transition-colors",
+        active && !risk && "bg-accent text-white",
+        active && risk && "bg-amber-200 text-amber-950",
+        !active && "bg-white text-slate-700 hover:bg-tint",
       )}
     >
       {children}

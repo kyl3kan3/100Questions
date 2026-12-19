@@ -86,17 +86,20 @@ export function AiReadinessChecker() {
   }
 
   return (
-    <div className="rounded-[28px] bg-[#0a0d0b] p-2 shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_18px_60px_-32px_rgba(0,0,0,0.9)]">
-      <div className="rounded-[20px] bg-[#0d110f] p-5 sm:p-7 lg:p-8">
-        <div className="grid gap-7 lg:grid-cols-[0.82fr_1.18fr] lg:items-end">
+    <div className="rounded-[28px] bg-white p-2 border border-line shadow-lg shadow-ink/5">
+      <div className="rounded-[20px] bg-background p-5 sm:p-7 lg:p-8">
+        <div className="grid gap-7 lg:grid-cols-[0.82fr_1.18fr] lg:items-center">
           <div>
-            <p className="eyebrow">Free technical preflight</p>
-            <h2 className="mt-4 max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
-              Is your site ready to be found and understood?
+            <p className="eyebrow">Technical readiness</p>
+            <h2 className="mt-4 max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
+              Check your website
             </h2>
-            <p className="mt-4 max-w-xl text-pretty text-sm leading-6 text-zinc-400">
-              Check the public signals AI search systems depend on. No account,
-              API key, or model spend required.
+            <p className="mt-4 max-w-xl text-pretty text-sm leading-6 text-muted">
+              This free scan checks your public pages. To see which brands
+              AI recommends, run a{" "}
+              <Link className="text-accent underline underline-offset-4" href="/ai-visibility-audit">
+                full AI visibility audit
+              </Link>.
             </p>
           </div>
 
@@ -136,7 +139,7 @@ export function AiReadinessChecker() {
                 )}
               </Button>
             </div>
-            <p id="readiness-help" className="text-pretty text-xs leading-5 text-zinc-400">
+            <p id="readiness-help" className="text-pretty text-xs leading-5 text-muted">
               We fetch only public HTTPS pages and do not store the submitted
               site or its contents.
             </p>
@@ -144,7 +147,7 @@ export function AiReadinessChecker() {
               id="readiness-error"
               role="alert"
               className={cn(
-                "min-h-5 text-pretty text-xs leading-5 text-red-300",
+                "min-h-5 text-pretty text-xs leading-5 text-red-700",
                 !error && "sr-only",
               )}
             >
@@ -205,11 +208,11 @@ function ReadinessResults({ result }: { result: AiReadinessResult }) {
 
   return (
     <section
-      className="animate-enter mt-8 border-t border-white/[0.08] pt-8"
+      className="animate-enter mt-8 border-t border-line pt-8"
       aria-labelledby="readiness-results-heading"
     >
       <div className="grid gap-4 md:grid-cols-[0.72fr_1.28fr]">
-        <div className="rounded-[20px] bg-emerald-300 p-6 text-zinc-950">
+        <div className="rounded-[20px] bg-tint p-6 text-ink">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]">
             Technical readiness
           </p>
@@ -225,7 +228,7 @@ function ReadinessResults({ result }: { result: AiReadinessResult }) {
           >
             {result.grade}
           </h3>
-          <p className="mt-2 text-sm leading-6 text-zinc-800">
+          <p className="mt-2 text-sm leading-6 text-slate-700">
             {passed} of {result.checks.length} checks passed. This measures
             technical readiness, not whether ChatGPT currently recommends the
             brand.
@@ -241,8 +244,8 @@ function ReadinessResults({ result }: { result: AiReadinessResult }) {
           </a>
         </div>
 
-        <div className="rounded-[20px] bg-black/20 p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)] sm:p-6">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-300">
+        <div className="rounded-[20px] bg-white p-5 inset-ring inset-ring-line sm:p-6">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
             Fix these first
           </p>
           {result.topActions.length ? (
@@ -250,10 +253,10 @@ function ReadinessResults({ result }: { result: AiReadinessResult }) {
               {result.topActions.map((action, index) => (
                 <li
                   key={action}
-                  className="flex flex-col gap-2 text-sm leading-6 text-zinc-300 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
+                  className="flex flex-col gap-2 text-sm leading-6 text-slate-700 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
                 >
                   <span className="flex min-w-0 gap-3 text-pretty">
-                    <span className="font-mono text-xs tabular-nums text-emerald-300">
+                    <span className="font-mono text-xs tabular-nums text-accent">
                       0{index + 1}
                     </span>
                     <span>{action}</span>
@@ -274,7 +277,7 @@ function ReadinessResults({ result }: { result: AiReadinessResult }) {
               ))}
             </ol>
           ) : (
-            <p className="mt-4 text-pretty text-sm leading-6 text-zinc-300">
+            <p className="mt-4 text-pretty text-sm leading-6 text-slate-700">
               The public technical foundation looks complete. The next step is
               measuring real mentions, citations, and competitor visibility
               across a frozen buyer-question set.
@@ -312,7 +315,7 @@ function ReadinessResults({ result }: { result: AiReadinessResult }) {
             role="status"
             className={cn(
               "mt-3 text-pretty text-xs leading-5",
-              copyError ? "text-red-300" : "sr-only",
+              copyError ? "text-red-700" : "sr-only",
             )}
           >
             {copyError ||
@@ -331,17 +334,17 @@ function ReadinessResults({ result }: { result: AiReadinessResult }) {
         ))}
       </div>
 
-      <div className="mt-6 rounded-[20px] border border-emerald-300/20 bg-emerald-300/5 p-6">
+      <div className="mt-6 rounded-[20px] border border-accent/20 bg-tint p-6">
         <p className="eyebrow">Optional full audit</p>
-        <h3 className="mt-3 text-xl font-semibold text-white">{offer.title}</h3>
-        <p className="mt-3 text-sm leading-6 text-zinc-300">{offer.description}</p>
+        <h3 className="mt-3 text-xl font-semibold text-ink">{offer.title}</h3>
+        <p className="mt-3 text-sm leading-6 text-slate-700">{offer.description}</p>
         <Button asChild className="mt-5">
           <Link href={offer.url} onClick={() => trackEvent("readiness_offer_clicked", { source: "website" })}>{offer.label} <ArrowRight /></Link>
         </Button>
-        <p className="mt-3 text-xs leading-5 text-zinc-400">{offer.priceNote}</p>
+        <p className="mt-3 text-xs leading-5 text-muted">{offer.priceNote}</p>
       </div>
 
-      <div className="mt-5 flex items-start gap-3 rounded-[16px] bg-amber-300/[0.08] px-4 py-3 text-xs leading-5 text-amber-100 shadow-[inset_0_0_0_1px_rgba(252,211,77,0.14)]">
+      <div className="mt-5 flex items-start gap-3 rounded-[16px] bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900 inset-ring inset-ring-amber-200">
         <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
         <p className="text-pretty">
           Robots.txt is only one access layer. CDN firewalls, bot-management
@@ -411,25 +414,25 @@ function CheckRow({ check }: { check: ReadinessCheck }) {
         : XCircle;
 
   return (
-    <article className="rounded-[16px] bg-black/20 p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
+    <article className="rounded-[16px] bg-white p-4 inset-ring inset-ring-line">
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <Icon
             className={cn(
               "size-4 shrink-0",
-              check.status === "pass" && "text-emerald-300",
-              check.status === "warning" && "text-amber-300",
-              check.status === "fail" && "text-red-300",
+              check.status === "pass" && "text-emerald-700",
+              check.status === "warning" && "text-amber-900",
+              check.status === "fail" && "text-red-700",
             )}
             aria-hidden="true"
           />
-          <h4 className="font-semibold text-zinc-100">{check.label}</h4>
+          <h4 className="font-semibold text-ink">{check.label}</h4>
         </div>
-        <span className="shrink-0 font-mono text-xs tabular-nums text-zinc-400">
+        <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
           {check.score}/{check.maxScore}
         </span>
       </div>
-      <p className="mt-3 text-pretty text-xs leading-5 text-zinc-400">
+      <p className="mt-3 text-pretty text-xs leading-5 text-muted">
         {check.evidence}
       </p>
     </article>

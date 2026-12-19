@@ -12,6 +12,7 @@ const footerGroups = [
       ["AI visibility audit", "/ai-visibility-audit"],
       ["Sample report", "/sample-report"],
       ["Methodology", "/methodology"],
+      ["For agencies", "/for-agencies"],
       ["Pricing", "/pricing"],
     ],
   },
@@ -21,6 +22,7 @@ const footerGroups = [
       ["Resource library", "/resources"],
       ["AI visibility guide", "/ai-visibility"],
       ["AEO vs GEO", "/aeo-vs-geo"],
+      ["FAQ", "/faq"],
       ["AI Visibility Index", "/ai-visibility-index"],
       ["Compare AI visibility tools", "/ai-seo-tools"],
     ],
@@ -40,27 +42,26 @@ const footerGroups = [
 
 export function GlobalFooter() {
   return (
-    <footer className="border-t border-white/[0.07] bg-[#070908] text-zinc-400">
+    <footer className="border-t border-line bg-background text-muted">
       <div className="page-shell grid gap-10 py-10 sm:py-12 lg:grid-cols-[1fr_2fr]">
         <div>
-          <BrandMark showName={false} />
+          <Link href="/" aria-label="100 Questions home"><BrandMark /></Link>
           <p className="mt-4 max-w-sm text-sm leading-6">
-            A directional, API-grounded AI visibility benchmark with inspectable
-            evidence, explicit limits, and no subscription.
+            See how OpenAI, Claude, Gemini, and Grok answer questions about your market.
           </p>
-          <p className="mt-3 text-xs leading-5 text-zinc-400">
+          <p className="mt-3 text-xs leading-5 text-ink">
             Results may differ from consumer chat products and do not guarantee
             future mentions or citations.
           </p>
           <p className="mt-4 text-sm">
-            <a className="hover:text-zinc-200" href="https://decent4.com/">
+            <a className="hover:text-accent" href="https://decent4.com/">
               Built by Decent4
             </a>
           </p>
         </div>
 
         <nav
-          className="grid gap-8 sm:grid-cols-3"
+          className="grid grid-cols-2 gap-8 sm:grid-cols-3"
           aria-label="Footer navigation"
         >
           {footerGroups.map((group) => (
@@ -71,7 +72,7 @@ export function GlobalFooter() {
               <ul className="mt-4 space-y-3 text-sm">
                 {group.links.map(([label, href]) => (
                   <li key={href}>
-                    <Link className="hover:text-zinc-200" href={href}>
+                    <Link className="hover:text-accent" href={href}>
                       {label}
                     </Link>
                   </li>

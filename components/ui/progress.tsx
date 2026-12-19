@@ -27,14 +27,14 @@ function Progress({
       aria-valuemax={safeMax}
       aria-valuenow={safeValue}
       className={cn(
-        "h-2.5 w-full overflow-hidden rounded-full bg-white/[0.07] tabular-nums shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06),inset_0_1px_2px_rgba(0,0,0,0.25)]",
+        "h-2.5 w-full overflow-hidden rounded-full bg-line tabular-nums",
         className,
       )}
       {...props}
     >
       <div
         data-slot="progress-indicator"
-        className="h-full rounded-full bg-emerald-300 shadow-[0_0_14px_rgba(110,231,183,0.42)] transition-[width] duration-500 ease-out motion-reduce:transition-none"
+        className="h-full rounded-full bg-accent transition-[width] duration-500 ease-out motion-reduce:transition-none"
         style={{ width: `${percentage}%` }}
       />
     </div>

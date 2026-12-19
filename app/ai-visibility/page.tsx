@@ -183,44 +183,44 @@ export default function AiVisibilityGuidePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">AI visibility</span>
+                <span className="text-slate-700">AI visibility</span>
               </nav>
-              <h1 className="mt-8 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-8 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 What is AI visibility?
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
-                <strong className="font-semibold text-zinc-200">AI visibility</strong>{" "}
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
+                <strong className="font-semibold text-ink">AI visibility</strong>{" "}
                 is how often and how prominently your brand appears when systems
                 such as ChatGPT, Claude, Gemini, and Grok answer relevant buyer
                 questions. This guide defines the metrics, shows a worked
                 example, and points to the{" "}
                 <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800"
                   href="/"
                 >
                   AI search visibility platform
                 </Link>
                 , a{" "}
                 <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800"
                   href="/ai-visibility-checker"
                 >
                   free AI visibility checker
                 </Link>
                 , and the{" "}
                 <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800"
                   href="/ai-visibility-audit"
                 >
                   AI visibility audit service
@@ -242,12 +242,12 @@ export default function AiVisibilityGuidePage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">Plain-language definition</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Visibility is more than one score
                 </h2>
               </div>
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8">
-                <p className="text-pretty text-lg leading-8 text-zinc-300">
+              <div className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8">
+                <p className="text-pretty text-lg leading-8 text-slate-700">
                   A brand is visible when an AI answer selects it as relevant to the
                   question. But a mention alone does not show whether the brand led the
                   answer, trailed competitors, earned a citation, or appeared in a run
@@ -260,11 +260,11 @@ export default function AiVisibilityGuidePage() {
               <p className="eyebrow">Worked example</p>
               <h2
                 id="example-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 What an AI visibility result looks like
               </h2>
-              <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
                 Imagine a benchmark that collects 100 planned answers from one shared
                 25-question set across four AI providers. The figures below are an
                 illustrative example, not a customer result.
@@ -278,19 +278,19 @@ export default function AiVisibilityGuidePage() {
                 ].map(([value, label, detail]) => (
                   <div
                     key={label}
-                    className="rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <p className="text-3xl font-semibold tracking-[-0.04em] text-emerald-300">
+                    <p className="text-3xl font-semibold tracking-[-0.04em] text-accent">
                       {value}
                     </p>
-                    <h3 className="mt-3 font-semibold text-zinc-100">{label}</h3>
-                    <p className="mt-2 text-xs leading-5 text-zinc-400">{detail}</p>
+                    <h3 className="mt-3 font-semibold text-ink">{label}</h3>
+                    <p className="mt-2 text-xs leading-5 text-muted">{detail}</p>
                   </div>
                 ))}
               </div>
-              <div className="mt-5 rounded-[22px] border border-emerald-300/15 bg-emerald-300/[0.035] p-6">
-                <p className="text-sm leading-6 text-zinc-300">
-                  <strong className="text-white">How to read it:</strong> 35% visibility
+              <div className="mt-5 rounded-[22px] border border-accent/20 bg-tint p-6">
+                <p className="text-sm leading-6 text-slate-700">
+                  <strong className="text-ink">How to read it:</strong> 35% visibility
                   is not a universal grade. It is a baseline for this question set,
                   provider mix, and date. The 94% coverage figure shows that the
                   comparison is mostly complete, while the citations and competitor
@@ -303,17 +303,17 @@ export default function AiVisibilityGuidePage() {
               <p className="eyebrow">Core metrics</p>
               <h2
                 id="signals-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Five signals make AI search visibility understandable
               </h2>
               <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {visibilitySignals.map(({ title, description }) => (
-                  <Card key={title} className="bg-[#0a0d0b]">
+                  <Card key={title} className="bg-white">
                     <CardHeader>
                       <CardTitle>{title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="pt-0 text-sm leading-6 text-zinc-400">
+                    <CardContent className="pt-0 text-sm leading-6 text-muted">
                       {description}
                     </CardContent>
                   </Card>
@@ -325,21 +325,21 @@ export default function AiVisibilityGuidePage() {
               <p className="eyebrow">Measurement framework</p>
               <h2
                 id="measure-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 How to measure AI visibility without hiding uncertainty
               </h2>
-              <ol className="mt-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              <ol className="mt-8 divide-y divide-line border-y border-line">
                 {measurementSteps.map(({ title, description }, index) => (
                   <li
                     key={title}
                     className="grid gap-3 py-6 sm:grid-cols-[3rem_14rem_1fr] sm:gap-6"
                   >
-                    <span className="font-mono text-sm text-emerald-300">
+                    <span className="font-mono text-sm text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="font-semibold text-zinc-100">{title}</h3>
-                    <p className="text-sm leading-6 text-zinc-400">{description}</p>
+                    <h3 className="font-semibold text-ink">{title}</h3>
+                    <p className="text-sm leading-6 text-muted">{description}</p>
                   </li>
                 ))}
               </ol>
@@ -349,11 +349,11 @@ export default function AiVisibilityGuidePage() {
               <p className="eyebrow">Practical improvement</p>
               <h2
                 id="improve-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 How to improve AI visibility
               </h2>
-              <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
                 There is no single AI ranking factor to optimize. Improve the clarity,
                 evidence, accessibility, and independent corroboration that answer
                 systems can retrieve, then measure whether the same questions change.
@@ -362,14 +362,14 @@ export default function AiVisibilityGuidePage() {
                 {improvementSteps.map(({ title, description }, index) => (
                   <div
                     key={title}
-                    className="grid grid-cols-[2.5rem_1fr] gap-4 rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="grid grid-cols-[2.5rem_1fr] gap-4 rounded-[22px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <span className="font-mono text-sm text-emerald-300">
+                    <span className="font-mono text-sm text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div>
-                      <h3 className="font-semibold text-zinc-100">{title}</h3>
-                      <p className="mt-2 text-sm leading-6 text-zinc-400">{description}</p>
+                      <h3 className="font-semibold text-ink">{title}</h3>
+                      <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
                     </div>
                   </div>
                 ))}
@@ -380,63 +380,63 @@ export default function AiVisibilityGuidePage() {
               <p className="eyebrow">SEO and AI search</p>
               <h2
                 id="seo-comparison-heading"
-                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 AI visibility complements traditional SEO
               </h2>
               <div
-                className="mt-8 overflow-x-auto rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                className="mt-8 overflow-x-auto rounded-[24px] inset-ring inset-ring-line"
                 role="region"
                 aria-label="AI visibility versus traditional SEO comparison"
                 tabIndex={0}
               >
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-white/[0.04] text-zinc-200">
+                  <thead className="bg-slate-100 text-ink">
                     <tr>
                       <th className="p-4 font-semibold">Question</th>
                       <th className="p-4 font-semibold">Traditional SEO</th>
                       <th className="p-4 font-semibold">AI visibility</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.08] text-zinc-400">
+                  <tbody className="divide-y divide-line text-muted">
                     <tr>
-                      <th className="p-4 font-medium text-zinc-200">Primary outcome</th>
+                      <th className="p-4 font-medium text-ink">Primary outcome</th>
                       <td className="p-4">Rankings, impressions, clicks, conversions</td>
                       <td className="p-4">Mentions, prominence, citations, competitor presence</td>
                     </tr>
                     <tr>
-                      <th className="p-4 font-medium text-zinc-200">Unit measured</th>
+                      <th className="p-4 font-medium text-ink">Unit measured</th>
                       <td className="p-4">A query and a search result page</td>
                       <td className="p-4">A question and a generated answer</td>
                     </tr>
                     <tr>
-                      <th className="p-4 font-medium text-zinc-200">Evidence</th>
+                      <th className="p-4 font-medium text-ink">Evidence</th>
                       <td className="p-4">Search Console and analytics data</td>
                       <td className="p-4">Answer text, sources, models, and coverage</td>
                     </tr>
                     <tr>
-                      <th className="p-4 font-medium text-zinc-200">Best use</th>
+                      <th className="p-4 font-medium text-ink">Best use</th>
                       <td className="p-4">Organic discovery and demand capture</td>
                       <td className="p-4">Understanding inclusion in AI-generated recommendations</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
                 Strong technical SEO makes useful pages crawlable and understandable.
                 AI visibility adds a different observation layer: whether answer
                 systems actually surface the brand and which sources accompany it.
                 The practices work together rather than replacing one another.
                 When buyers ask questions in chat instead of search, pair this guide with{" "}
                 <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800"
                   href="/customer-research-methods"
                 >
                   customer research methods for AI search
                 </Link>{" "}
                 and see why{" "}
                 <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800"
                   href="/can-google-alerts-track-chatgpt-mentions"
                 >
                   Google Alerts cannot track ChatGPT mentions
@@ -446,12 +446,12 @@ export default function AiVisibilityGuidePage() {
             </section>
 
             <section className="grid gap-5 lg:grid-cols-2">
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 sm:p-8">
+              <div className="rounded-[24px] bg-white p-6 sm:p-8">
                 <p className="eyebrow">Next step</p>
-                <h2 className="mt-4 text-2xl font-semibold text-white">
+                <h2 className="mt-4 text-2xl font-semibold text-ink">
                   Improve the inputs AI systems can retrieve
                 </h2>
-                <p className="mt-3 text-sm leading-6 text-zinc-400">
+                <p className="mt-3 text-sm leading-6 text-muted">
                   Clear product language, original evidence, consistent company facts,
                   and credible third-party references make a brand easier to understand
                   and cite. The practical discipline is often called generative engine
@@ -463,12 +463,12 @@ export default function AiVisibilityGuidePage() {
                   </Link>
                 </Button>
               </div>
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 sm:p-8">
+              <div className="rounded-[24px] bg-white p-6 sm:p-8">
                 <p className="eyebrow">Important limitation</p>
-                <h2 className="mt-4 text-2xl font-semibold text-white">
+                <h2 className="mt-4 text-2xl font-semibold text-ink">
                   Treat every result as a directional snapshot
                 </h2>
-                <p className="mt-3 text-sm leading-6 text-zinc-400">
+                <p className="mt-3 text-sm leading-6 text-muted">
                   Models, search results, and generated answers change. A benchmark is
                   useful for inspecting evidence and comparing a frozen question set,
                   not for claiming a permanent rank or guaranteed recommendation.
@@ -492,7 +492,7 @@ export default function AiVisibilityGuidePage() {
 
             <AiVisibilityLinkCluster currentPath={path} />
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -503,12 +503,7 @@ export default function AiVisibilityGuidePage() {
                     See where your brand appears, where it does not, and which competitors do.
                   </h2>
                 </div>
-                <Button
-                  asChild
-                  variant="secondary"
-                  size="lg"
-                  className="bg-zinc-950 text-white hover:bg-zinc-800"
-                >
+                <Button asChild size="lg">
                   <Link href="/auth/sign-up">
                     Start a benchmark <ArrowRight />
                   </Link>

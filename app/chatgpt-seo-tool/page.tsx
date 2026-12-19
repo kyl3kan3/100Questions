@@ -191,30 +191,30 @@ export default function ChatgptSeoToolPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">ChatGPT SEO tool</span>
+                <span className="text-slate-700">ChatGPT SEO tool</span>
               </nav>
               <Badge
                 variant="outline"
-                className="mt-8 border-emerald-300/25 text-emerald-200"
+                className="mt-8 border-accent/20 text-accent"
               >
                 ChatGPT SEO tool
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 Measure ChatGPT visibility without confusing a spot check for a
                 benchmark
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 See whether AI answers mention your brand, who appears instead,
                 and which sources shape the answer. Every run preserves the
                 questions, answers, citations, and provider coverage behind the
@@ -232,7 +232,7 @@ export default function ChatgptSeoToolPage() {
                   <Link href="/sample-report">Inspect the sample report</Link>
                 </Button>
               </div>
-              <p className="mt-5 max-w-3xl text-pretty text-xs leading-5 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-pretty text-xs leading-5 text-muted">
                 Directional API-grounded measurement, not a replica of a
                 personalized ChatGPT consumer session.
               </p>
@@ -244,18 +244,18 @@ export default function ChatgptSeoToolPage() {
               <p className="eyebrow">What it measures</p>
               <h2
                 id="measures-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Four metrics, each tied to answer evidence
               </h2>
-              <div className="mt-8 grid gap-px overflow-hidden rounded-[24px] bg-white/[0.08] sm:grid-cols-2">
+              <div className="mt-8 grid gap-px overflow-hidden rounded-[24px] bg-line ring-1 ring-line sm:grid-cols-2">
                 {measuredSignals.map(([title, description], index) => (
-                  <article key={title} className="bg-[#0b0e0c] p-6 sm:p-7">
-                    <span className="font-mono text-xs tabular-nums text-emerald-300">
+                  <article key={title} className="bg-white p-6 sm:p-7">
+                    <span className="font-mono text-xs tabular-nums text-accent">
                       0{index + 1}
                     </span>
-                    <h3 className="mt-5 font-semibold text-white">{title}</h3>
-                    <p className="mt-2 text-pretty text-sm leading-6 text-zinc-400">
+                    <h3 className="mt-5 font-semibold text-ink">{title}</h3>
+                    <p className="mt-2 text-pretty text-sm leading-6 text-muted">
                       {description}
                     </p>
                   </article>
@@ -267,18 +267,18 @@ export default function ChatgptSeoToolPage() {
               <p className="eyebrow">Choose the measurement model</p>
               <h2
                 id="comparison-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 The right ChatGPT SEO tool depends on the decision
               </h2>
               <div
-                className="mt-8 overflow-x-auto rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                className="mt-8 overflow-x-auto rounded-[24px] inset-ring inset-ring-line"
                 role="region"
                 aria-label="ChatGPT SEO tool comparison by decision"
                 tabIndex={0}
               >
                 <table className="min-w-[720px] w-full text-left text-sm">
-                  <thead className="bg-white/[0.045] text-xs uppercase tracking-[0.12em] text-zinc-400">
+                  <thead className="bg-background text-xs uppercase tracking-[0.12em] text-muted">
                     <tr>
                       <th className="px-5 py-4 font-medium">Approach</th>
                       <th className="px-5 py-4 font-medium">Best for</th>
@@ -287,25 +287,25 @@ export default function ChatgptSeoToolPage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.07]">
+                  <tbody className="divide-y divide-line">
                     {comparisonRows.map(([approach, bestFor, tradeoff]) => (
-                      <tr key={approach} className="bg-[#0b0e0c]">
-                        <th className="px-5 py-5 font-semibold text-zinc-100">
+                      <tr key={approach} className="bg-white">
+                        <th className="px-5 py-5 font-semibold text-ink">
                           {approach}
                         </th>
-                        <td className="px-5 py-5 text-zinc-300">{bestFor}</td>
-                        <td className="px-5 py-5 text-zinc-400">{tradeoff}</td>
+                        <td className="px-5 py-5 text-slate-700">{bestFor}</td>
+                        <td className="px-5 py-5 text-muted">{tradeoff}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <p className="mt-5 max-w-3xl text-pretty text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-pretty text-sm leading-6 text-muted">
                 For the broader market, compare continuous monitoring,
                 enterprise research, SEO suites, and fixed benchmarks in the{" "}
                 <Link
                   href="/ai-seo-tools"
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                 >
                   AI SEO tools guide
                 </Link>
@@ -317,7 +317,7 @@ export default function ChatgptSeoToolPage() {
               <p className="eyebrow">Controlled workflow</p>
               <h2
                 id="workflow-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 From subject definition to evidence-linked action
               </h2>
@@ -325,13 +325,13 @@ export default function ChatgptSeoToolPage() {
                 {steps.map(([title, description], index) => (
                   <li
                     key={title}
-                    className="rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <span className="font-mono text-xs tabular-nums text-emerald-300">
+                    <span className="font-mono text-xs tabular-nums text-accent">
                       0{index + 1}
                     </span>
-                    <h3 className="mt-4 font-semibold text-white">{title}</h3>
-                    <p className="mt-2 text-pretty text-sm leading-6 text-zinc-400">
+                    <h3 className="mt-4 font-semibold text-ink">{title}</h3>
+                    <p className="mt-2 text-pretty text-sm leading-6 text-muted">
                       {description}
                     </p>
                   </li>
@@ -342,11 +342,11 @@ export default function ChatgptSeoToolPage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">ChatGPT discovery foundation</p>
-                <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Access matters, but access does not guarantee inclusion
                 </h2>
               </div>
-              <div className="space-y-5 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-5 text-pretty text-base leading-7 text-muted">
                 <p>
                   OpenAI documents OAI-SearchBot separately from GPTBot:
                   publishers can control search discovery independently from
@@ -360,7 +360,7 @@ export default function ChatgptSeoToolPage() {
                     href="https://help.openai.com/en/articles/12627856"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   >
                     official OpenAI publisher guidance
                     <ExternalLink className="ml-1 inline size-3" />
@@ -368,7 +368,7 @@ export default function ChatgptSeoToolPage() {
                   , then use the{" "}
                   <Link
                     href="/llm-seo"
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   >
                     LLM SEO guide
                   </Link>{" "}
@@ -381,7 +381,7 @@ export default function ChatgptSeoToolPage() {
               <p className="eyebrow">Questions before choosing a tool</p>
               <h2
                 id="chatgpt-tool-faq-heading"
-                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 ChatGPT SEO tool FAQ
               </h2>
@@ -389,12 +389,12 @@ export default function ChatgptSeoToolPage() {
                 {faqs.map(({ question, answer }) => (
                   <details
                     key={question}
-                    className="group rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="group rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <summary className="min-h-10 cursor-pointer list-none font-semibold text-white [&::-webkit-details-marker]:hidden">
+                    <summary className="min-h-10 cursor-pointer list-none font-semibold text-ink [&::-webkit-details-marker]:hidden">
                       {question}
                     </summary>
-                    <p className="mt-3 text-pretty text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 text-pretty text-sm leading-6 text-muted">
                       {answer}
                     </p>
                   </details>
@@ -402,7 +402,7 @@ export default function ChatgptSeoToolPage() {
               </div>
             </section>
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <SearchCheck className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -413,12 +413,7 @@ export default function ChatgptSeoToolPage() {
                     One frozen test. Four providers. No subscription.
                   </h2>
                 </div>
-                <Button
-                  asChild
-                  variant="secondary"
-                  size="lg"
-                  className="bg-zinc-950 text-white hover:bg-zinc-800"
-                >
+                <Button asChild size="lg">
                   <Link href="/auth/sign-up">
                     Run the benchmark <ArrowRight />
                   </Link>
@@ -426,12 +421,12 @@ export default function ChatgptSeoToolPage() {
               </div>
             </section>
 
-            <p className="flex items-center gap-2 text-xs text-zinc-400">
-              <CheckCircle2 className="size-4 text-emerald-300" />
+            <p className="flex items-center gap-2 text-xs text-muted">
+              <CheckCircle2 className="size-4 text-accent" />
               Review definitions, denominators, and limitations in the{" "}
               <Link
                 href="/methodology"
-                className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
               >
                 public methodology
               </Link>

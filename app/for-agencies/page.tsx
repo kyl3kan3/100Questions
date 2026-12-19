@@ -64,7 +64,7 @@ const workflow: WorkflowStep[] = [
         of voice,{" "}
         <Link
           href="/chatgpt-citations-vs-brand-mentions"
-          className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-2 hover:text-emerald-200"
+          className="text-accent underline decoration-accent/40 underline-offset-2 hover:text-blue-800"
         >
           citations
         </Link>
@@ -80,7 +80,7 @@ const workflow: WorkflowStep[] = [
         After you ship content, entity, and authority fixes,{" "}
         <Link
           href="/ai-visibility-audit-vs-monitoring"
-          className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-2 hover:text-emerald-200"
+          className="text-accent underline decoration-accent/40 underline-offset-2 hover:text-blue-800"
         >
           rerun the identical frozen question set
         </Link>{" "}
@@ -118,7 +118,7 @@ const faqs: FaqItem[] = [
         complete benchmark for one subject. Agencies typically buy the{" "}
         <Link
           href="/pricing"
-          className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-2 hover:text-emerald-200"
+          className="text-accent underline decoration-accent/40 underline-offset-2 hover:text-blue-800"
         >
           three-pack or ten-pack
         </Link>{" "}
@@ -140,7 +140,7 @@ const faqs: FaqItem[] = [
         Point them at the{" "}
         <Link
           href="/methodology"
-          className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-2 hover:text-emerald-200"
+          className="text-accent underline decoration-accent/40 underline-offset-2 hover:text-blue-800"
         >
           public methodology page
         </Link>
@@ -193,28 +193,28 @@ export default function ForAgenciesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
-        <header className="border-b border-white/[0.07]">
+        <header className="border-b border-line">
           <div className="page-shell py-16 sm:py-20 lg:py-24">
-            <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-              <Link className="hover:text-zinc-200" href="/">
+            <nav className="text-xs text-muted" aria-label="Breadcrumb">
+              <Link className="hover:text-ink" href="/">
                 Home
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <span className="text-zinc-300">For agencies</span>
+              <span className="text-slate-700">For agencies</span>
             </nav>
             <Badge
               variant="outline"
-              className="mt-8 border-emerald-300/25 text-emerald-200"
+              className="mt-8 border-accent/20 text-accent"
             >
               For agencies &amp; consultants
             </Badge>
-            <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
               Client-ready AI visibility reports, without another subscription
             </h1>
-            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
               Your clients are already asking whether AI recommends them. 100
               Questions turns that conversation into a deliverable: a scored,
               evidence-linked audit across OpenAI, Claude, Gemini, and Grok
@@ -239,20 +239,20 @@ export default function ForAgenciesPage() {
             <p className="eyebrow">Where it fits</p>
             <h2
               id="agency-workflow-heading"
-              className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+              className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
             >
               Pitch, deliver, prove
             </h2>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               {workflow.map(({ title, description }, index) => (
-                <Card key={title} className="bg-[#0a0d0b]">
+                <Card key={title} className="bg-white">
                   <CardHeader>
-                    <span className="font-mono text-xs text-emerald-300">
+                    <span className="font-mono text-xs text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <CardTitle className="mt-3">{title}</CardTitle>
                   </CardHeader>
-                  <CardContent className="pt-0 text-sm leading-6 text-zinc-400">
+                  <CardContent className="pt-0 text-sm leading-6 text-muted">
                     {description}
                   </CardContent>
                 </Card>
@@ -261,13 +261,13 @@ export default function ForAgenciesPage() {
           </section>
 
           <section aria-labelledby="agency-fit-heading">
-            <div className="rounded-[28px] border border-emerald-300/15 bg-emerald-300/[0.025] p-7 sm:p-9">
+            <div className="rounded-[28px] border border-accent/20 bg-tint p-7 sm:p-9">
               <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-center">
                 <div>
                   <p className="eyebrow">Built for client work</p>
                   <h2
                     id="agency-fit-heading"
-                    className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                    className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
                   >
                     A deliverable, not another dashboard login
                   </h2>
@@ -281,9 +281,9 @@ export default function ForAgenciesPage() {
                   {fits.map((item) => (
                     <p
                       key={item}
-                      className="flex items-center gap-3 rounded-xl bg-black/20 px-4 py-3 text-sm text-zinc-200"
+                      className="flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-sm text-ink"
                     >
-                      <Check className="size-4 shrink-0 text-emerald-300" />
+                      <Check className="size-4 shrink-0 text-accent" />
                       {item}
                     </p>
                   ))}
@@ -295,13 +295,13 @@ export default function ForAgenciesPage() {
           <section aria-labelledby="agency-interpretation-heading">
             <h2
               id="agency-interpretation-heading"
-              className="max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+              className="max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
             >
               How to read a benchmark with your client
             </h2>
-            <div className="mt-8 max-w-3xl space-y-5 text-pretty text-sm leading-6 text-zinc-400 sm:text-base sm:leading-7">
+            <div className="mt-8 max-w-3xl space-y-5 text-pretty text-sm leading-6 text-muted sm:text-base sm:leading-7">
               <p>
-                <strong className="font-semibold text-zinc-200">
+                <strong className="font-semibold text-ink">
                   What each run contains:
                 </strong>{" "}
                 25 frozen questions (20 discovery and 5 diagnostic) asked across
@@ -309,7 +309,7 @@ export default function ForAgenciesPage() {
                 answers.
               </p>
               <p>
-                <strong className="font-semibold text-zinc-200">
+                <strong className="font-semibold text-ink">
                   What counts toward a score:
                 </strong>{" "}
                 Only successful answers that return valid web sources are
@@ -320,7 +320,7 @@ export default function ForAgenciesPage() {
                 still includes all planned discovery answers in its denominator.
               </p>
               <p>
-                <strong className="font-semibold text-zinc-200">
+                <strong className="font-semibold text-ink">
                   What coverage and &ldquo;provisional&rdquo; mean:
                 </strong>{" "}
                 Coverage is score-eligible answers divided by planned answers.
@@ -328,7 +328,7 @@ export default function ForAgenciesPage() {
                 Present them as a signal to re-check, not as a settled finding.
               </p>
               <p>
-                <strong className="font-semibold text-zinc-200">
+                <strong className="font-semibold text-ink">
                   What to compare:
                 </strong>{" "}
                 Compare only reruns of the same frozen question set, and state
@@ -336,7 +336,7 @@ export default function ForAgenciesPage() {
                 It does not show that a specific fix caused the change.
               </p>
               <p>
-                <strong className="font-semibold text-zinc-200">
+                <strong className="font-semibold text-ink">
                   What the benchmark does not measure:
                 </strong>{" "}
                 individual consumer chat sessions, a permanent rank in any AI
@@ -347,21 +347,21 @@ export default function ForAgenciesPage() {
                 Full metric definitions and denominators are in the{" "}
                 <Link
                   href="/methodology"
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-2 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-2 hover:text-blue-800"
                 >
                   benchmark methodology
                 </Link>
                 . To build your client deck, start from the{" "}
                 <Link
                   href="/geo-client-reporting-template"
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-2 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-2 hover:text-blue-800"
                 >
                   GEO client reporting template
                 </Link>{" "}
                 or the{" "}
                 <Link
                   href="/ai-visibility-report-template"
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-2 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-2 hover:text-blue-800"
                 >
                   AI visibility report template
                 </Link>
@@ -378,13 +378,13 @@ export default function ForAgenciesPage() {
               <p className="eyebrow">Free client resource</p>
               <h2
                 id="agency-resource-heading"
-                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 Start with the audit checklist
               </h2>
             </div>
-            <div className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8">
-              <p className="text-pretty leading-7 text-zinc-400">
+            <div className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8">
+              <p className="text-pretty leading-7 text-muted">
                 Use the free 24-point worksheet to review technical access,
                 entity clarity, answer-ready content, citation evidence,
                 off-site corroboration, and measurement before presenting a
@@ -402,11 +402,11 @@ export default function ForAgenciesPage() {
             <p className="eyebrow">Per-benchmark economics</p>
             <h2
               id="agency-pricing-heading"
-              className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+              className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
             >
               Fixed cost in, billable deliverable out
             </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-zinc-400">
+            <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
               Credits are prepaid and valid for 12 months. Most agencies fold
               the benchmark into an audit, GEO engagement, or quarterly
               review—your margin is the packaging, analysis, and remediation
@@ -418,8 +418,8 @@ export default function ForAgenciesPage() {
                   key={billingPackage.id}
                   className={
                     billingPackage.id === "ten"
-                      ? "border border-emerald-300/25 bg-emerald-300/[0.035]"
-                      : "bg-[#0a0d0b]"
+                      ? "border border-accent/20 bg-tint"
+                      : "bg-white"
                   }
                 >
                   <CardHeader>
@@ -429,13 +429,13 @@ export default function ForAgenciesPage() {
                         <Badge variant="success">Agency pick</Badge>
                       ) : null}
                     </div>
-                    <p className="pt-3 text-4xl font-semibold tracking-[-0.05em] text-white">
+                    <p className="pt-3 text-4xl font-semibold tracking-[-0.05em] text-ink">
                       {formatPackagePrice(billingPackage.priceCents)}
                     </p>
                   </CardHeader>
                   <CardContent className="pt-4">
-                    <p className="flex items-center gap-2 text-sm text-zinc-300">
-                      <Check className="size-4 text-emerald-300" />
+                    <p className="flex items-center gap-2 text-sm text-slate-700">
+                      <Check className="size-4 text-accent" />
                       {billingPackage.credits} complete benchmark
                       {billingPackage.credits === 1 ? "" : "s"}
                     </p>
@@ -449,7 +449,7 @@ export default function ForAgenciesPage() {
             <p className="eyebrow">Agency questions</p>
             <h2
               id="agency-faq-heading"
-              className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white"
+              className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink"
             >
               Frequently asked questions
             </h2>
@@ -457,12 +457,12 @@ export default function ForAgenciesPage() {
               {faqs.map(({ question, answer }) => (
                 <details
                   key={question}
-                  className="group rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                  className="group rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                 >
-                  <summary className="cursor-pointer list-none font-semibold text-white [&::-webkit-details-marker]:hidden">
+                  <summary className="cursor-pointer list-none font-semibold text-ink [&::-webkit-details-marker]:hidden">
                     {question}
                   </summary>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     {answer}
                   </p>
                 </details>
@@ -470,7 +470,7 @@ export default function ForAgenciesPage() {
             </div>
           </section>
 
-          <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+          <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
             <CheckCircle2 className="size-6" aria-hidden="true" />
             <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
@@ -482,12 +482,7 @@ export default function ForAgenciesPage() {
                   audit.
                 </h2>
               </div>
-              <Button
-                asChild
-                variant="secondary"
-                size="lg"
-                className="bg-zinc-950 text-white hover:bg-zinc-800"
-              >
+              <Button asChild size="lg">
                 <Link href="/auth/sign-up">
                   Start a benchmark <ArrowRight />
                 </Link>

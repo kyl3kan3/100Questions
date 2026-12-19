@@ -180,30 +180,30 @@ export default function AiSearchOptimizationPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">AI search optimization</span>
+                <span className="text-slate-700">AI search optimization</span>
               </nav>
               <Badge
                 variant="outline"
-                className="mt-8 border-emerald-300/25 text-emerald-200"
+                className="mt-8 border-accent/20 text-accent"
               >
                 Practical guide
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 AI search optimization: make your brand retrievable, citable,
                 and measurable.
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 AI search optimization is not a schema trick or a promise to
                 rank in ChatGPT. It is a connected workflow: open the technical
                 path, clarify the entity, answer real buyer questions, publish
@@ -221,11 +221,11 @@ export default function AiSearchOptimizationPage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
               <div>
                 <p className="eyebrow">Start with the definition</p>
-                <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                   What does AI search optimization mean?
                 </h2>
               </div>
-              <div className="space-y-5 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-5 text-pretty text-base leading-7 text-muted">
                 <p>
                   AI search optimization means improving a page&apos;s
                   eligibility for retrieval and the evidence that makes it
@@ -252,16 +252,16 @@ export default function AiSearchOptimizationPage() {
               <p className="eyebrow">Six-stage workflow</p>
               <h2
                 id="workflow-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 How do you optimize for AI search?
               </h2>
-              <p className="mt-4 max-w-3xl text-pretty text-base leading-7 text-zinc-400">
+              <p className="mt-4 max-w-3xl text-pretty text-base leading-7 text-muted">
                 Work from technical access to consistent entity facts,
                 answer-ready content, citable evidence, off-site corroboration,
                 and then{" "}
                 <Link
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                   href="/ai-visibility"
                 >
                   AI visibility measurement
@@ -270,14 +270,14 @@ export default function AiSearchOptimizationPage() {
               </p>
               <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {stages.map(({ title, description }, index) => (
-                  <Card key={title} className="bg-[#0a0d0b]">
+                  <Card key={title} className="bg-white">
                     <CardHeader>
-                      <span className="font-mono text-xs text-emerald-300">
+                      <span className="font-mono text-xs text-accent">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <CardTitle className="mt-3 text-balance">{title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="text-pretty pt-0 text-sm leading-6 text-zinc-400">
+                    <CardContent className="text-pretty pt-0 text-sm leading-6 text-muted">
                       {description}
                     </CardContent>
                   </Card>
@@ -289,16 +289,16 @@ export default function AiSearchOptimizationPage() {
               <p className="eyebrow">A bounded first cycle</p>
               <h2
                 id="thirty-day-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 What is a practical 30-day AI search optimization plan?
               </h2>
-              <p className="mt-4 max-w-3xl text-pretty text-base leading-7 text-zinc-400">
+              <p className="mt-4 max-w-3xl text-pretty text-base leading-7 text-muted">
                 A practical 30-day plan moves from baselining and technical
                 access through entity, intent, evidence, distribution, and
                 review.
               </p>
-              <div className="mt-8 overflow-hidden rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+              <div className="mt-8 overflow-hidden rounded-[24px] inset-ring inset-ring-line">
                 {[
                   ["Days 1-3", "Baseline", "Freeze buyer questions, providers, locale, model details, and scoring rules. Save answer and citation evidence."],
                   ["Days 4-7", "Technical access", "Verify indexability, canonical URLs, sitemaps, internal links, rendered content, robots.txt, and CDN crawler controls."],
@@ -308,22 +308,22 @@ export default function AiSearchOptimizationPage() {
                   ["Days 28-30", "Review", "Check indexing and crawler activity. Rerun only after meaningful changes have had time to become retrievable."],
                 ].map(([period, title, detail]) => (
                   <div
-                    className="grid gap-2 border-b border-white/[0.07] bg-[#0b0e0c] p-5 last:border-b-0 sm:grid-cols-[7rem_10rem_1fr] sm:gap-5"
+                    className="grid gap-2 border-b border-line bg-white p-5 last:border-b-0 sm:grid-cols-[7rem_10rem_1fr] sm:gap-5"
                     key={period}
                   >
-                    <p className="font-mono text-xs text-emerald-300">{period}</p>
-                    <h3 className="font-semibold text-white">{title}</h3>
-                    <p className="text-pretty text-sm leading-6 text-zinc-400">
+                    <p className="font-mono text-xs text-accent">{period}</p>
+                    <h3 className="font-semibold text-ink">{title}</h3>
+                    <p className="text-pretty text-sm leading-6 text-muted">
                       {detail}
                     </p>
                   </div>
                 ))}
               </div>
-              <p className="mt-5 max-w-3xl text-pretty text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-pretty text-sm leading-6 text-muted">
                 When original research is ready to distribute, a creator tool
                 such as{" "}
                 <a
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                   href="https://climbx.so/"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -362,14 +362,14 @@ export default function AiSearchOptimizationPage() {
                 },
               ].map((item) => (
                 <section
-                  className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8"
+                  className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8"
                   key={item.label}
                 >
                   <p className="eyebrow">{item.label}</p>
-                  <h2 className="mt-4 text-balance text-2xl font-semibold text-white">
+                  <h2 className="mt-4 text-balance text-2xl font-semibold text-ink">
                     {item.title}
                   </h2>
-                  <p className="mt-3 text-pretty text-sm leading-6 text-zinc-400">
+                  <p className="mt-3 text-pretty text-sm leading-6 text-muted">
                     {item.body}
                   </p>
                   <Button asChild variant="link" className="mt-4">
@@ -383,30 +383,30 @@ export default function AiSearchOptimizationPage() {
               <p className="eyebrow">Primary guidance</p>
               <h2
                 id="sources-heading"
-                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 Verify the principles at the source
               </h2>
               <div className="mt-8 grid gap-4 md:grid-cols-2">
                 {sources.map((source) => (
                   <a
-                    className="flex min-h-20 items-center justify-between gap-5 rounded-2xl bg-white/[0.025] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)] hover:bg-white/[0.04]"
+                    className="flex min-h-20 items-center justify-between gap-5 rounded-2xl bg-white p-5 inset-ring inset-ring-line hover:bg-tint"
                     href={source.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     key={source.href}
                   >
                     <span>
-                      <span className="block font-semibold text-white">
+                      <span className="block font-semibold text-ink">
                         {source.label}
                       </span>
-                      <span className="mt-1 block text-pretty text-sm leading-6 text-zinc-400">
+                      <span className="mt-1 block text-pretty text-sm leading-6 text-muted">
                         {source.detail}
                       </span>
                     </span>
                     <ExternalLink
                       aria-hidden="true"
-                      className="size-4 shrink-0 text-emerald-300"
+                      className="size-4 shrink-0 text-accent"
                     />
                   </a>
                 ))}
@@ -417,7 +417,7 @@ export default function AiSearchOptimizationPage() {
               <p className="eyebrow">AI search optimization questions</p>
               <h2
                 id="optimization-faq-heading"
-                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 Frequently asked questions
               </h2>
@@ -425,12 +425,12 @@ export default function AiSearchOptimizationPage() {
                 {faqs.map(({ question, answer }) => (
                   <details
                     key={question}
-                    className="group rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="group rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <summary className="cursor-pointer list-none text-balance font-semibold text-white [&::-webkit-details-marker]:hidden">
+                    <summary className="cursor-pointer list-none text-balance font-semibold text-ink [&::-webkit-details-marker]:hidden">
                       {question}
                     </summary>
-                    <p className="mt-3 text-pretty text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 text-pretty text-sm leading-6 text-muted">
                       {answer}
                     </p>
                   </details>
@@ -438,7 +438,7 @@ export default function AiSearchOptimizationPage() {
               </div>
             </section>
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -449,18 +449,13 @@ export default function AiSearchOptimizationPage() {
                     Measure the answers before deciding what to optimize.
                   </h2>
                 </div>
-                <Button
-                  asChild
-                  variant="secondary"
-                  size="lg"
-                  className="bg-zinc-950 text-white hover:bg-zinc-800"
-                >
+                <Button asChild size="lg">
                   <Link href="/ai-search-visibility-tool">
                     Measure the current state <ArrowRight />
                   </Link>
                 </Button>
               </div>
-              <p className="mt-5 text-sm text-zinc-800">
+              <p className="mt-5 text-sm text-slate-700">
                 Comparing tool categories first? Read the{" "}
                 <Link className="font-semibold underline" href="/ai-seo-tools">
                   AI SEO tools guide

@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 
 export function AppHeader({ email }: { email: string }) {
   return (
-    <header className="border-b border-white/[0.07] bg-[#070908]/95">
+    <header className="border-b border-line bg-white/95">
       <div className="page-shell flex h-16 items-center justify-between gap-4">
         <Link href="/dashboard" aria-label="100Questions dashboard">
           <BrandMark />
         </Link>
         <div className="flex min-w-0 items-center gap-2">
-          <span className="hidden max-w-56 truncate text-xs text-zinc-400 sm:block">
+          <span className="hidden max-w-56 truncate text-xs text-muted sm:block">
             {email}
           </span>
           <form action="/auth/sign-out" method="post">

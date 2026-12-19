@@ -223,7 +223,7 @@ describe("public SEO metadata", () => {
         "page.tsx",
       ),
       "utf8",
-    );
+    ).replace(/\r\n/g, "\n");
     const pageTitle = "AEO Checking & Answer Engine Optimization Tools";
     const description =
       "Compare AEO checking tools and answer engine optimization software by job, evidence, and cadence. See when a frozen benchmark fits better than a monitor.";

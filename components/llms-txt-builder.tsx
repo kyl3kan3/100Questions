@@ -77,20 +77,20 @@ export function LlmsTxtBuilder() {
   return (
     <section
       id="generator"
-      className="scroll-mt-24 rounded-[28px] bg-[#0a0d0b] p-2 shadow-[0_0_0_1px_rgba(255,255,255,0.09),0_18px_60px_-32px_rgba(0,0,0,0.9)]"
+      className="scroll-mt-24 rounded-[28px] bg-white p-2 border border-line shadow-lg shadow-ink/5"
       aria-labelledby="llms-builder-heading"
     >
-      <div className="rounded-[20px] bg-[#0d110f] p-5 sm:p-7 lg:p-8">
+      <div className="rounded-[20px] bg-background p-5 sm:p-7 lg:p-8">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="eyebrow">Free llms.txt generator</p>
             <h2
               id="llms-builder-heading"
-              className="mt-4 max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white"
+              className="mt-4 max-w-xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink"
             >
               Generate a concise, standards-aligned starting file
             </h2>
-            <p className="mt-4 max-w-xl text-pretty text-sm leading-6 text-zinc-400">
+            <p className="mt-4 max-w-xl text-pretty text-sm leading-6 text-muted">
               The proposed format starts with one H1, a blockquote summary,
               and Markdown lists of important pages. Edit the result before
               publishing it at your site root.
@@ -126,7 +126,7 @@ export function LlmsTxtBuilder() {
                 placeholder={"Product | https://example.com/product | Capabilities and fit\nMethodology | https://example.com/methodology | How results are calculated"}
                 className="min-h-32 font-mono text-xs"
               />
-              <p className="text-xs leading-5 text-zinc-400">
+              <p className="text-xs leading-5 text-muted">
                 One per line: Label | absolute URL | optional description
               </p>
             </div>
@@ -142,10 +142,10 @@ export function LlmsTxtBuilder() {
         </div>
 
         {snapshot ? (
-          <div className="animate-enter mt-8 grid gap-4 border-t border-white/[0.08] pt-8 lg:grid-cols-[1.25fr_0.75fr]">
-            <div className="overflow-hidden rounded-[20px] bg-black/30 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-              <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3">
-                <span className="font-mono text-xs text-zinc-400">/llms.txt</span>
+          <div className="animate-enter mt-8 grid gap-4 border-t border-line pt-8 lg:grid-cols-[1.25fr_0.75fr]">
+            <div className="overflow-hidden rounded-[20px] bg-white inset-ring inset-ring-line">
+              <div className="flex items-center justify-between border-b border-line px-5 py-3">
+                <span className="font-mono text-xs text-muted">/llms.txt</span>
                 <div className="flex gap-2">
                   <Button type="button" variant="ghost" size="sm" onClick={() => void copy()}>
                     {copied ? <Check aria-hidden="true" /> : <ClipboardCopy aria-hidden="true" />}
@@ -156,11 +156,11 @@ export function LlmsTxtBuilder() {
                   </Button>
                 </div>
               </div>
-              <pre className="max-h-[32rem] overflow-auto whitespace-pre-wrap p-5 font-mono text-xs leading-6 text-zinc-300">
+              <pre className="max-h-[32rem] overflow-auto whitespace-pre-wrap p-5 font-mono text-xs leading-6 text-slate-700">
                 {snapshot.content}
               </pre>
             </div>
-            <aside className="rounded-[20px] bg-emerald-300 p-6 text-zinc-950">
+            <aside className="rounded-[20px] bg-tint p-6 text-ink">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]">
                 Format check
               </p>
@@ -170,7 +170,7 @@ export function LlmsTxtBuilder() {
                 <CheckItem text={`${snapshot.links.length} absolute page link${snapshot.links.length === 1 ? "" : "s"}`} />
                 <CheckItem text="Markdown list under a named H2 section" />
               </ul>
-              <p className="mt-6 text-xs leading-5 text-zinc-800">
+              <p className="mt-6 text-xs leading-5 text-slate-700">
                 This validates the generated structure, not adoption by a
                 particular model or any visibility improvement.
               </p>

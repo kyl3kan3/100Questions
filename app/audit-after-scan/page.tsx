@@ -15,16 +15,16 @@ export default async function AuditAfterScan({ searchParams }: {
   return (
     <main className="mx-auto max-w-2xl px-6 py-20">
       <AnalyticsEvent event="readiness_offer_viewed" properties={{ source }} />
-      <Link href="/" className="text-sm text-emerald-300">100 Questions</Link>
+      <Link href="/" className="text-sm text-accent">100 Questions</Link>
       <p className="eyebrow mt-12">Beyond technical readiness</p>
       <h1 className="mt-4 text-4xl font-semibold tracking-tight">Does AI recommend your business?</h1>
-      {domain && <p className="mt-4 break-all text-emerald-300">Your audit website: {domain}</p>}
-      <p className="mt-6 leading-7 text-zinc-300">{offer.description}</p>
-      <p className="mt-4 leading-7 text-zinc-400">Your free scan and its fixes remain free. This separate benchmark measures actual API-grounded answers; results are a snapshot, not a ranking guarantee or a test of consumer chat interfaces.</p>
+      {domain && <p className="mt-4 break-all text-accent">Your audit website: {domain}</p>}
+      <p className="mt-6 leading-7 text-slate-700">{offer.description}</p>
+      <p className="mt-4 leading-7 text-muted">Your free scan and its fixes remain free. This separate benchmark measures actual API-grounded answers; results are a snapshot, not a ranking guarantee or a test of consumer chat interfaces.</p>
       <MarketingCheckoutButton className="mt-8" website={domain} source={source} label={offer.label} />
-      <p className="mt-3 text-sm text-zinc-400">{offer.priceNote}</p>
-      <p className="mt-3 text-sm text-zinc-400">After payment, create or sign in to your account and confirm your brand and market before starting. Your website will be prefilled in this browser for 24 hours.</p>
-      <div className="mt-8 flex flex-wrap gap-6 text-sm text-emerald-300">
+      <p className="mt-3 text-sm text-muted">{offer.priceNote}</p>
+      <p className="mt-3 text-sm text-muted">After payment, create or sign in to your account and confirm your brand and market before starting. Your website will be prefilled in this browser for 24 hours.</p>
+      <div className="mt-8 flex flex-wrap gap-6 text-sm text-accent">
         <Link href="/sample-report">See a sample report</Link>
         <Link href="/ai-visibility-checker">Back to the free checker</Link>
         <Link href="/dashboard">Already have credits? Open dashboard</Link>

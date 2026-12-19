@@ -34,22 +34,22 @@ export function AiVisibilityPrimaryPaths({
 
   return (
     <nav
-      className="mt-6 rounded-[22px] bg-white/[0.03] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-6"
+      className="mt-6 rounded-[22px] bg-white p-5 inset-ring inset-ring-line sm:p-6"
       aria-label="Related AI visibility pages"
     >
-      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.13em] text-zinc-400">
+      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.13em] text-muted">
         Pick the right page
       </p>
-      <ul className="mt-4 space-y-3 text-sm leading-6 text-zinc-400">
+      <ul className="mt-4 space-y-3 text-sm leading-6 text-muted">
         {others.map(({ href, label, description }) => (
           <li key={href}>
             <Link
               href={href}
-              className="font-medium text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+              className="font-medium text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
             >
               {label}
             </Link>
-            <span className="text-zinc-500"> — </span>
+            <span className="text-muted"> — </span>
             {description}
           </li>
         ))}

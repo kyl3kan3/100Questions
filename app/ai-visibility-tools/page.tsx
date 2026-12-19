@@ -296,29 +296,29 @@ export default function AiVisibilityToolsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">AI visibility tools</span>
+                <span className="text-slate-700">AI visibility tools</span>
               </nav>
               <Badge
                 variant="outline"
-                className="mt-8 border-emerald-300/25 text-emerald-200"
+                className="mt-8 border-accent/20 text-accent"
               >
                 Tool hub · Free and paid options
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 AI visibility tools to check, audit, track, and improve your brand
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 Find the right tool for the question in front of you: can AI
                 crawlers read the site, do answer engines mention the brand,
                 which competitors win instead, and did the work improve the
@@ -339,16 +339,16 @@ export default function AiVisibilityToolsPage() {
               <p className="eyebrow">Choose a starting point</p>
               <h2
                 id="start-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Three different jobs, three different tools
               </h2>
               <div className="mt-8 grid gap-4 lg:grid-cols-3">
                 {startingPoints.map(
                   ({ icon: Icon, label, title, description, href, cta }) => (
-                    <Card key={title} className="bg-[#0a0d0b]">
+                    <Card key={title} className="bg-white">
                       <CardHeader>
-                        <div className="mb-3 flex size-9 items-center justify-center rounded-xl bg-emerald-300/10 text-emerald-300">
+                        <div className="mb-3 flex size-9 items-center justify-center rounded-xl bg-tint text-accent">
                           <Icon className="size-4" aria-hidden="true" />
                         </div>
                         <p className="eyebrow">{label}</p>
@@ -357,7 +357,7 @@ export default function AiVisibilityToolsPage() {
                         </CardTitle>
                       </CardHeader>
                       <CardContent className="pt-0">
-                        <p className="text-sm leading-6 text-zinc-400">{description}</p>
+                        <p className="text-sm leading-6 text-muted">{description}</p>
                         <Button asChild variant="link" className="mt-4">
                           <Link href={href}>
                             {cta} <ArrowRight aria-hidden="true" />
@@ -374,7 +374,7 @@ export default function AiVisibilityToolsPage() {
               <p className="eyebrow">Free tools and decision guides</p>
               <h2
                 id="tool-map-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Build the rest of the measurement workflow
               </h2>
@@ -383,18 +383,18 @@ export default function AiVisibilityToolsPage() {
                   <Link
                     key={name}
                     href={href}
-                    className="group rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] transition-colors hover:bg-white/[0.045]"
+                    className="group rounded-[22px] bg-white p-6 inset-ring inset-ring-line transition-colors hover:bg-tint"
                   >
                     <div className="flex items-center justify-between gap-4">
-                      <Icon className="size-5 text-emerald-300" aria-hidden="true" />
-                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400">
+                      <Icon className="size-5 text-accent" aria-hidden="true" />
+                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
                         {cost}
                       </span>
                     </div>
-                    <h3 className="mt-5 font-semibold text-white group-hover:text-emerald-200">
+                    <h3 className="mt-5 font-semibold text-ink group-hover:text-blue-800">
                       {name}
                     </h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">{job}</p>
+                    <p className="mt-3 text-sm leading-6 text-muted">{job}</p>
                   </Link>
                 ))}
               </div>
@@ -404,11 +404,11 @@ export default function AiVisibilityToolsPage() {
               <p className="eyebrow">Independent free alternatives</p>
               <h2
                 id="free-alternatives-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Free AI visibility alternatives worth cross-checking
               </h2>
-              <p className="mt-5 max-w-3xl text-pretty leading-7 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-pretty leading-7 text-muted">
                 These direct, non-affiliate links lead to the vendors&apos; free
                 tools. They do not all measure the same thing: some sample real
                 AI answers, while others inspect whether a page is technically
@@ -420,17 +420,17 @@ export default function AiVisibilityToolsPage() {
                   ({ name, category, scope, limitation, href }) => (
                     <article
                       key={name}
-                      className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-7"
+                      className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-7"
                     >
                       <p className="eyebrow">{category}</p>
-                      <h3 className="mt-4 text-xl font-semibold text-white">{name}</h3>
-                      <p className="mt-3 text-sm leading-6 text-zinc-300">{scope}</p>
-                      <p className="mt-3 text-sm leading-6 text-zinc-400">
-                        <strong className="font-medium text-zinc-400">Limit:</strong>{" "}
+                      <h3 className="mt-4 text-xl font-semibold text-ink">{name}</h3>
+                      <p className="mt-3 text-sm leading-6 text-slate-700">{scope}</p>
+                      <p className="mt-3 text-sm leading-6 text-muted">
+                        <strong className="font-medium text-muted">Limit:</strong>{" "}
                         {limitation}
                       </p>
                       <a
-                        className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-emerald-300 hover:text-emerald-200"
+                        className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-accent hover:text-blue-800"
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -449,53 +449,53 @@ export default function AiVisibilityToolsPage() {
               <p className="eyebrow">Measurement models</p>
               <h2
                 id="measurement-model-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 An AI visibility platform is not automatically the right answer
               </h2>
-              <p className="mt-5 max-w-3xl text-pretty leading-7 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-pretty leading-7 text-muted">
                 Start with the decision and required cadence. A broader platform
                 earns its cost when the team will use its recurring data and
                 workflow; a smaller tool or fixed audit is often enough for a
                 technical check, baseline, client deliverable, or occasional rerun.
               </p>
               <div
-                className="mt-8 overflow-x-auto rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                className="mt-8 overflow-x-auto rounded-[24px] inset-ring inset-ring-line"
                 role="region"
                 aria-label="AI visibility tool type comparison"
                 tabIndex={0}
               >
                 <table className="w-full min-w-[720px] text-left text-sm">
-                  <thead className="bg-white/[0.04] text-zinc-200">
+                  <thead className="bg-slate-100 text-ink">
                     <tr>
                       <th className="p-4 font-semibold">Tool type</th>
                       <th className="p-4 font-semibold">Question it answers</th>
                       <th className="p-4 font-semibold">Typical cadence</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.08] text-zinc-400">
+                  <tbody className="divide-y divide-line text-muted">
                     <tr>
-                      <th className="p-4 font-medium text-zinc-200">Readiness checker</th>
+                      <th className="p-4 font-medium text-ink">Readiness checker</th>
                       <td className="p-4">Can important public pages be accessed and understood?</td>
                       <td className="p-4">After technical or content changes</td>
                     </tr>
                     <tr>
-                      <th className="p-4 font-medium text-zinc-200">Fixed audit</th>
+                      <th className="p-4 font-medium text-ink">Fixed audit</th>
                       <td className="p-4">Where does the brand appear in one controlled sample?</td>
                       <td className="p-4">Baseline and post-implementation rerun</td>
                     </tr>
                     <tr>
-                      <th className="p-4 font-medium text-zinc-200">Prompt tracker</th>
+                      <th className="p-4 font-medium text-ink">Prompt tracker</th>
                       <td className="p-4">How does a configured panel move over time?</td>
                       <td className="p-4">Daily, weekly, or monthly</td>
                     </tr>
                     <tr>
-                      <th className="p-4 font-medium text-zinc-200">Research database</th>
+                      <th className="p-4 font-medium text-ink">Research database</th>
                       <td className="p-4">What brands and sources appear across a broader market?</td>
                       <td className="p-4">Ongoing research</td>
                     </tr>
                     <tr>
-                      <th className="p-4 font-medium text-zinc-200">SEO or GEO platform</th>
+                      <th className="p-4 font-medium text-ink">SEO or GEO platform</th>
                       <td className="p-4">How do teams connect findings to optimization work?</td>
                       <td className="p-4">Continuous program</td>
                     </tr>
@@ -508,7 +508,7 @@ export default function AiVisibilityToolsPage() {
               <p className="eyebrow">A practical sequence</p>
               <h2
                 id="workflow-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Use tools to support a loop, not manufacture a mystery score
               </h2>
@@ -521,13 +521,13 @@ export default function AiVisibilityToolsPage() {
                 ].map(([title, description], index) => (
                   <li
                     key={title}
-                    className="rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <span className="font-mono text-xs text-emerald-300">
+                    <span className="font-mono text-xs text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="mt-4 font-semibold text-white">{title}</h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">{description}</p>
+                    <h3 className="mt-4 font-semibold text-ink">{title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-muted">{description}</p>
                   </li>
                 ))}
               </ol>
@@ -537,7 +537,7 @@ export default function AiVisibilityToolsPage() {
               <p className="eyebrow">AI visibility tool questions</p>
               <h2
                 id="faq-heading"
-                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Frequently asked questions
               </h2>
@@ -545,12 +545,12 @@ export default function AiVisibilityToolsPage() {
                 {faqs.map(({ question, answer }) => (
                   <details
                     key={question}
-                    className="group rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="group rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <summary className="cursor-pointer list-none text-balance font-semibold text-white [&::-webkit-details-marker]:hidden">
+                    <summary className="cursor-pointer list-none text-balance font-semibold text-ink [&::-webkit-details-marker]:hidden">
                       {question}
                     </summary>
-                    <p className="mt-3 max-w-3xl text-pretty text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 max-w-3xl text-pretty text-sm leading-6 text-muted">
                       {answer}
                     </p>
                   </details>
@@ -558,7 +558,7 @@ export default function AiVisibilityToolsPage() {
               </div>
             </section>
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -569,10 +569,7 @@ export default function AiVisibilityToolsPage() {
                     Run 25 buyer questions across four grounded AI providers.
                   </h2>
                 </div>
-                <MarketingCheckoutButton
-                  variant="secondary"
-                  buttonClassName="bg-zinc-950 text-white hover:bg-zinc-800"
-                />
+                <MarketingCheckoutButton />
               </div>
             </section>
           </div>

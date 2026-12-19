@@ -107,7 +107,7 @@ export function FeaturedBadgeGrid({ className }: { className?: string }) {
             target="_blank"
             rel="nofollow noopener noreferrer"
             aria-label={`View 100 Questions on ${badge.name}`}
-            className="group flex min-h-28 items-center justify-center rounded-[22px] bg-[#f7f7f5] p-5 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_18px_45px_-32px_rgba(0,0,0,0.9)] transition-[scale,box-shadow] duration-150 ease-out hover:shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_22px_52px_-30px_rgba(0,0,0,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070908] active:scale-[0.96]"
+            className="flex min-h-24 items-center justify-center rounded-2xl border border-line bg-white p-4 transition-shadow hover:shadow-md"
           >
             {"image" in badge && "optimized" in badge ? (
               <Image
@@ -150,16 +150,16 @@ export function FeaturedBadgeGrid({ className }: { className?: string }) {
 
 export function FeaturedOnSection() {
   return (
-    <section className="border-t border-white/[0.07] bg-white/[0.018]">
+    <section className="border-t border-line bg-background">
       <div className="page-shell py-20 md:py-24">
         <div className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
           <div>
             <p className="eyebrow">Featured on</p>
-            <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+            <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
               Find 100 Questions around the web.
             </h2>
           </div>
-          <p className="max-w-2xl text-pretty leading-7 text-zinc-400">
+          <p className="max-w-2xl text-pretty leading-7 text-muted">
             These launch, product, and search-performance profiles provide
             independent places to verify the product. Inclusion is not a rating,
             customer review, or endorsement.

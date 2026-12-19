@@ -144,9 +144,9 @@ export function RunForm({
   }
 
   return (
-    <Card className="bg-[#0b0e0c]">
+    <Card>
       <form onSubmit={onSubmit}>
-        <CardHeader className="border-b border-white/[0.07] pb-6">
+        <CardHeader className="border-b border-line pb-6">
           <p className="eyebrow">Step {step} of 2</p>
           <CardTitle className="text-xl">
             {step === 1 ? "What should we audit?" : "Review the benchmark brief"}
@@ -169,10 +169,10 @@ export function RunForm({
             </div>
           ) : (
             <>
-              {suggestionMessage ? <p className="rounded-xl bg-emerald-300/[0.06] px-4 py-3 text-xs leading-5 text-emerald-100 shadow-[inset_0_0_0_1px_rgba(110,231,183,0.12)]">{suggestionMessage}</p> : null}
+              {suggestionMessage ? <p className="rounded-xl bg-tint px-4 py-3 text-xs leading-5 text-accent inset-ring inset-ring-accent/15">{suggestionMessage}</p> : null}
               <Field label="Category and use-case description" htmlFor="description">
                 <Textarea id="description" value={values.description} onChange={(event) => update("description", event.target.value)} placeholder="A product analytics platform for B2B SaaS teams that need privacy-friendly funnels, retention cohorts, and warehouse-native reporting." required minLength={20} maxLength={2000} rows={5} />
-                <p className="mt-2 text-xs leading-5 text-zinc-400">This becomes the neutral brief used to generate discovery questions.</p>
+                <p className="mt-2 text-xs leading-5 text-muted">This becomes the neutral brief used to generate discovery questions.</p>
               </Field>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Aliases (optional)" htmlFor="aliases">
@@ -190,22 +190,22 @@ export function RunForm({
                   <Input id="locale" value={values.locale} onChange={(event) => update("locale", event.target.value)} required maxLength={32} />
                 </Field>
               </div>
-              <div className="rounded-2xl bg-white/[0.035] p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
+              <div className="rounded-2xl bg-background p-4 inset-ring inset-ring-line">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-sm font-medium text-zinc-200">This uses one credit</p>
-                    <p className="mt-1 text-xs leading-5 text-zinc-400">{questionCount} shared questions across {providerCount} web-grounded models produce up to {providerCalls} evidence-backed answers. Results can differ from consumer ChatGPT, Gemini, Claude, or Grok interfaces.</p>
+                    <p className="text-sm font-medium text-ink">This uses one credit</p>
+                    <p className="mt-1 text-xs leading-5 text-muted">{questionCount} shared questions across {providerCount} web-grounded models produce up to {providerCalls} evidence-backed answers. Results can differ from consumer ChatGPT, Gemini, Claude, or Grok interfaces.</p>
                   </div>
-                  <span className="shrink-0 font-mono text-xs text-zinc-400 tabular-nums">{unlimitedAccess ? "Unlimited" : `${creditBalance} ${creditBalance === 1 ? "credit" : "credits"}`}</span>
+                  <span className="shrink-0 font-mono text-xs text-muted tabular-nums">{unlimitedAccess ? "Unlimited" : `${creditBalance} ${creditBalance === 1 ? "credit" : "credits"}`}</span>
                 </div>
               </div>
             </>
           )}
 
-          {error ? <p role="alert" className="rounded-xl bg-red-400/10 px-4 py-3 text-sm text-red-200">{error}</p> : null}
+          {error ? <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p> : null}
         </CardContent>
-        <CardFooter className="flex-col items-stretch justify-between gap-4 border-t border-white/[0.07] pt-6 sm:flex-row sm:items-center">
-          <p className="flex items-center gap-2 text-xs text-zinc-400"><ShieldCheck className="size-4" /> Private by default. No ungrounded fallback enters the score.</p>
+        <CardFooter className="flex-col items-stretch justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
+          <p className="flex items-center gap-2 text-xs text-muted"><ShieldCheck className="size-4" /> Private by default. No ungrounded fallback enters the score.</p>
           <div className="flex gap-2">
             {step === 2 ? <Button type="button" variant="outline" onClick={() => setStep(1)}><ArrowLeft /> Back</Button> : null}
             {step === 1 ? (

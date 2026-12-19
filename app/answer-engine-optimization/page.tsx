@@ -156,29 +156,29 @@ export default function AeoGuidePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">Answer engine optimization</span>
+                <span className="text-slate-700">Answer engine optimization</span>
               </nav>
               <Badge
                 variant="outline"
-                className="mt-8 border-emerald-300/25 text-emerald-200"
+                className="mt-8 border-accent/20 text-accent"
               >
                 AEO guide
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 What is AEO in marketing? Answer engine optimization explained
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 AEO in marketing is the work of making a brand and its content
                 easy for answer-generating systems to select, summarize, and
                 cite. When assistants compose one answer instead of listing ten
@@ -198,11 +198,11 @@ export default function AeoGuidePage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">Why AEO exists</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
                   One composed answer replaces ten blue links
                 </h2>
               </div>
-              <div className="space-y-5 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-5 text-pretty text-base leading-7 text-muted">
                 <p>
                   A growing share of buyer research now ends inside a generated
                   answer: an AI assistant, an AI-augmented results page, or a
@@ -215,7 +215,7 @@ export default function AeoGuidePage() {
                   AEO adapts your content strategy to that selection step. It
                   overlaps heavily with{" "}
                   <Link
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                     href="/generative-engine-optimization"
                   >
                     generative engine optimization
@@ -224,7 +224,7 @@ export default function AeoGuidePage() {
                   useful content, earned authority. The difference is the unit
                   of success: inclusion and citation in an answer, measured as{" "}
                   <Link
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                     href="/ai-visibility"
                   >
                     AI visibility
@@ -234,9 +234,9 @@ export default function AeoGuidePage() {
               </div>
             </section>
 
-            <section aria-labelledby="marketing-role-heading" className="rounded-[28px] border border-emerald-300/15 bg-emerald-300/[0.035] p-7 sm:p-9">
+            <section aria-labelledby="marketing-role-heading" className="rounded-[28px] border border-accent/20 bg-tint p-7 sm:p-9">
               <p className="eyebrow">AEO&apos;s role in marketing</p>
-              <h2 id="marketing-role-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+              <h2 id="marketing-role-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
                 Turn buyer questions into answer-ready, measurable content
               </h2>
               <div className="mt-7 grid gap-4 md:grid-cols-3">
@@ -245,13 +245,13 @@ export default function AeoGuidePage() {
                   ["Publish", "Answer those questions directly with extractable facts, real evidence, clear entities, and useful internal paths."],
                   ["Measure", "Test neutral buyer questions across the providers buyers use; preserve mentions, citations, competitors, and answer coverage."],
                 ].map(([title, description]) => (
-                  <article key={title} className="rounded-2xl bg-white/[0.035] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
-                    <h3 className="font-semibold text-white">{title}</h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">{description}</p>
+                  <article key={title} className="rounded-2xl bg-white p-5 inset-ring inset-ring-line">
+                    <h3 className="font-semibold text-ink">{title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-muted">{description}</p>
                   </article>
                 ))}
               </div>
-              <p className="mt-6 max-w-3xl leading-7 text-zinc-400">
+              <p className="mt-6 max-w-3xl leading-7 text-muted">
                 Content, SEO, digital PR, product marketing, and analytics all
                 contribute. Keep one roadmap: the same crawlable page and
                 evidence can support traditional search, direct answers, and
@@ -263,42 +263,42 @@ export default function AeoGuidePage() {
               <p className="eyebrow">Three overlapping disciplines</p>
               <h2
                 id="aeo-comparison-heading"
-                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 AEO vs. SEO vs. GEO
               </h2>
-              <div className="mt-8 grid gap-px overflow-hidden rounded-[24px] bg-white/[0.08] md:grid-cols-3">
-                <div className="bg-[#0b0e0c] p-6 sm:p-8">
-                  <h3 className="font-semibold text-white">SEO</h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+              <div className="mt-8 grid gap-px overflow-hidden rounded-[24px] bg-line ring-1 ring-line md:grid-cols-3">
+                <div className="bg-white p-6 sm:p-8">
+                  <h3 className="font-semibold text-ink">SEO</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     Optimizes for ranked results in traditional search. Success
                     is measured in rankings, impressions, clicks, and
                     conversions from result pages.
                   </p>
                 </div>
-                <div className="bg-[#0b0e0c] p-6 sm:p-8">
-                  <h3 className="font-semibold text-white">AEO</h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+                <div className="bg-white p-6 sm:p-8">
+                  <h3 className="font-semibold text-ink">AEO</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     Optimizes for the composed answer. Success is inclusion:
                     your brand named, your facts used, your domain cited when a
                     system answers a buyer&apos;s question.
                   </p>
                 </div>
-                <div className="bg-[#0b0e0c] p-6 sm:p-8">
-                  <h3 className="font-semibold text-white">GEO</h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+                <div className="bg-white p-6 sm:p-8">
+                  <h3 className="font-semibold text-ink">GEO</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     The broader program covering entity clarity, source
                     authority, technical access, and measurement across
                     generative engines. AEO is its answer-focused core.
                   </p>
                 </div>
               </div>
-              <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
                 Treat the labels loosely: the practices below serve all three.
                 What matters is doing the work once and measuring the outcome in
                 the answers themselves. Use the full{" "}
                 <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800"
                   href="/aeo-vs-geo"
                 >
                   AEO vs GEO comparison and scorecard
@@ -311,20 +311,20 @@ export default function AeoGuidePage() {
               <p className="eyebrow">Six practices</p>
               <h2
                 id="aeo-practices-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 The work that makes answers include you
               </h2>
               <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {practices.map(({ title, description }, index) => (
-                  <Card key={title} className="bg-[#0a0d0b]">
+                  <Card key={title} className="bg-white">
                     <CardHeader>
-                      <span className="font-mono text-xs text-emerald-300">
+                      <span className="font-mono text-xs text-accent">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <CardTitle className="mt-3">{title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="pt-0 text-sm leading-6 text-zinc-400">
+                    <CardContent className="pt-0 text-sm leading-6 text-muted">
                       {description}
                     </CardContent>
                   </Card>
@@ -336,16 +336,16 @@ export default function AeoGuidePage() {
               <p className="eyebrow">Choosing an AEO tool</p>
               <h2
                 id="aeo-tools-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Monitor continuously, or benchmark when it matters
               </h2>
               <div className="mt-8 grid gap-5 lg:grid-cols-2">
-                <div className="rounded-[24px] bg-[#0b0e0c] p-6 sm:p-8">
-                  <h3 className="font-semibold text-white">
+                <div className="rounded-[24px] bg-white p-6 sm:p-8">
+                  <h3 className="font-semibold text-ink">
                     Monitoring subscriptions
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     Track prompts on a schedule and alert on changes. Useful for
                     large brands with dedicated owners, ongoing budgets, and
                     dashboards someone actually reviews. The trade-off is
@@ -353,11 +353,11 @@ export default function AeoGuidePage() {
                     interpretation.
                   </p>
                 </div>
-                <div className="rounded-[24px] bg-[#0b0e0c] p-6 sm:p-8">
-                  <h3 className="font-semibold text-white">
+                <div className="rounded-[24px] bg-white p-6 sm:p-8">
+                  <h3 className="font-semibold text-ink">
                     Prepaid benchmarks
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     Freeze one question set, run it across providers, and get a
                     scored, evidence-linked report with recommended actions.
                     Useful when you need a defensible baseline, a client
@@ -366,13 +366,13 @@ export default function AeoGuidePage() {
                   </p>
                 </div>
               </div>
-              <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
                 100 Questions is the second kind: one prepaid credit runs a
                 frozen 25-question set across OpenAI, Claude, Gemini, and Grok
                 with shared web grounding, then turns the stored answers and
                 citations into a prioritized action plan. See{" "}
                 <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   href="/methodology"
                 >
                   the methodology
@@ -380,7 +380,7 @@ export default function AeoGuidePage() {
                 for definitions and limits, or compare six current platforms in
                 the{" "}
                 <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   href="/answer-engine-optimization-tools"
                 >
                   answer engine optimization tools
@@ -398,7 +398,7 @@ export default function AeoGuidePage() {
               <p className="eyebrow">AEO questions</p>
               <h2
                 id="aeo-faq-heading"
-                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 Frequently asked questions
               </h2>
@@ -406,12 +406,12 @@ export default function AeoGuidePage() {
                 {faqs.map(({ question, answer }) => (
                   <details
                     key={question}
-                    className="group rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="group rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <summary className="cursor-pointer list-none font-semibold text-white [&::-webkit-details-marker]:hidden">
+                    <summary className="cursor-pointer list-none font-semibold text-ink [&::-webkit-details-marker]:hidden">
                       {question}
                     </summary>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 text-sm leading-6 text-muted">
                       {renderInlineInternalLinks(answer)}
                     </p>
                   </details>
@@ -419,7 +419,7 @@ export default function AeoGuidePage() {
               </div>
             </section>
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -431,11 +431,7 @@ export default function AeoGuidePage() {
                     don&apos;t.
                   </h2>
                 </div>
-                <MarketingCheckoutButton
-                  label="Buy my first audit — $9"
-                  variant="secondary"
-                  buttonClassName="bg-zinc-950 text-white hover:bg-zinc-800"
-                />
+                <MarketingCheckoutButton label="Buy my first audit — $9" />
               </div>
             </section>
           </div>

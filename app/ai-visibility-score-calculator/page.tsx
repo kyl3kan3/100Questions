@@ -60,11 +60,11 @@ export default function AiVisibilityScoreCalculatorPage() {
       <section className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]" aria-labelledby="score-definition-heading">
         <div>
           <p className="eyebrow">AI visibility score definition</p>
-          <h2 id="score-definition-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+          <h2 id="score-definition-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
             A summary of observed answers under one protocol
           </h2>
         </div>
-        <div className="space-y-4 text-pretty leading-7 text-zinc-400">
+        <div className="space-y-4 text-pretty leading-7 text-muted">
           <p>
             An AI visibility score summarizes how a target brand performed in
             a defined set of AI-generated answers. It is not a permanent rank,
@@ -78,7 +78,7 @@ export default function AiVisibilityScoreCalculatorPage() {
             accuracy at 10%. Coverage stays separate so failed collection
             cannot masquerade as low brand visibility. See how those metrics
             map to{" "}
-            <Link className="text-emerald-300 underline underline-offset-4" href="/aeo-vs-geo">
+            <Link className="text-accent underline underline-offset-4" href="/aeo-vs-geo">
               AEO and GEO outcomes
             </Link>.
           </p>
@@ -89,24 +89,24 @@ export default function AiVisibilityScoreCalculatorPage() {
 
       <noscript>
         <section
-          className="rounded-[26px] border border-amber-300/20 bg-amber-300/[0.04] p-6 sm:p-8"
+          className="rounded-[26px] border border-amber-200 bg-amber-50 p-6 sm:p-8"
           aria-labelledby="manual-score-heading"
         >
           <p className="eyebrow">No-JavaScript worksheet</p>
           <h2
             id="manual-score-heading"
-            className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white"
+            className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-ink"
           >
             Calculate the same score by hand
           </h2>
-          <p className="mt-3 max-w-3xl leading-7 text-zinc-400">
+          <p className="mt-3 max-w-3xl leading-7 text-muted">
             Visibility = mentions ÷ eligible answers. Prominence = prominent
             mentions ÷ mentioning answers. Owned citations = claimed-domain
             citations ÷ eligible answers. Accuracy = accurate descriptions ÷
             mentioning answers. Round each rate, then calculate 50% visibility +
             20% prominence + 20% owned citations + 10% accuracy.
           </p>
-          <p className="mt-4 text-sm leading-6 text-zinc-300">
+          <p className="mt-4 text-sm leading-6 text-slate-700">
             The default example (100 eligible, 25 mentions, 10 prominent, 12
             cited, and 22 accurate) produces {defaultScores.composite}/100:
             {` ${defaultScores.visibility}%`} visibility,
@@ -120,11 +120,11 @@ export default function AiVisibilityScoreCalculatorPage() {
       <section className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]" aria-labelledby="score-interpret-heading">
         <div>
           <p className="eyebrow">Interpretation guardrail</p>
-          <h2 id="score-interpret-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+          <h2 id="score-interpret-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
             A score is a summary of a test—not a property of the brand
           </h2>
         </div>
-        <div className="space-y-4 text-pretty leading-7 text-zinc-400">
+        <div className="space-y-4 text-pretty leading-7 text-muted">
           <p>
             The same brand can score differently when the question set,
             providers, locale, web-search behavior, date, or eligibility rules
@@ -137,7 +137,7 @@ export default function AiVisibilityScoreCalculatorPage() {
           </p>
           <p>
             Need the underlying answer evidence rather than manual counts? The{" "}
-            <Link className="text-emerald-300 underline underline-offset-4" href="/ai-search-visibility-tool">
+            <Link className="text-accent underline underline-offset-4" href="/ai-search-visibility-tool">
               AI search visibility tool
             </Link>{" "}
             runs 25 frozen buyer questions across four grounded providers and

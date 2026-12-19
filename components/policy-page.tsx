@@ -59,32 +59,32 @@ export function PolicyPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
-        <header className="border-b border-white/[0.07]">
+        <header className="border-b border-line">
           <div className="page-shell py-16 sm:py-20">
-            <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-              <Link className="hover:text-zinc-200" href="/">
+            <nav className="text-xs text-muted" aria-label="Breadcrumb">
+              <Link className="hover:text-ink" href="/">
                 Home
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <span className="text-zinc-300">{title}</span>
+              <span className="text-slate-700">{title}</span>
             </nav>
             <Badge
               variant="outline"
-              className="mt-8 border-emerald-300/25 text-emerald-200"
+              className="mt-8 border-accent/20 text-accent"
             >
               {eyebrow}
             </Badge>
-            <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl">
+            <h1 className="mt-6 max-w-4xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl">
               {title}
             </h1>
-            <p className="mt-5 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+            <p className="mt-5 max-w-3xl text-pretty text-lg leading-8 text-muted">
               {description}
             </p>
             {showEffectiveDate ? (
-              <p className="mt-4 text-xs text-zinc-400">
+              <p className="mt-4 text-xs text-muted">
                 Effective <time dateTime="2026-08-10">August 10, 2026</time>
               </p>
             ) : null}
@@ -92,7 +92,7 @@ export function PolicyPage({
         </header>
 
         <div className="page-shell py-16 sm:py-20">
-          <div className="max-w-3xl space-y-10 text-pretty leading-7 text-zinc-300 [&_a]:text-emerald-300 [&_a]:underline [&_a]:decoration-emerald-300/40 [&_a]:underline-offset-4 [&_a:hover]:text-emerald-200 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-[-0.025em] [&_h2]:text-white [&_li]:pl-1 [&_p]:text-zinc-400 [&_ul]:ml-5 [&_ul]:list-disc [&_ul]:space-y-2">
+          <div className="max-w-3xl space-y-10 text-pretty leading-7 text-slate-700 [&_a]:text-accent [&_a]:underline [&_a]:decoration-accent/40 [&_a]:underline-offset-4 [&_a:hover]:text-accent [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-[-0.025em] [&_h2]:text-ink [&_li]:pl-1 [&_p]:text-muted [&_ul]:ml-5 [&_ul]:list-disc [&_ul]:space-y-2">
             {children}
           </div>
         </div>

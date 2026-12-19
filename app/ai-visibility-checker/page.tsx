@@ -238,48 +238,29 @@ export default function AiVisibilityCheckerPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
-            <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+          <header className="bg-linear-to-b from-tint to-background">
+            <div className="page-shell pt-10 sm:pt-14">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">AI visibility checker</span>
+                <span className="text-slate-700">AI visibility checker</span>
               </nav>
-              <h1 className="mt-8 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
-                Free AI visibility checker
+              <h1 className="mt-6 text-balance text-4xl font-medium tracking-[-0.05em] sm:text-5xl lg:text-6xl">
+                Free AI visibility <em className="font-serif text-[1.15em] font-normal tracking-tight">checker</em>
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
-                Run a{" "}
-                <strong className="font-semibold text-zinc-200">
-                  free AI visibility checker
-                </strong>{" "}
-                for technical readiness in seconds.
+              <p className="mt-5 max-w-3xl text-pretty text-lg leading-8 text-muted">
+                See whether AI crawlers can access your site. Check indexing,
+                structured data, sitemaps, and llms.txt in one scan.
               </p>
-              <p className="mt-3 max-w-3xl text-pretty text-base leading-7 text-zinc-400">
-                Scan indexability, AI crawler access, schema, core page signals,
-                sitemap discovery, and llms.txt—then follow the manual steps to
-                test what assistants actually say. For definitions read{" "}
-                <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200"
-                  href="/ai-visibility"
-                >
-                  what is AI visibility?
-                </Link>
-                ; for a paid benchmark open the{" "}
-                <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200"
-                  href="/ai-visibility-audit"
-                >
-                  AI visibility audit service
-                </Link>
-                .
-              </p>
+              <div className="mt-9">
+                <AiReadinessChecker />
+              </div>
               <AiVisibilityPrimaryPaths currentPath="/ai-visibility-checker" />
               <ContentByline
                 publishedAt={SITE_UPDATED_AT}
@@ -291,25 +272,23 @@ export default function AiVisibilityCheckerPage() {
           </header>
 
           <div className="page-shell space-y-20 py-16 sm:py-20 lg:py-24">
-            <AiReadinessChecker />
-
             <noscript>
               <section
-                className="rounded-[26px] border border-amber-300/20 bg-amber-300/[0.04] p-6 sm:p-8"
+                className="rounded-[26px] border border-amber-200 bg-amber-50 p-6 sm:p-8"
                 aria-labelledby="manual-readiness-heading"
               >
                 <p className="eyebrow">No-JavaScript fallback</p>
                 <h2
                   id="manual-readiness-heading"
-                  className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white"
+                  className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-ink"
                 >
                   Inspect the same readiness signals manually
                 </h2>
-                <ol className="mt-5 list-decimal space-y-2 pl-5 text-sm leading-6 text-zinc-300">
+                <ol className="mt-5 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-700">
                   <li>Confirm the public homepage returns HTTP 200 and has one canonical URL.</li>
                   <li>
                     Open robots.txt and confirm relevant search crawlers can reach public content. Use the{" "}
-                    <Link className="text-emerald-300 underline underline-offset-4" href="/how-to-check-if-oai-searchbot-is-blocked">
+                    <Link className="text-accent underline underline-offset-4" href="/how-to-check-if-oai-searchbot-is-blocked">
                       OAI-SearchBot access guide
                     </Link>{" "}
                     when ChatGPT search discovery is the concern.
@@ -318,13 +297,13 @@ export default function AiVisibilityCheckerPage() {
                   <li>Inspect JSON-LD for organization, product, article, or FAQ data that matches the page.</li>
                   <li>
                     Confirm sitemap.xml and llms.txt are public and point to canonical URLs. Use the{" "}
-                    <Link className="text-emerald-300 underline underline-offset-4" href="/llms-txt-checker">
+                    <Link className="text-accent underline underline-offset-4" href="/llms-txt-checker">
                       llms.txt checker
                     </Link>{" "}
                     to validate or draft the file.
                   </li>
                 </ol>
-                <p className="mt-4 text-sm leading-6 text-zinc-400">
+                <p className="mt-4 text-sm leading-6 text-muted">
                   The automated scan requires JavaScript, but the checklist and
                   actual-answer workflow below remain fully readable without it.
                 </p>
@@ -337,11 +316,11 @@ export default function AiVisibilityCheckerPage() {
               <p className="eyebrow">The actual-answer check</p>
               <h2
                 id="manual-check-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Technical readiness is not the same as being recommended
               </h2>
-              <p className="mt-4 max-w-3xl text-pretty text-sm leading-6 text-zinc-400">
+              <p className="mt-4 max-w-3xl text-pretty text-sm leading-6 text-muted">
                 A technically perfect site can still be absent from AI answers.
                 Use this five-step manual check to sample real mentions while
                 keeping its limitations in view.
@@ -350,13 +329,13 @@ export default function AiVisibilityCheckerPage() {
                 {manualSteps.map(({ title, description }, index) => (
                   <li
                     key={title}
-                    className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <span className="font-mono text-xs text-emerald-300">
+                    <span className="font-mono text-xs text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="mt-4 font-semibold text-white">{title}</h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">
+                    <h3 className="mt-4 font-semibold text-ink">{title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-muted">
                       {description}
                     </p>
                   </li>
@@ -368,17 +347,17 @@ export default function AiVisibilityCheckerPage() {
               <p className="eyebrow">Where manual checks break</p>
               <h2
                 id="limitations-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Four reasons the quick check misleads
               </h2>
               <div className="mt-8 grid gap-4 md:grid-cols-2">
                 {limitations.map(({ title, description }) => (
-                  <Card key={title} className="bg-[#0a0d0b]">
+                  <Card key={title} className="bg-white">
                     <CardHeader>
                       <CardTitle>{title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="pt-0 text-sm leading-6 text-zinc-400">
+                    <CardContent className="pt-0 text-sm leading-6 text-muted">
                       {description}
                     </CardContent>
                   </Card>
@@ -390,29 +369,29 @@ export default function AiVisibilityCheckerPage() {
               <p className="eyebrow">What a rigorous check measures</p>
               <h2
                 id="metrics-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Four separate metrics beat one mystery score
               </h2>
-              <div className="mt-8 grid gap-px overflow-hidden rounded-[24px] bg-white/[0.08] sm:grid-cols-2">
+              <div className="mt-8 grid gap-px overflow-hidden rounded-[24px] bg-line ring-1 ring-line sm:grid-cols-2">
                 {metrics.map(([title, description], index) => (
-                  <article key={title} className="bg-[#0b0e0c] p-6 sm:p-7">
-                    <span className="font-mono text-xs tabular-nums text-emerald-300">
+                  <article key={title} className="bg-white p-6 sm:p-7">
+                    <span className="font-mono text-xs tabular-nums text-accent">
                       0{index + 1}
                     </span>
-                    <h3 className="mt-5 font-semibold text-zinc-100">{title}</h3>
-                    <p className="mt-2 text-pretty text-sm leading-6 text-zinc-400">
+                    <h3 className="mt-5 font-semibold text-ink">{title}</h3>
+                    <p className="mt-2 text-pretty text-sm leading-6 text-muted">
                       {description}
                     </p>
                   </article>
                 ))}
               </div>
-              <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
                 Coverage and sentiment complete the picture: how many planned
                 answers actually returned with valid web grounding, and how the
                 models talk about you when you do appear. The{" "}
                 <Link
-                  className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                  className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                   href="/ai-visibility"
                 >
                   AI visibility guide
@@ -424,11 +403,11 @@ export default function AiVisibilityCheckerPage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">The structured version</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
                   What the $9 audit automates
                 </h2>
               </div>
-              <div className="space-y-5 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-5 text-pretty text-base leading-7 text-muted">
                 <p>
                   100 Questions runs the same check with controls a manual pass
                   cannot match: a frozen set of 25 questions—20 neutral
@@ -444,7 +423,7 @@ export default function AiVisibilityCheckerPage() {
                   comparisons mean something. The output is a client-ready
                   report with five evidence-linked actions—see the{" "}
                   <Link
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                     href="/sample-report"
                   >
                     complete sample report
@@ -454,21 +433,21 @@ export default function AiVisibilityCheckerPage() {
                 <p>
                   Read how the paid{" "}
                   <Link
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                     href="/ai-visibility-audit"
                   >
                     AI visibility audit
                   </Link>{" "}
                   works, browse the complete{" "}
                   <Link
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                     href="/ai-visibility-tools"
                   >
                     AI visibility tools hub
                   </Link>
                   , or compare{" "}
                   <Link
-                    className="text-emerald-300 underline underline-offset-4 decoration-emerald-300/40 hover:text-emerald-200 hover:decoration-emerald-200"
+                    className="text-accent underline underline-offset-4 decoration-accent/40 hover:text-blue-800 hover:decoration-blue-800"
                     href="/ai-visibility-tools-pricing"
                   >
                     sourced AI visibility tool pricing
@@ -480,7 +459,7 @@ export default function AiVisibilityCheckerPage() {
 
             <AiVisibilityLinkCluster currentPath="/ai-visibility-checker" />
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -491,12 +470,7 @@ export default function AiVisibilityCheckerPage() {
                     100 answers, four providers, stored evidence—one $9 run.
                   </h2>
                 </div>
-                <Button
-                  asChild
-                  variant="secondary"
-                  size="lg"
-                  className="bg-zinc-950 text-white hover:bg-zinc-800"
-                >
+                <Button asChild size="lg">
                   <Link href="/auth/sign-up">
                     Check my AI visibility <ArrowRight />
                   </Link>
@@ -517,11 +491,11 @@ function CheckerFaq() {
       <p className="eyebrow">Before you run it</p>
       <h2
         id="checker-faq-heading"
-        className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+        className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
       >
         AI visibility checker FAQ
       </h2>
-      <p className="mt-4 max-w-3xl text-pretty text-sm leading-6 text-zinc-400">
+      <p className="mt-4 max-w-3xl text-pretty text-sm leading-6 text-muted">
         What the free technical check measures, how your website is handled,
         and how to turn each finding into a safe implementation task.
       </p>
@@ -529,16 +503,16 @@ function CheckerFaq() {
         {faqs.map(({ question, answer }) => (
           <details
             key={question}
-            className="group rounded-[20px] bg-[#0b0e0c] px-5 py-3 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:px-6"
+            className="group rounded-[20px] bg-white px-5 py-3 inset-ring inset-ring-line sm:px-6"
           >
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-white [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
               <span className="text-balance">{question}</span>
               <ChevronDown
-                className="size-5 shrink-0 text-zinc-400 transition-transform duration-200 ease-out group-open:rotate-180"
+                className="size-5 shrink-0 text-muted transition-transform duration-200 ease-out group-open:rotate-180"
                 aria-hidden="true"
               />
             </summary>
-            <p className="pb-3 pr-9 text-pretty text-sm leading-6 text-zinc-400">
+            <p className="pb-3 pr-9 text-pretty text-sm leading-6 text-muted">
               {answer}
             </p>
           </details>

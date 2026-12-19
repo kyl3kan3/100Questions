@@ -169,39 +169,39 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">Claude, Gemini, and Grok citations</span>
+                <span className="text-slate-700">Claude, Gemini, and Grok citations</span>
               </nav>
               <Badge
                 variant="outline"
-                className="mt-8 border-emerald-300/25 text-emerald-200"
+                className="mt-8 border-accent/20 text-accent"
               >
                 Practical AI visibility guide · reviewed September 2, 2026
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 How to get cited in Claude, Gemini, and Grok answers
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 ChatGPT is not the only answer engine your buyers use. The same
                 public-signal work still matters—crawlability, entity facts,
                 structured data, reviews, and corroboration—but you must measure
                 each provider on the same frozen questions instead of assuming one
                 surface generalizes everywhere.
               </p>
-              <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
                 For ChatGPT-specific guidance, start with{" "}
                 <Link
-                  className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                  className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                   href="/how-to-get-chatgpt-to-recommend-your-business"
                 >
                   how to get ChatGPT to recommend your business
@@ -223,15 +223,15 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">Mentions vs citations</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Name inclusion and source attribution are different jobs
                 </h2>
               </div>
-              <div className="space-y-5 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-5 text-pretty text-base leading-7 text-muted">
                 <p>
-                  A <strong className="font-medium text-zinc-300">mention</strong>{" "}
+                  A <strong className="font-medium text-slate-700">mention</strong>{" "}
                   means the brand appears in the answer text. A{" "}
-                  <strong className="font-medium text-zinc-300">citation</strong>{" "}
+                  <strong className="font-medium text-slate-700">citation</strong>{" "}
                   means the answer attributes a claim to a URL—often your domain or
                   a third-party page about you.
                 </p>
@@ -244,7 +244,7 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
                 <p>
                   See{" "}
                   <Link
-                    className="text-emerald-300 underline decoration-emerald-300/40 underline-offset-4 hover:text-emerald-200"
+                    className="text-accent underline decoration-accent/40 underline-offset-4 hover:text-blue-800"
                     href="/chatgpt-citations-vs-brand-mentions"
                   >
                     ChatGPT citations vs brand mentions
@@ -258,7 +258,7 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
               <p className="eyebrow">Five inputs you can control</p>
               <h2
                 id="inputs-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Build eligibility and evidence, not a magic ranking signal
               </h2>
@@ -266,15 +266,15 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
                 {inputs.map((input) => (
                   <section
                     key={input.number}
-                    className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8"
+                    className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8"
                   >
-                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-emerald-300">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                       Input {input.number}
                     </p>
-                    <h3 className="mt-4 text-xl font-semibold text-white">
+                    <h3 className="mt-4 text-xl font-semibold text-ink">
                       {input.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 text-sm leading-6 text-muted">
                       {input.summary}
                     </p>
                   </section>
@@ -286,7 +286,7 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
               <p className="eyebrow">Provider-specific crawl facts</p>
               <h2
                 id="crawlers-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Verify documented access—do not invent shortcuts
               </h2>
@@ -294,12 +294,12 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
                 {crawlerFacts.map((fact) => (
                   <section
                     key={fact.provider}
-                    className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8"
+                    className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8"
                   >
-                    <h3 className="text-xl font-semibold text-white">{fact.provider}</h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">{fact.detail}</p>
+                    <h3 className="text-xl font-semibold text-ink">{fact.provider}</h3>
+                    <p className="mt-3 text-sm leading-6 text-muted">{fact.detail}</p>
                     <a
-                      className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-emerald-300 hover:text-emerald-200"
+                      className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-accent hover:text-blue-800"
                       href={fact.source}
                       target={
                         fact.source.startsWith("http") &&
@@ -327,12 +327,12 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
               <p className="eyebrow">Measurement loop</p>
               <h2
                 id="measure-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Measure, then rerun the identical set
               </h2>
-              <div className="mt-8 rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8">
-                <ol className="list-decimal space-y-4 pl-5 text-sm leading-6 text-zinc-400">
+              <div className="mt-8 rounded-[24px] bg-white p-6 inset-ring inset-ring-line sm:p-8">
+                <ol className="list-decimal space-y-4 pl-5 text-sm leading-6 text-muted">
                   <li>
                     Freeze neutral buyer questions and any brand-named diagnostics
                     you will reuse.
@@ -354,7 +354,7 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
                     swap questions mid-program.
                   </li>
                 </ol>
-                <p className="mt-6 text-sm leading-6 text-zinc-400">
+                <p className="mt-6 text-sm leading-6 text-muted">
                   100 Questions automates steps 1–3 as a prepaid 25×4 benchmark with
                   PDF and CSV exports. A disciplined spreadsheet workflow can work
                   if you preserve evidence with equal rigor.
@@ -366,11 +366,11 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
               <p className="eyebrow">Interpretation limits</p>
               <h2
                 id="limitations-heading"
-                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 What this guide does not claim
               </h2>
-              <ul className="mt-6 list-disc space-y-3 pl-5 text-sm leading-6 text-zinc-400">
+              <ul className="mt-6 list-disc space-y-3 pl-5 text-sm leading-6 text-muted">
                 {limitations.map((limitation) => (
                   <li key={limitation}>{limitation}</li>
                 ))}
@@ -381,7 +381,7 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
               <p className="eyebrow">Questions teams ask</p>
               <h2
                 id="citations-faq-heading"
-                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 Frequently asked questions
               </h2>
@@ -389,10 +389,10 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
                 {faqs.map(({ question, answer }) => (
                   <section
                     key={question}
-                    className="rounded-[20px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="rounded-[20px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <h3 className="text-balance font-semibold text-white">{question}</h3>
-                    <p className="mt-3 text-pretty text-sm leading-6 text-zinc-400">
+                    <h3 className="text-balance font-semibold text-ink">{question}</h3>
+                    <p className="mt-3 text-pretty text-sm leading-6 text-muted">
                       {answer}
                     </p>
                   </section>
@@ -400,7 +400,7 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
               </div>
             </section>
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -411,12 +411,7 @@ export default function HowToGetCitedInClaudeGeminiGrokPage() {
                     Run one frozen cross-provider benchmark for $9.
                   </h2>
                 </div>
-                <Button
-                  asChild
-                  variant="secondary"
-                  size="lg"
-                  className="bg-zinc-950 text-white hover:bg-zinc-800"
-                >
+                <Button asChild size="lg">
                   <Link href="/auth/sign-up">
                     Start a benchmark <ArrowRight />
                   </Link>

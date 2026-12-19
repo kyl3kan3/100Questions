@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -10,7 +10,6 @@ import { WebMcpTools } from "@/components/webmcp-tools";
 import { EDITORIAL_AUTHOR } from "@/lib/editorial";
 import { buildSiteStructuredData } from "@/lib/site-structured-data";
 import {
-  absoluteUrl,
   canonicalUrl,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -28,6 +27,13 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const displaySerif = Instrument_Serif({
+  variable: "--font-display-serif",
+  weight: "400",
+  style: "italic",
   subsets: ["latin"],
 });
 
@@ -55,14 +61,14 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/favicon-v3.ico",
+        url: "/favicon-v3.ico?v=4",
         sizes: "16x16 32x32 48x48",
         type: "image/x-icon",
       },
     ],
     apple: [
       {
-        url: "/apple-touch-icon.png?v=3",
+        url: "/apple-touch-icon.png?v=4",
         sizes: "180x180",
         type: "image/png",
       },
@@ -107,8 +113,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#070908",
+  colorScheme: "light",
+  themeColor: "#f8fafc",
 };
 
 export default function RootLayout({
@@ -121,7 +127,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${displaySerif.variable} h-full antialiased`}
     >
       <head>
         <Script id="analytics-interaction-loader" strategy="afterInteractive">

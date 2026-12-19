@@ -126,34 +126,34 @@ export default function ResourcesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
-        <header className="border-b border-white/[0.07]">
+        <header className="border-b border-line">
           <div className="page-shell py-16 sm:py-20 lg:py-24">
-            <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-              <Link className="hover:text-zinc-200" href="/">
+            <nav className="text-xs text-muted" aria-label="Breadcrumb">
+              <Link className="hover:text-ink" href="/">
                 Home
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <span className="text-zinc-300">Resources</span>
+              <span className="text-slate-700">Resources</span>
             </nav>
             <Badge
               variant="outline"
-              className="mt-8 border-emerald-300/25 text-emerald-200"
+              className="mt-8 border-accent/20 text-accent"
             >
               {RESOURCE_COUNT} ungated resources
             </Badge>
             <div className="mt-6 flex max-w-5xl items-start gap-5">
               <LibraryBig
-                className="mt-1 hidden size-10 shrink-0 text-emerald-300 sm:block"
+                className="mt-1 hidden size-10 shrink-0 text-accent sm:block"
                 aria-hidden="true"
               />
               <div>
-                <h1 className="text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+                <h1 className="text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                   AI visibility resources built for evidence, not hype
                 </h1>
-                <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+                <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                   Start with open research and methodology, learn the core
                   workflows, use the free tools, then compare software by the
                   decision it actually supports.
@@ -174,12 +174,12 @@ export default function ResourcesPage() {
                 <p className="eyebrow">Most-read comparisons</p>
                 <h2
                   id="featured-comparisons-heading"
-                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                  className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
                 >
                   Software guides buyers search for
                 </h2>
               </div>
-              <p className="max-w-2xl text-pretty leading-7 text-zinc-400">
+              <p className="max-w-2xl text-pretty leading-7 text-muted">
                 These pages go deeper than a feature checklist. Each one compares
                 vendors by measurement job, evidence model, cadence, and honest
                 tradeoffs—with sourced pricing notes and links back to first-party
@@ -209,16 +209,16 @@ export default function ResourcesPage() {
               ].map((item) => (
                 <article
                   key={item.href}
-                  className="flex h-full flex-col rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                  className="flex h-full flex-col rounded-[22px] bg-white p-6 inset-ring inset-ring-line"
                 >
-                  <h3 className="text-balance text-lg font-semibold text-white">
+                  <h3 className="text-balance text-lg font-semibold text-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-3 flex-1 text-pretty text-sm leading-6 text-zinc-400">
+                  <p className="mt-3 flex-1 text-pretty text-sm leading-6 text-muted">
                     {item.description}
                   </p>
                   <Link
-                    className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-emerald-300 hover:text-emerald-200"
+                    className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-accent hover:text-blue-800"
                     href={item.href}
                   >
                     Read comparison <ArrowRight className="size-4" aria-hidden="true" />
@@ -232,7 +232,7 @@ export default function ResourcesPage() {
             <p className="eyebrow">Library FAQ</p>
             <h2
               id="resources-faq-heading"
-              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+              className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
             >
               How to use this resource library
             </h2>
@@ -240,12 +240,12 @@ export default function ResourcesPage() {
               {resourceFaqs.map((faq) => (
                 <article
                   key={faq.question}
-                  className="rounded-[22px] bg-white/[0.025] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]"
+                  className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line"
                 >
-                  <h3 className="font-semibold leading-6 text-white">
+                  <h3 className="font-semibold leading-6 text-ink">
                     {faq.question}
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     {faq.answer}
                   </p>
                 </article>
@@ -258,11 +258,11 @@ export default function ResourcesPage() {
               <div className="grid gap-5 lg:grid-cols-[0.68fr_1.32fr] lg:items-end">
                 <div>
                   <p className="eyebrow">Resource collection</p>
-                  <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+                  <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
                     {group.label}
                   </h2>
                 </div>
-                <p className="max-w-2xl text-pretty leading-7 text-zinc-400">
+                <p className="max-w-2xl text-pretty leading-7 text-muted">
                   {group.description}
                 </p>
               </div>
@@ -270,16 +270,16 @@ export default function ResourcesPage() {
                 {group.resources.map((resource) => (
                   <article
                     key={resource.href}
-                    className="flex h-full flex-col rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="flex h-full flex-col rounded-[22px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <h3 className="text-balance text-lg font-semibold text-white">
+                    <h3 className="text-balance text-lg font-semibold text-ink">
                       {resource.title}
                     </h3>
-                    <p className="mt-3 flex-1 text-pretty text-sm leading-6 text-zinc-400">
+                    <p className="mt-3 flex-1 text-pretty text-sm leading-6 text-muted">
                       {resource.description}
                     </p>
                     <Link
-                      className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-emerald-300 hover:text-emerald-200"
+                      className="mt-5 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-accent hover:text-blue-800"
                       href={resource.href}
                     >
                       Open {resource.title} <ArrowRight className="size-4" aria-hidden="true" />

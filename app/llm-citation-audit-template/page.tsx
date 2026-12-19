@@ -62,11 +62,11 @@ export default function LlmCitationAuditTemplatePage() {
       <section className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]" aria-labelledby="citation-method-heading">
         <div>
           <p className="eyebrow">Audit pages, not domain counts</p>
-          <h2 id="citation-method-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+          <h2 id="citation-method-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
             A citation matters because of what it supports
           </h2>
         </div>
-        <div className="space-y-4 text-pretty leading-7 text-zinc-400">
+        <div className="space-y-4 text-pretty leading-7 text-muted">
           <p>
             Start from stored answers, not a backlink export. For every visible
             citation, record the exact URL, its role in the answer, and whether
@@ -84,18 +84,18 @@ export default function LlmCitationAuditTemplatePage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">Audit fields</p>
-            <h2 id="citation-fields-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+            <h2 id="citation-fields-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
               Preserve the source-to-claim connection
             </h2>
           </div>
-          <Link2 className="hidden size-8 text-emerald-300 sm:block" aria-hidden="true" />
+          <Link2 className="hidden size-8 text-accent sm:block" aria-hidden="true" />
         </div>
-        <div className="mt-8 divide-y divide-white/[0.07] rounded-[24px] bg-[#0b0e0c] px-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:px-8">
+        <div className="mt-8 divide-y divide-line rounded-[24px] bg-white px-6 inset-ring inset-ring-line sm:px-8">
           {fields.map(([field, purpose], index) => (
             <div key={field} className="grid gap-2 py-5 md:grid-cols-[0.08fr_0.28fr_0.64fr] md:gap-5">
-              <span className="font-mono text-xs text-emerald-300">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="font-medium text-zinc-200">{field}</h3>
-              <p className="text-sm leading-6 text-zinc-400">{purpose}</p>
+              <span className="font-mono text-xs text-accent">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="font-medium text-ink">{field}</h3>
+              <p className="text-sm leading-6 text-muted">{purpose}</p>
             </div>
           ))}
         </div>

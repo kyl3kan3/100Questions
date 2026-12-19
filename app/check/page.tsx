@@ -3,7 +3,6 @@ import Link from "next/link";
 
 import { ChatgptStartupVisibilityWidget } from "@/components/chatgpt-startup-visibility-widget";
 import { MarketingHeader } from "@/components/marketing-header";
-import { GlobalFooter } from "@/components/global-footer";
 import {
   buildChatgptStartupCheckPlayerCardMeta,
   chatgptStartupCheckEmbedUrl,
@@ -78,7 +77,7 @@ export default async function ChatgptStartupCheckPage({
 
   if (isEmbed) {
     return (
-      <main className="min-h-[480px] bg-[#070908]">
+      <main className="min-h-[480px] bg-background">
         <ChatgptStartupVisibilityWidget embed />
       </main>
     );
@@ -91,10 +90,10 @@ export default async function ChatgptStartupCheckPage({
       <MarketingHeader />
       <main className="mx-auto max-w-3xl px-6 pb-20 pt-10">
         <p className="eyebrow">X Player Card</p>
-        <h1 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">
+        <h1 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl">
           {card.title}
         </h1>
-        <p className="mt-5 max-w-2xl text-pretty leading-7 text-zinc-400">
+        <p className="mt-5 max-w-2xl text-pretty leading-7 text-muted">
           Run a fast discovery preview inside an X post, then graduate to the
           full 100-question benchmark when you need stored answers across four
           providers. This preview scores public-site technical readiness — it
@@ -105,18 +104,18 @@ export default async function ChatgptStartupCheckPage({
           <ChatgptStartupVisibilityWidget />
         </div>
 
-        <section className="mt-12 space-y-4 text-sm leading-6 text-zinc-400">
-          <h2 className="text-lg font-semibold text-white">Share on X</h2>
+        <section className="mt-12 space-y-4 text-sm leading-6 text-muted">
+          <h2 className="text-lg font-semibold text-ink">Share on X</h2>
           <p>
             Post{" "}
             <Link
-              className="text-emerald-300 underline underline-offset-4"
+              className="text-accent underline underline-offset-4"
               href={CHATGPT_STARTUP_CHECK_PATH}
             >
               {card.shareUrl}
             </Link>{" "}
             — the Player Card embeds{" "}
-            <code className="text-zinc-300">{X_PLAYER_EMBED_QUERY}</code> at{" "}
+            <code className="text-slate-700">{X_PLAYER_EMBED_QUERY}</code> at{" "}
             {chatgptStartupCheckEmbedUrl()}.
           </p>
           <p>
@@ -125,7 +124,6 @@ export default async function ChatgptStartupCheckPage({
           </p>
         </section>
       </main>
-      <GlobalFooter />
     </>
   );
 }

@@ -179,11 +179,11 @@ export function MeasurementToolkitLinks({
       <p className="eyebrow">Contextual next steps</p>
       <h2
         id="measurement-toolkit-heading"
-        className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+        className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
       >
         {intent ? `Continue from ${intent.intent.toLowerCase()}` : "Connect this resource to answer evidence"}
       </h2>
-      <p className="mt-5 max-w-3xl text-pretty leading-7 text-zinc-400">
+      <p className="mt-5 max-w-3xl text-pretty leading-7 text-muted">
         {intent?.uniqueJob ??
           "Use the next resource that matches the decision at hand: define the program, inspect the method, or collect a comparable cross-provider baseline."}
       </p>
@@ -192,13 +192,13 @@ export function MeasurementToolkitLinks({
           <Link
             key={href}
             href={href}
-            className="rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] transition hover:bg-white/[0.045]"
+            className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line transition hover:bg-tint"
           >
-            <span className="font-mono text-xs text-emerald-300">
+            <span className="font-mono text-xs text-accent">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <h3 className="mt-4 font-semibold text-white">{title}</h3>
-            <p className="mt-2 text-sm leading-6 text-zinc-400">
+            <h3 className="mt-4 font-semibold text-ink">{title}</h3>
+            <p className="mt-2 text-sm leading-6 text-muted">
               {description}
             </p>
           </Link>

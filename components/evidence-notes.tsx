@@ -20,16 +20,16 @@ export function EvidenceNotes({
   return (
     <section
       aria-labelledby="evidence-notes-heading"
-      className="rounded-[24px] border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8"
+      className="rounded-[24px] border border-line bg-background p-6 sm:p-8"
     >
       <p className="eyebrow">Evidence notes</p>
       <h2
         id="evidence-notes-heading"
-        className="mt-4 text-balance text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl"
+        className="mt-4 text-balance text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl"
       >
         Primary sources behind the claims
       </h2>
-      <p className="mt-4 max-w-3xl text-sm leading-6 text-zinc-400">
+      <p className="mt-4 max-w-3xl text-sm leading-6 text-muted">
         {context} Sources reviewed {reviewedAt}.
       </p>
       <ul className="mt-6 grid gap-4 lg:grid-cols-2">
@@ -37,16 +37,16 @@ export function EvidenceNotes({
           const source = EVIDENCE_SOURCES[sourceId];
           const external = source.href.startsWith("http");
           const className =
-            "block rounded-2xl bg-[#0b0e0c] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)] hover:bg-white/[0.04]";
+            "block rounded-2xl bg-white p-5 inset-ring inset-ring-line hover:bg-tint";
           const content = (
             <>
-              <span className="flex items-start gap-2 font-semibold leading-6 text-zinc-100">
+              <span className="flex items-start gap-2 font-semibold leading-6 text-ink">
                 {source.title}
                 {external ? (
-                  <ExternalLink className="mt-1 size-3.5 shrink-0 text-emerald-300" aria-hidden="true" />
+                  <ExternalLink className="mt-1 size-3.5 shrink-0 text-accent" aria-hidden="true" />
                 ) : null}
               </span>
-              <span className="mt-2 block text-sm leading-6 text-zinc-400">
+              <span className="mt-2 block text-sm leading-6 text-muted">
                 {source.note}
               </span>
             </>

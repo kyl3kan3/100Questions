@@ -72,7 +72,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
       : null;
 
   return (
-    <main className="min-h-screen bg-[#070908] text-zinc-100">
+    <main className="min-h-screen bg-background text-ink">
       <AppHeader email={user.email} />
       <div className="page-shell py-10 md:py-14">
         <CheckoutReturnStatus
@@ -87,10 +87,10 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow">Workspace</p>
-            <h1 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
+            <h1 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
               AI visibility, with the evidence attached.
             </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-400">
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
               Benchmarks use a shared web-search harness through Vercel AI Gateway. No result without sources enters the score.
             </p>
           </div>
@@ -101,7 +101,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           <section className="mb-8" aria-labelledby="buy-credits-heading">
             <div className="mb-4">
               <p className="eyebrow">Prepaid benchmark credits</p>
-              <h2 id="buy-credits-heading" className="mt-2 text-xl font-semibold text-white">
+              <h2 id="buy-credits-heading" className="mt-2 text-xl font-semibold text-ink">
                 Buy only the benchmarks you need.
               </h2>
             </div>
@@ -136,8 +136,8 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
         </div>
 
         {!unlimitedAccess && !isStripeCheckoutConfigured() ? (
-          <Card className="mb-6 border border-amber-300/15 bg-amber-300/[0.035]">
-            <CardContent className="flex flex-col gap-3 py-4 text-sm text-amber-100 sm:flex-row sm:items-center sm:justify-between">
+          <Card className="mb-6 border border-amber-200 bg-amber-50">
+            <CardContent className="flex flex-col gap-3 py-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between">
               <span>Stripe Checkout is ready in code but needs the connected Stripe account and server environment values.</span>
               <Badge variant="warning">Configuration required</Badge>
             </CardContent>
@@ -161,13 +161,13 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
 function Summary({ icon, label, value, detail }: { icon: React.ReactNode; label: string; value: string; detail: string }) {
   return (
-    <Card className="bg-[#0a0d0b]">
+    <Card>
       <CardContent className="flex items-start gap-4 p-5">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-emerald-300 [&>svg]:size-4">{icon}</div>
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-background text-accent [&>svg]:size-4">{icon}</div>
         <div>
-          <p className="text-xs text-zinc-400">{label}</p>
-          <p className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-zinc-100 tabular-nums">{value}</p>
-          <p className="mt-1 text-[11px] leading-4 text-zinc-400">{detail}</p>
+          <p className="text-xs text-muted">{label}</p>
+          <p className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-ink tabular-nums">{value}</p>
+          <p className="mt-1 text-[11px] leading-4 text-muted">{detail}</p>
         </div>
       </CardContent>
     </Card>

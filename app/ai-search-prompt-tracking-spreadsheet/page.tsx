@@ -61,11 +61,11 @@ export default function AiSearchPromptTrackingSpreadsheetPage() {
       <section className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]" aria-labelledby="tracker-format-heading">
         <div>
           <p className="eyebrow">One row per observation</p>
-          <h2 id="tracker-format-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+          <h2 id="tracker-format-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
             Keep provider results separate until analysis
           </h2>
         </div>
-        <div className="space-y-4 text-pretty leading-7 text-zinc-400">
+        <div className="space-y-4 text-pretty leading-7 text-muted">
           <p>
             The worksheet uses long-format rows: one frozen prompt, one
             provider surface, one run, and one date per row. That structure
@@ -84,18 +84,18 @@ export default function AiSearchPromptTrackingSpreadsheetPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">Six column groups</p>
-            <h2 id="tracker-columns-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+            <h2 id="tracker-columns-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
               Enough context to explain every metric
             </h2>
           </div>
-          <Table2 className="hidden size-8 text-emerald-300 sm:block" aria-hidden="true" />
+          <Table2 className="hidden size-8 text-accent sm:block" aria-hidden="true" />
         </div>
         <div className="mt-8 grid gap-5 lg:grid-cols-2">
           {columns.map(([title, description], index) => (
-            <article key={title} className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-              <span className="font-mono text-xs text-emerald-300">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="mt-4 font-semibold text-white">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-400">{description}</p>
+            <article key={title} className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line">
+              <span className="font-mono text-xs text-accent">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="mt-4 font-semibold text-ink">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
             </article>
           ))}
         </div>

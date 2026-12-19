@@ -46,7 +46,7 @@ export function ReportActions({ runId }: { runId: string }) {
       <Button type="button" size="sm" onClick={() => void rerun()} disabled={pending}>
         {pending ? <LoaderCircle className="animate-spin" /> : <RefreshCw />}{pending ? "Starting…" : "Rerun this benchmark"}
       </Button>
-      {error ? <p role="alert" className="basis-full text-right text-xs text-red-300">{error}</p> : null}
+      {error ? <p role="alert" className="basis-full text-right text-xs text-red-700">{error}</p> : null}
     </div>
   );
 }

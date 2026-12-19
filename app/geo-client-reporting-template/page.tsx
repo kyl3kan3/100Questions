@@ -60,11 +60,11 @@ export default function GeoClientReportingTemplatePage() {
       <section className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]" aria-labelledby="geo-client-heading">
         <div>
           <p className="eyebrow">Decision-facing first</p>
-          <h2 id="geo-client-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+          <h2 id="geo-client-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
             Teach the metric without burying the decision
           </h2>
         </div>
-        <div className="space-y-4 text-pretty leading-7 text-zinc-400">
+        <div className="space-y-4 text-pretty leading-7 text-muted">
           <p>
             Client reporting should translate answer-level evidence into a
             decision, not overwhelm readers with a new vocabulary. Define each
@@ -83,18 +83,18 @@ export default function GeoClientReportingTemplatePage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">Five-part client narrative</p>
-            <h2 id="geo-flow-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+            <h2 id="geo-flow-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
               Scope, evidence, interpretation, action
             </h2>
           </div>
-          <Presentation className="hidden size-8 text-emerald-300 sm:block" aria-hidden="true" />
+          <Presentation className="hidden size-8 text-accent sm:block" aria-hidden="true" />
         </div>
         <div className="mt-8 space-y-4">
           {reportFlow.map(([title, description], index) => (
-            <article key={title} className="grid gap-3 rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] md:grid-cols-[0.08fr_0.25fr_0.67fr] md:items-start">
-              <span className="font-mono text-xs text-emerald-300">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="font-semibold text-white">{title}</h3>
-              <p className="text-sm leading-6 text-zinc-400">{description}</p>
+            <article key={title} className="grid gap-3 rounded-[22px] bg-white p-6 inset-ring inset-ring-line md:grid-cols-[0.08fr_0.25fr_0.67fr] md:items-start">
+              <span className="font-mono text-xs text-accent">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="font-semibold text-ink">{title}</h3>
+              <p className="text-sm leading-6 text-muted">{description}</p>
             </article>
           ))}
         </div>

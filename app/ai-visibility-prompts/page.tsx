@@ -302,27 +302,27 @@ export default function AiVisibilityPromptsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <MarketingHeader />
       <main>
-        <header className="border-b border-white/[0.07]">
+        <header className="border-b border-line">
           <div className="page-shell py-16 sm:py-20 lg:py-24">
-            <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-              <Link className="hover:text-zinc-200" href="/">Home</Link>{" "}
+            <nav className="text-xs text-muted" aria-label="Breadcrumb">
+              <Link className="hover:text-ink" href="/">Home</Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <Link className="hover:text-zinc-200" href="/resources">
+              <Link className="hover:text-ink" href="/resources">
                 Resources
               </Link>{" "}
               <span aria-hidden="true">/</span>{" "}
-              <span className="text-zinc-300">AI visibility prompts</span>
+              <span className="text-slate-700">AI visibility prompts</span>
             </nav>
-            <Badge variant="outline" className="mt-8 border-emerald-300/25 text-emerald-200">
+            <Badge variant="outline" className="mt-8 border-accent/20 text-accent">
               Free 100-question library
             </Badge>
-            <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
               How to choose buyer questions for an AI visibility audit
             </h1>
-            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+            <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
               Build a controlled question set for ChatGPT, Claude, Gemini,
               Grok, or another answer engine. Use the selection framework, then
               draw from 100 prompts covering discovery, fit, comparison, proof,
@@ -355,11 +355,11 @@ export default function AiVisibilityPromptsPage() {
             <div className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
               <div>
                 <p className="eyebrow">Question selection framework</p>
-                <h2 id="selection-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+                <h2 id="selection-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
                   Choose questions that can change a buying decision
                 </h2>
               </div>
-              <p className="leading-7 text-zinc-400">
+              <p className="leading-7 text-muted">
                 A useful question represents a real decision, exposes a
                 meaningful competitive set, and can be judged consistently.
                 Start with customer language from sales calls, support logs,
@@ -374,9 +374,9 @@ export default function AiVisibilityPromptsPage() {
                 ["Distinct intent", "Does it add a new audience, use case, constraint, comparison, or proof requirement?"],
                 ["Scorable answer", "Can reviewers label mentions, prominence, competitors, citations, and accuracy consistently?"],
               ].map(([title, description]) => (
-                <article key={title} className="rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-                  <h3 className="font-semibold text-white">{title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">{description}</p>
+                <article key={title} className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line">
+                  <h3 className="font-semibold text-ink">{title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted">{description}</p>
                 </article>
               ))}
             </div>
@@ -385,11 +385,11 @@ export default function AiVisibilityPromptsPage() {
           <section className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr]" aria-labelledby="method-heading">
             <div>
               <p className="eyebrow">Use the bank, not the whole bank</p>
-              <h2 id="method-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+              <h2 id="method-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                 Freeze a smaller, defensible test
               </h2>
             </div>
-            <div className="space-y-4 text-pretty leading-7 text-zinc-400">
+            <div className="space-y-4 text-pretty leading-7 text-muted">
               <p>
                 Replace the bracketed fields with language your buyers actually
                 use. Remove questions that do not affect discovery or a buying
@@ -410,7 +410,7 @@ export default function AiVisibilityPromptsPage() {
             </div>
           </section>
 
-          <section aria-labelledby="starter-heading" className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+          <section aria-labelledby="starter-heading" className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
             <div className="flex items-start gap-4">
               <SearchCheck className="mt-1 size-7 shrink-0" aria-hidden="true" />
               <div>
@@ -418,19 +418,19 @@ export default function AiVisibilityPromptsPage() {
                 <h2 id="starter-heading" className="mt-3 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em]">
                   Select 20 neutral questions and five brand diagnostics
                 </h2>
-                <p className="mt-4 max-w-3xl leading-7 text-zinc-800">
+                <p className="mt-4 max-w-3xl leading-7 text-slate-700">
                   The downloadable CSV marks a balanced 25-question starter set.
                   It is a practical scale for a directional baseline, not a
                   statistically representative sample of everything buyers ask.
                 </p>
               </div>
             </div>
-            <details className="mt-7 rounded-2xl bg-zinc-950/[0.08] p-5">
+            <details className="mt-7 rounded-2xl bg-white/70 p-5">
               <summary className="cursor-pointer font-semibold">Preview the 25-question starter set</summary>
               <ol className="mt-5 grid gap-x-8 gap-y-3 text-sm leading-6 md:grid-cols-2">
                 {starterSet.map((prompt, index) => (
                   <li key={prompt} className="flex gap-3">
-                    <span className="font-mono text-xs tabular-nums text-zinc-700">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-xs tabular-nums text-slate-700">{String(index + 1).padStart(2, "0")}</span>
                     <span>{prompt}</span>
                   </li>
                 ))}
@@ -442,26 +442,26 @@ export default function AiVisibilityPromptsPage() {
             <div className="flex items-end justify-between gap-6">
               <div>
                 <p className="eyebrow">The complete library</p>
-                <h2 id="library-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+                <h2 id="library-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
                   Five question groups, 20 prompts each
                 </h2>
               </div>
-              <ListChecks className="hidden size-8 text-emerald-300 sm:block" aria-hidden="true" />
+              <ListChecks className="hidden size-8 text-accent sm:block" aria-hidden="true" />
             </div>
             <div className="mt-9 space-y-8">
               {promptGroups.map((group, groupIndex) => (
-                <article id={group.id} key={group.id} className="scroll-mt-6 rounded-[26px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] sm:p-8">
-                  <div className="grid gap-4 border-b border-white/[0.07] pb-6 md:grid-cols-[0.12fr_0.88fr]">
-                    <span className="font-mono text-sm text-emerald-300">{group.label}</span>
+                <article id={group.id} key={group.id} className="scroll-mt-6 rounded-[26px] bg-white p-6 inset-ring inset-ring-line sm:p-8">
+                  <div className="grid gap-4 border-b border-line pb-6 md:grid-cols-[0.12fr_0.88fr]">
+                    <span className="font-mono text-sm text-accent">{group.label}</span>
                     <div>
-                      <h3 className="text-2xl font-semibold tracking-[-0.025em] text-white">{group.title}</h3>
-                      <p className="mt-2 max-w-3xl leading-7 text-zinc-400">{group.description}</p>
+                      <h3 className="text-2xl font-semibold tracking-[-0.025em] text-ink">{group.title}</h3>
+                      <p className="mt-2 max-w-3xl leading-7 text-muted">{group.description}</p>
                     </div>
                   </div>
                   <ol className="mt-6 grid gap-x-10 gap-y-3 md:grid-cols-2">
                     {group.prompts.map((prompt, promptIndex) => (
-                      <li key={prompt} className="flex gap-3 text-sm leading-6 text-zinc-300">
-                        <span className="font-mono text-[11px] tabular-nums text-zinc-400">
+                      <li key={prompt} className="flex gap-3 text-sm leading-6 text-slate-700">
+                        <span className="font-mono text-[11px] tabular-nums text-muted">
                           {String(groupIndex * 20 + promptIndex + 1).padStart(3, "0")}
                         </span>
                         <span>{prompt}</span>
@@ -475,7 +475,7 @@ export default function AiVisibilityPromptsPage() {
 
           <section aria-labelledby="workflow-heading">
             <p className="eyebrow">Put the library to work</p>
-            <h2 id="workflow-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+            <h2 id="workflow-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
               Test, track, audit, and report the same frozen questions
             </h2>
             <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -488,11 +488,11 @@ export default function AiVisibilityPromptsPage() {
                 ["AI visibility report", "/ai-visibility-report-template", "Summarize scope, results, sources, limitations, and priorities."],
                 ["GEO client report", "/geo-client-reporting-template", "Translate the benchmark into a concise client decision narrative."],
               ].map(([title, href, description]) => (
-                <article key={href} className="rounded-[22px] bg-white/[0.025] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
-                  <h3 className="font-semibold text-white">
-                    <Link className="hover:text-emerald-200" href={href}>{title}</Link>
+                <article key={href} className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line">
+                  <h3 className="font-semibold text-ink">
+                    <Link className="hover:text-blue-800" href={href}>{title}</Link>
                   </h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">{description}</p>
+                  <p className="mt-3 text-sm leading-6 text-muted">{description}</p>
                 </article>
               ))}
             </div>
@@ -500,27 +500,27 @@ export default function AiVisibilityPromptsPage() {
 
           <section aria-labelledby="faq-heading">
             <p className="eyebrow">Questions about the questions</p>
-            <h2 id="faq-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+            <h2 id="faq-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
               How to keep the test honest
             </h2>
             <div className="mt-8 grid gap-5 lg:grid-cols-2">
               {faqs.map((faq) => (
-                <article key={faq.question} className="rounded-[22px] bg-white/[0.025] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
-                  <h3 className="font-semibold leading-6 text-white">{faq.question}</h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">{faq.answer}</p>
+                <article key={faq.question} className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line">
+                  <h3 className="font-semibold leading-6 text-ink">{faq.question}</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted">{faq.answer}</p>
                 </article>
               ))}
             </div>
           </section>
 
-          <section className="rounded-[28px] border border-emerald-300/15 bg-emerald-300/[0.025] p-7 sm:p-9">
+          <section className="rounded-[28px] border border-accent/20 bg-tint p-7 sm:p-9">
             <p className="eyebrow">From worksheet to evidence</p>
             <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
                   See what a completed four-provider benchmark looks like
                 </h2>
-                <p className="mt-3 max-w-2xl leading-7 text-zinc-400">
+                <p className="mt-3 max-w-2xl leading-7 text-muted">
                   Review the stored answers, citations, competitor mentions,
                   coverage, limitations, and prioritized actions before running
                   your own benchmark.

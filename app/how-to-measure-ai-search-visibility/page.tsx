@@ -67,11 +67,11 @@ export default function HowToMeasureAiSearchVisibilityPage() {
       <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]" aria-labelledby="definition-heading">
         <div>
           <p className="eyebrow">Start with the measured surface</p>
-          <h2 id="definition-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+          <h2 id="definition-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
             Visibility means appearing in the answer—not merely being crawlable
           </h2>
         </div>
-        <div className="space-y-5 text-pretty leading-7 text-zinc-400">
+        <div className="space-y-5 text-pretty leading-7 text-muted">
           <p>
             AI search visibility measures whether a brand appears, how
             prominently it appears, and which sources support the answer when
@@ -82,15 +82,15 @@ export default function HowToMeasureAiSearchVisibilityPage() {
           <p>
             Define whether the program is measuring answer-level AEO, broader
             cross-engine GEO, or both. The{" "}
-            <Link className="text-emerald-300 underline underline-offset-4" href="/aeo-vs-geo">
+            <Link className="text-accent underline underline-offset-4" href="/aeo-vs-geo">
               AEO vs GEO comparison
             </Link>{" "}
             maps each surface to the right metrics. Ground the question set in{" "}
-            <Link className="text-emerald-300 underline underline-offset-4" href="/customer-research-methods">
+            <Link className="text-accent underline underline-offset-4" href="/customer-research-methods">
               customer research methods for AI search
             </Link>{" "}
             before you freeze prompts, then audit cited pages with the{" "}
-            <Link className="text-emerald-300 underline underline-offset-4" href="/llm-citation-audit-template">
+            <Link className="text-accent underline underline-offset-4" href="/llm-citation-audit-template">
               LLM citation audit template
             </Link>
             .
@@ -100,10 +100,10 @@ export default function HowToMeasureAiSearchVisibilityPage() {
 
       <section aria-labelledby="steps-heading">
         <p className="eyebrow">Seven-step protocol</p>
-        <h2 id="steps-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+        <h2 id="steps-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
           Make the test repeatable before collecting the first answer
         </h2>
-        <ol className="mt-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        <ol className="mt-8 divide-y divide-line border-y border-line">
           {[
             ["Define the market", "Write down the category, audience, use cases, constraints, country, language, target brand, claimed domain, and selected competitors."],
             ["Choose buyer questions", "Cover category discovery, use-case fit, comparisons, risk, and proof. Keep neutral discovery questions separate from brand-named diagnostics."],
@@ -114,9 +114,9 @@ export default function HowToMeasureAiSearchVisibilityPage() {
             ["Rerun like for like", "After meaningful work and recrawling time, reuse the same questions and conditions. Compare the underlying answers and sources, not only the headline score."],
           ].map(([title, description], index) => (
             <li key={title} className="grid gap-3 py-6 sm:grid-cols-[3rem_14rem_1fr] sm:gap-6">
-              <span className="font-mono text-sm text-emerald-300">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="font-semibold text-zinc-100">{title}</h3>
-              <p className="text-sm leading-6 text-zinc-400">{description}</p>
+              <span className="font-mono text-sm text-accent">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="font-semibold text-ink">{title}</h3>
+              <p className="text-sm leading-6 text-muted">{description}</p>
             </li>
           ))}
         </ol>
@@ -124,22 +124,22 @@ export default function HowToMeasureAiSearchVisibilityPage() {
 
       <section aria-labelledby="metrics-heading">
         <p className="eyebrow">Metric dictionary</p>
-        <h2 id="metrics-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+        <h2 id="metrics-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
           Use denominators that match the question
         </h2>
-        <div className="mt-8 overflow-x-auto rounded-[24px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+        <div className="mt-8 overflow-x-auto rounded-[24px] inset-ring inset-ring-line">
           <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="bg-white/[0.04] text-zinc-200">
+            <thead className="bg-slate-100 text-ink">
               <tr>
                 <th className="p-4 font-semibold">Measure</th>
                 <th className="p-4 font-semibold">Transparent formula</th>
                 <th className="p-4 font-semibold">Decision it supports</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.08] text-zinc-400">
+            <tbody className="divide-y divide-line text-muted">
               {measures.map(([measure, formula, decision]) => (
                 <tr key={measure}>
-                  <th className="p-4 align-top font-medium text-zinc-200">{measure}</th>
+                  <th className="p-4 align-top font-medium text-ink">{measure}</th>
                   <td className="p-4 align-top leading-6">{formula}</td>
                   <td className="p-4 align-top leading-6">{decision}</td>
                 </tr>
@@ -152,9 +152,9 @@ export default function HowToMeasureAiSearchVisibilityPage() {
         </Button>
       </section>
 
-      <section aria-labelledby="protocol-heading" className="rounded-[28px] border border-emerald-300/15 bg-emerald-300/[0.035] p-7 sm:p-9">
-        <ClipboardCheck className="size-6 text-emerald-300" aria-hidden="true" />
-        <h2 id="protocol-heading" className="mt-5 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+      <section aria-labelledby="protocol-heading" className="rounded-[28px] border border-accent/20 bg-tint p-7 sm:p-9">
+        <ClipboardCheck className="size-6 text-accent" aria-hidden="true" />
+        <h2 id="protocol-heading" className="mt-5 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
           A minimum viable protocol to save with every score
         </h2>
         <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -166,8 +166,8 @@ export default function HowToMeasureAiSearchVisibilityPage() {
             "Country, language, and collection timestamp",
             "Answer, citation, and failure evidence",
           ].map((item) => (
-            <div key={item} className="flex gap-3 rounded-2xl bg-white/[0.035] p-4 text-sm leading-6 text-zinc-300 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
-              <Check className="mt-1 size-4 shrink-0 text-emerald-300" aria-hidden="true" />
+            <div key={item} className="flex gap-3 rounded-2xl bg-white p-4 text-sm leading-6 text-slate-700 inset-ring inset-ring-line">
+              <Check className="mt-1 size-4 shrink-0 text-accent" aria-hidden="true" />
               <span>{item}</span>
             </div>
           ))}
@@ -178,11 +178,11 @@ export default function HowToMeasureAiSearchVisibilityPage() {
         <div className="flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">Common measurement errors</p>
-            <h2 id="mistakes-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+            <h2 id="mistakes-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
               Avoid scores that look precise but answer the wrong question
             </h2>
           </div>
-          <TriangleAlert className="hidden size-8 text-amber-300 sm:block" aria-hidden="true" />
+          <TriangleAlert className="hidden size-8 text-amber-900 sm:block" aria-hidden="true" />
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {[
@@ -191,9 +191,9 @@ export default function HowToMeasureAiSearchVisibilityPage() {
             ["Counting provider failures as brand misses", "Collection failures depress visibility for reasons unrelated to the brand. Put them in coverage."],
             ["Comparing unlike scores", "A different question set, model, market, grounding rule, or formula changes the measured object."],
           ].map(([title, description]) => (
-            <article key={title} className="rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-              <h3 className="font-semibold text-white">{title}</h3>
-              <p className="mt-3 text-sm leading-6 text-zinc-400">{description}</p>
+            <article key={title} className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line">
+              <h3 className="font-semibold text-ink">{title}</h3>
+              <p className="mt-3 text-sm leading-6 text-muted">{description}</p>
             </article>
           ))}
         </div>
@@ -209,14 +209,14 @@ export default function HowToMeasureAiSearchVisibilityPage() {
         context="The formulas here are transparent product methodology, not an industry standard. Preserve the raw questions, answers, sources, model identifiers, failures, and collection date with every result."
       />
 
-      <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+      <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
         <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">Run the controlled version</p>
         <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em]">Measure 25 buyer questions across four AI providers.</h2>
-            <p className="mt-3 max-w-2xl leading-7 text-zinc-800">The AI search visibility tool preserves 100 planned answers, citations, competitors, coverage, and five prioritized actions.</p>
+            <p className="mt-3 max-w-2xl leading-7 text-slate-700">The AI search visibility tool preserves 100 planned answers, citations, competitors, coverage, and five prioritized actions.</p>
           </div>
-          <Button asChild size="lg" variant="secondary" className="bg-zinc-950 text-white hover:bg-zinc-800">
+          <Button asChild size="lg">
             <Link href="/ai-search-visibility-tool">See the $9 audit <ArrowRight aria-hidden="true" /></Link>
           </Button>
         </div>

@@ -99,7 +99,7 @@ export default function AiBrandRiskCheckerPage() {
         <p className="eyebrow">Five observable risk types</p>
         <h2
           id="risk-types-heading"
-          className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+          className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
         >
           Treat “brand risk” as evidence, not a vague reputation score
         </h2>
@@ -107,13 +107,13 @@ export default function AiBrandRiskCheckerPage() {
           {riskTypes.map(([title, description], index) => (
             <article
               key={title}
-              className="rounded-[22px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+              className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line"
             >
-              <span className="font-mono text-xs text-emerald-300">
+              <span className="font-mono text-xs text-accent">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-4 font-semibold text-white">{title}</h3>
-              <p className="mt-3 text-sm leading-6 text-zinc-400">{description}</p>
+              <h3 className="mt-4 font-semibold text-ink">{title}</h3>
+              <p className="mt-3 text-sm leading-6 text-muted">{description}</p>
             </article>
           ))}
         </div>
@@ -122,11 +122,11 @@ export default function AiBrandRiskCheckerPage() {
       <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]" aria-labelledby="buyer-risk-heading">
         <div>
           <p className="eyebrow">Prioritize commercial exposure</p>
-          <h2 id="buyer-risk-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+          <h2 id="buyer-risk-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
             Test buyer questions, not vanity prompts
           </h2>
         </div>
-        <div className="space-y-5 text-pretty leading-7 text-zinc-400">
+        <div className="space-y-5 text-pretty leading-7 text-muted">
           <p>
             A wrong answer matters more when it appears during discovery,
             comparison, pricing, implementation, or risk evaluation. Start
@@ -138,7 +138,7 @@ export default function AiBrandRiskCheckerPage() {
             question, provider condition, timestamp, and citation evidence is
             difficult to reproduce or prioritize.
           </p>
-          <Link className="inline-flex items-center gap-2 font-semibold text-emerald-300 underline underline-offset-4" href="/ai-visibility-prompts">
+          <Link className="inline-flex items-center gap-2 font-semibold text-accent underline underline-offset-4" href="/ai-visibility-prompts">
             Choose defensible buyer questions <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
@@ -146,10 +146,10 @@ export default function AiBrandRiskCheckerPage() {
 
       <section aria-labelledby="response-heading">
         <p className="eyebrow">From finding to response</p>
-        <h2 id="response-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+        <h2 id="response-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
           Match the corrective action to the observed failure
         </h2>
-        <div className="mt-8 overflow-hidden rounded-[26px] bg-white/[0.08]">
+        <div className="mt-8 overflow-hidden rounded-[26px] bg-white ring-1 ring-line">
           {[
             ["A factual error", "Correct the canonical owned page, make the fact extractable, align major profiles, and document the source used for the correction."],
             ["A source gap", "Publish or improve the page that directly supports the claim, then pursue legitimate third-party corroboration where it helps the buyer."],
@@ -157,36 +157,36 @@ export default function AiBrandRiskCheckerPage() {
             ["Inconsistent positioning", "Standardize the entity name, primary category, audience, and defensible differentiators across owned and important third-party surfaces."],
             ["Question coverage gap", "Create a useful answer for the actual buyer decision, connect it internally, and re-run the same question after recrawl time."],
           ].map(([finding, action]) => (
-            <div key={finding} className="grid gap-3 border-b border-white/[0.08] bg-[#0b0e0c] p-6 last:border-b-0 md:grid-cols-[0.35fr_0.65fr]">
-              <h3 className="font-semibold text-white">{finding}</h3>
-              <p className="text-sm leading-6 text-zinc-400">{action}</p>
+            <div key={finding} className="grid gap-3 border-b border-line bg-white p-6 last:border-b-0 md:grid-cols-[0.35fr_0.65fr]">
+              <h3 className="font-semibold text-ink">{finding}</h3>
+              <p className="text-sm leading-6 text-muted">{action}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="rounded-[28px] border border-amber-300/15 bg-amber-300/[0.05] p-7 sm:p-9">
+      <section className="rounded-[28px] border border-amber-200 bg-amber-50 p-7 sm:p-9">
         <div className="grid gap-7 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <div className="flex items-center gap-3 text-amber-200">
+            <div className="flex items-center gap-3 text-amber-900">
               <ShieldAlert className="size-5" aria-hidden="true" />
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">Checklist versus observed evidence</p>
             </div>
-            <h2 className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+            <h2 className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
               The free checker plans the review. The audit runs it across four providers.
             </h2>
-            <p className="mt-4 max-w-3xl leading-7 text-zinc-400">
+            <p className="mt-4 max-w-3xl leading-7 text-muted">
               The $9 first audit freezes 25 buyer questions, collects 100
               planned answers, and reports mentions, competitors, citations,
               coverage, and evidence-linked actions.
             </p>
-            <ul className="mt-5 grid gap-3 text-sm text-zinc-300 sm:grid-cols-2">
+            <ul className="mt-5 grid gap-3 text-sm text-slate-700 sm:grid-cols-2">
               {["No subscription", "Answers and sources preserved", "Four-provider comparison", "Comparable question set for reruns"].map((item) => (
-                <li key={item} className="flex gap-2"><CheckCircle2 className="size-4 shrink-0 text-emerald-300" aria-hidden="true" />{item}</li>
+                <li key={item} className="flex gap-2"><CheckCircle2 className="size-4 shrink-0 text-accent" aria-hidden="true" />{item}</li>
               ))}
             </ul>
           </div>
-          <MarketingCheckoutButton className="min-w-64" label="Run the $9 audit" />
+          <MarketingCheckoutButton className="sm:min-w-64" label="Run the $9 audit" />
         </div>
       </section>
     </SeoResourceShell>

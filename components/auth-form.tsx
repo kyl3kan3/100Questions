@@ -35,7 +35,7 @@ function FieldError({ messages }: { messages?: string[] }) {
   }
 
   return (
-    <p className="text-sm leading-5 text-red-300" role="alert">
+    <p className="text-sm leading-5 text-red-700" role="alert">
       {messages[0]}
     </p>
   );
@@ -62,7 +62,7 @@ export function AuthForm({
   })();
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full max-w-md shadow-xl shadow-ink/10">
       <CardHeader>
         <CardTitle as="h1" className="text-2xl">
           {isSignUp ? "Create your account" : "Welcome back"}
@@ -161,7 +161,7 @@ export function AuthForm({
 
           <div
             aria-live="polite"
-            className="min-h-5 text-sm leading-5 text-red-300"
+            className="min-h-5 text-sm leading-5 text-red-700"
           >
             {state.error}
           </div>
@@ -178,17 +178,17 @@ export function AuthForm({
         </form>
 
         {isSignUp && !checkoutSessionId ? (
-          <p className="mt-4 text-center text-xs leading-5 text-zinc-400">
+          <p className="mt-4 text-center text-xs leading-5 text-muted">
             By creating an account, you agree to the{" "}
             <Link
-              className="text-emerald-300 underline-offset-4 hover:text-emerald-200 hover:underline"
+              className="text-accent underline-offset-4 hover:text-blue-800 hover:underline"
               href="/terms"
             >
               Terms
             </Link>{" "}
             and{" "}
             <Link
-              className="text-emerald-300 underline-offset-4 hover:text-emerald-200 hover:underline"
+              className="text-accent underline-offset-4 hover:text-blue-800 hover:underline"
               href="/privacy"
             >
               Privacy
@@ -197,10 +197,10 @@ export function AuthForm({
           </p>
         ) : null}
 
-        <p className="mt-6 text-center text-sm text-zinc-400">
+        <p className="mt-6 text-center text-sm text-muted">
           {isSignUp ? "Already have an account?" : "New to 100 Questions?"}{" "}
           <Link
-            className="font-medium text-emerald-300 underline-offset-4 hover:text-emerald-200 hover:underline"
+            className="font-medium text-accent underline-offset-4 hover:text-blue-800 hover:underline"
             href={switchHref}
           >
             {isSignUp ? "Sign in" : "Create one"}

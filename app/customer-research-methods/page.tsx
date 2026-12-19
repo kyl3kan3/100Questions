@@ -72,38 +72,38 @@ export default function CustomerResearchMethodsPage() {
       />
 
       <section className="grid gap-5 lg:grid-cols-3" aria-labelledby="thesis-heading">
-        <article className="rounded-[26px] bg-[#0b0e0c] p-7 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-          <MessagesSquare className="size-6 text-emerald-300" aria-hidden="true" />
+        <article className="rounded-[26px] bg-white p-7 inset-ring inset-ring-line">
+          <MessagesSquare className="size-6 text-accent" aria-hidden="true" />
           <p className="eyebrow mt-5">Ask customers</p>
-          <h2 id="thesis-heading" className="mt-3 text-xl font-semibold text-white">What do people think and need?</h2>
-          <p className="mt-3 text-sm leading-6 text-zinc-400">Interviews, surveys, and support evidence reveal language, motivations, objections, and stated needs.</p>
+          <h2 id="thesis-heading" className="mt-3 text-xl font-semibold text-ink">What do people think and need?</h2>
+          <p className="mt-3 text-sm leading-6 text-muted">Interviews, surveys, and support evidence reveal language, motivations, objections, and stated needs.</p>
         </article>
-        <article className="rounded-[26px] bg-[#0b0e0c] p-7 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
-          <Search className="size-6 text-emerald-300" aria-hidden="true" />
+        <article className="rounded-[26px] bg-white p-7 inset-ring inset-ring-line">
+          <Search className="size-6 text-accent" aria-hidden="true" />
           <p className="eyebrow mt-5">Observe behavior</p>
-          <h2 className="mt-3 text-xl font-semibold text-white">What do people actually do?</h2>
-          <p className="mt-3 text-sm leading-6 text-zinc-400">Analytics, usability tests, sales records, and search data reveal actions and friction.</p>
+          <h2 className="mt-3 text-xl font-semibold text-ink">What do people actually do?</h2>
+          <p className="mt-3 text-sm leading-6 text-muted">Analytics, usability tests, sales records, and search data reveal actions and friction.</p>
         </article>
-        <article className="rounded-[26px] border border-emerald-300/20 bg-emerald-300/[0.055] p-7">
-          <Sparkles className="size-6 text-emerald-300" aria-hidden="true" />
+        <article className="rounded-[26px] border border-accent/20 bg-tint p-7">
+          <Sparkles className="size-6 text-accent" aria-hidden="true" />
           <p className="eyebrow mt-5">Test answer engines</p>
-          <h2 className="mt-3 text-xl font-semibold text-white">What information meets the prospect?</h2>
-          <p className="mt-3 text-sm leading-6 text-zinc-400">AI visibility testing records the brands, claims, competitors, and sources presented for buyer questions.</p>
+          <h2 className="mt-3 text-xl font-semibold text-ink">What information meets the prospect?</h2>
+          <p className="mt-3 text-sm leading-6 text-muted">AI visibility testing records the brands, claims, competitors, and sources presented for buyer questions.</p>
         </article>
       </section>
 
       <section aria-labelledby="method-matrix-heading">
         <p className="eyebrow">Method selection matrix</p>
-        <h2 id="method-matrix-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+        <h2 id="method-matrix-heading" className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
           Choose the method by the question it can answer
         </h2>
-        <div className="mt-8 overflow-x-auto rounded-[26px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+        <div className="mt-8 overflow-x-auto rounded-[26px] inset-ring inset-ring-line">
           <table className="w-full min-w-[860px] border-collapse text-left text-sm">
-            <thead className="bg-white/[0.05] text-zinc-200"><tr>{["Method", "Best question", "Strength", "Primary limitation"].map((heading) => <th key={heading} className="px-5 py-4 font-semibold">{heading}</th>)}</tr></thead>
+            <thead className="bg-slate-100 text-ink"><tr>{["Method", "Best question", "Strength", "Primary limitation"].map((heading) => <th key={heading} className="px-5 py-4 font-semibold">{heading}</th>)}</tr></thead>
             <tbody>
               {methods.map(([method, question, strength, limitation]) => (
-                <tr key={method} className="border-t border-white/[0.08] bg-[#0b0e0c] text-zinc-400">
-                  <th className="px-5 py-4 font-semibold text-white">{method}</th><td className="px-5 py-4 leading-6">{question}</td><td className="px-5 py-4 leading-6">{strength}</td><td className="px-5 py-4 leading-6">{limitation}</td>
+                <tr key={method} className="border-t border-line bg-white text-muted">
+                  <th className="px-5 py-4 font-semibold text-ink">{method}</th><td className="px-5 py-4 leading-6">{question}</td><td className="px-5 py-4 leading-6">{strength}</td><td className="px-5 py-4 leading-6">{limitation}</td>
                 </tr>
               ))}
             </tbody>
@@ -114,7 +114,7 @@ export default function CustomerResearchMethodsPage() {
       <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]" aria-labelledby="triangulation-heading">
         <div>
           <p className="eyebrow">Triangulate the decision</p>
-          <h2 id="triangulation-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+          <h2 id="triangulation-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
             Build a question set from customer evidence
           </h2>
         </div>
@@ -125,14 +125,14 @@ export default function CustomerResearchMethodsPage() {
             ["Separate neutral discovery from named diagnostics", "Neutral questions measure inclusion; target-named questions inspect factual knowledge and source support."],
             ["Freeze the test", "Use the same wording and provider conditions for the baseline, then preserve answers, sources, failures, and timestamps."],
           ].map(([title, description], index) => (
-            <li key={title} className="rounded-[20px] bg-white/[0.025] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]"><div className="flex gap-4"><span className="font-mono text-xs text-emerald-300">0{index + 1}</span><div><h3 className="font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-zinc-400">{description}</p></div></div></li>
+            <li key={title} className="rounded-[20px] bg-white p-5 inset-ring inset-ring-line"><div className="flex gap-4"><span className="font-mono text-xs text-accent">0{index + 1}</span><div><h3 className="font-semibold text-ink">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{description}</p></div></div></li>
           ))}
         </ol>
       </section>
 
-      <section className="rounded-[28px] border border-emerald-300/15 bg-emerald-300/[0.035] p-7 sm:p-9">
+      <section className="rounded-[28px] border border-accent/20 bg-tint p-7 sm:p-9">
         <p className="eyebrow">A useful division of labor</p>
-        <h2 className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white">
+        <h2 className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink">
           Customer research tells you what to test. AI visibility evidence shows what the engines return.
         </h2>
         <div className="mt-7 grid gap-4 md:grid-cols-2">
@@ -142,16 +142,16 @@ export default function CustomerResearchMethodsPage() {
             ["Do not turn every interview phrase into a prompt", "Prioritize recurring, decision-relevant questions and keep the final benchmark bounded."],
             ["Do not collapse the evidence into one opaque score", "Keep mentions, prominence, competitors, citations, accuracy findings, and coverage separately inspectable."],
           ].map(([title, description]) => (
-            <article key={title} className="rounded-[20px] bg-black/20 p-5"><h3 className="flex gap-3 font-semibold text-white"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-300" aria-hidden="true" />{title}</h3><p className="mt-3 pl-7 text-sm leading-6 text-zinc-400">{description}</p></article>
+            <article key={title} className="rounded-[20px] bg-white p-5"><h3 className="flex gap-3 font-semibold text-ink"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />{title}</h3><p className="mt-3 pl-7 text-sm leading-6 text-muted">{description}</p></article>
           ))}
         </div>
       </section>
 
-      <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+      <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
         <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">Turn research into a benchmark</p>
         <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div><h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em]">Start with buyer questions you can defend.</h2><p className="mt-3 max-w-2xl leading-7 text-zinc-800">Use the free prompt library to structure discovery and diagnostic questions, then measure them across four providers.</p></div>
-          <Link className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-zinc-950 px-5 text-sm font-semibold text-white hover:bg-zinc-800" href="/ai-visibility-prompts">Build the question set <ArrowRight className="size-4" aria-hidden="true" /></Link>
+          <div><h2 className="max-w-2xl text-balance text-3xl font-semibold tracking-[-0.035em]">Start with buyer questions you can defend.</h2><p className="mt-3 max-w-2xl leading-7 text-slate-700">Use the free prompt library to structure discovery and diagnostic questions, then measure them across four providers.</p></div>
+          <Link className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-white hover:bg-slate-800" href="/ai-visibility-prompts">Build the question set <ArrowRight className="size-4" aria-hidden="true" /></Link>
         </div>
       </section>
     </SeoResourceShell>

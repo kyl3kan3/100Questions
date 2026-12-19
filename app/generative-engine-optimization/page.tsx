@@ -156,7 +156,7 @@ export default function GeoGuidePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070908] text-zinc-100">
+    <div className="min-h-screen bg-background text-ink">
       <AnalyticsEvent
         event="seo_landing_viewed"
         onceKey="geo-vs-seo"
@@ -168,25 +168,25 @@ export default function GeoGuidePage() {
       <MarketingHeader />
       <main>
         <article>
-          <header className="border-b border-white/[0.07]">
+          <header className="border-b border-line">
             <div className="page-shell py-16 sm:py-20 lg:py-24">
-              <nav className="text-xs text-zinc-400" aria-label="Breadcrumb">
-                <Link className="hover:text-zinc-200" href="/">
+              <nav className="text-xs text-muted" aria-label="Breadcrumb">
+                <Link className="hover:text-ink" href="/">
                   Home
                 </Link>{" "}
                 <span aria-hidden="true">/</span>{" "}
-                <span className="text-zinc-300">Generative engine optimization</span>
+                <span className="text-slate-700">Generative engine optimization</span>
               </nav>
               <Badge
                 variant="outline"
-                className="mt-8 border-emerald-300/25 text-emerald-200"
+                className="mt-8 border-accent/20 text-accent"
               >
                 GEO guide
               </Badge>
-              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-5xl text-balance text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
                 Generative engine optimization: a practical framework without the hype
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
                 Generative engine optimization, or GEO, is the work of making a
                 brand and its expertise easier for AI answer systems to understand,
                 retrieve, and cite. It extends good SEO and content practice; it does
@@ -206,11 +206,11 @@ export default function GeoGuidePage() {
             <section className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
               <div>
                 <p className="eyebrow">What GEO actually changes</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
                   Better inputs for retrieval and citation
                 </h2>
               </div>
-              <div className="space-y-5 text-pretty text-base leading-7 text-zinc-400">
+              <div className="space-y-5 text-pretty text-base leading-7 text-muted">
                 <p>
                   AI answer systems draw from model knowledge, web search, retrieval
                   systems, and provider-specific ranking. GEO improves the public
@@ -231,20 +231,20 @@ export default function GeoGuidePage() {
               <p className="eyebrow">Six priorities</p>
               <h2
                 id="geo-priorities-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 A defensible GEO program starts with clarity and evidence
               </h2>
               <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {priorities.map(({ title, description }, index) => (
-                  <Card key={title} className="bg-[#0a0d0b]">
+                  <Card key={title} className="bg-white">
                     <CardHeader>
-                      <span className="font-mono text-xs text-emerald-300">
+                      <span className="font-mono text-xs text-accent">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <CardTitle className="mt-3">{title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="pt-0 text-sm leading-6 text-zinc-400">
+                    <CardContent className="pt-0 text-sm leading-6 text-muted">
                       {description}
                     </CardContent>
                   </Card>
@@ -256,34 +256,34 @@ export default function GeoGuidePage() {
               <p className="eyebrow">Shared foundation, different observation</p>
               <h2
                 id="seo-geo-heading"
-                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white"
+                className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink"
               >
                 GEO does not replace SEO
               </h2>
-              <div className="mt-8 grid gap-px overflow-hidden rounded-[24px] bg-white/[0.08] md:grid-cols-3">
-                <div className="bg-[#0b0e0c] p-6 sm:p-8">
-                  <h3 className="font-semibold text-white">Shared foundation</h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+              <div className="mt-8 grid gap-px overflow-hidden rounded-[24px] bg-line ring-1 ring-line md:grid-cols-3">
+                <div className="bg-white p-6 sm:p-8">
+                  <h3 className="font-semibold text-ink">Shared foundation</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     Crawlable pages, useful content, clear information architecture,
                     consistent entities, earned authority, and good user experience.
                   </p>
                 </div>
-                <div className="bg-[#0b0e0c] p-6 sm:p-8">
-                  <h3 className="font-semibold text-white">SEO observation</h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+                <div className="bg-white p-6 sm:p-8">
+                  <h3 className="font-semibold text-ink">SEO observation</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     Rankings, impressions, clicks, landing pages, engagement, and
                     conversions from traditional search results.
                   </p>
                 </div>
-                <div className="bg-[#0b0e0c] p-6 sm:p-8">
-                  <h3 className="font-semibold text-white">GEO observation</h3>
-                  <p className="mt-3 text-sm leading-6 text-zinc-400">
+                <div className="bg-white p-6 sm:p-8">
+                  <h3 className="font-semibold text-ink">GEO observation</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted">
                     Brand mentions, answer prominence, competitor inclusion, citations,
                     source domains, and provider coverage.
                   </p>
                 </div>
               </div>
-              <p className="mt-5 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
                 Search performance can help AI visibility because strong pages are more
                 discoverable and citeable. But a high organic rank does not guarantee
                 inclusion in a generated answer, so the answer itself must be measured.
@@ -294,13 +294,13 @@ export default function GeoGuidePage() {
               <p className="eyebrow">GEO vs SEO comparison</p>
               <h2
                 id="geo-vs-seo-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 GEO vs SEO: the practical difference is the surface you observe
               </h2>
-              <div className="mt-8 overflow-x-auto rounded-[26px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+              <div className="mt-8 overflow-x-auto rounded-[26px] inset-ring inset-ring-line">
                 <table className="w-full min-w-[760px] border-collapse text-left text-sm">
-                  <thead className="bg-white/[0.05] text-zinc-200">
+                  <thead className="bg-slate-100 text-ink">
                     <tr>
                       <th className="px-5 py-4 font-semibold">Decision</th>
                       <th className="px-5 py-4 font-semibold">SEO</th>
@@ -315,8 +315,8 @@ export default function GeoGuidePage() {
                       ["Measurement", "Rankings, Search Console impressions and clicks, organic sessions, and conversions", "Frozen buyer questions, stored answers and citations, share of voice, accuracy findings, and provider coverage"],
                       ["Common failure", "A page is not discovered, ranked, or clicked", "The brand is absent, misdescribed, weakly sourced, or displaced by a competitor"],
                     ].map(([decision, seo, geo]) => (
-                      <tr key={decision} className="border-t border-white/[0.08] bg-[#0b0e0c] text-zinc-400">
-                        <th className="px-5 py-4 font-semibold text-white">{decision}</th>
+                      <tr key={decision} className="border-t border-line bg-white text-muted">
+                        <th className="px-5 py-4 font-semibold text-ink">{decision}</th>
                         <td className="px-5 py-4 leading-6">{seo}</td>
                         <td className="px-5 py-4 leading-6">{geo}</td>
                       </tr>
@@ -324,10 +324,10 @@ export default function GeoGuidePage() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-6 max-w-3xl leading-7 text-zinc-400">
+              <p className="mt-6 max-w-3xl leading-7 text-muted">
                 Add answer engine optimization when a specific question needs
                 a direct, extractable response. See the complete{" "}
-                <Link className="text-emerald-300 underline underline-offset-4" href="/aeo-vs-geo">
+                <Link className="text-accent underline underline-offset-4" href="/aeo-vs-geo">
                   AEO vs GEO decision framework
                 </Link>{" "}
                 instead of creating separate thin pages for every synonym.
@@ -338,7 +338,7 @@ export default function GeoGuidePage() {
               <p className="eyebrow">Repeatable process</p>
               <h2
                 id="measurement-loop-heading"
-                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl"
+                className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
               >
                 Use a benchmark, diagnosis, improvement, and re-run loop
               </h2>
@@ -346,25 +346,25 @@ export default function GeoGuidePage() {
                 {loop.map(([title, description], index) => (
                   <li
                     key={title}
-                    className="rounded-[24px] bg-[#0b0e0c] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    className="rounded-[24px] bg-white p-6 inset-ring inset-ring-line"
                   >
-                    <span className="font-mono text-xs text-emerald-300">
+                    <span className="font-mono text-xs text-accent">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="mt-4 font-semibold text-white">{title}</h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">{description}</p>
+                    <h3 className="mt-4 font-semibold text-ink">{title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-muted">{description}</p>
                   </li>
                 ))}
               </ol>
             </section>
 
             <section className="grid gap-5 lg:grid-cols-3">
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 sm:p-8">
+              <div className="rounded-[24px] bg-white p-6 sm:p-8">
                 <p className="eyebrow">Measure the outcome</p>
-                <h2 className="mt-4 text-2xl font-semibold text-white">
+                <h2 className="mt-4 text-2xl font-semibold text-ink">
                   Learn the AI visibility metrics first
                 </h2>
-                <p className="mt-3 text-sm leading-6 text-zinc-400">
+                <p className="mt-3 text-sm leading-6 text-muted">
                   A useful baseline separates mentions, prominence, share of voice,
                   citations, and coverage so you can see what actually changed.
                 </p>
@@ -374,12 +374,12 @@ export default function GeoGuidePage() {
                   </Link>
                 </Button>
               </div>
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 sm:p-8">
+              <div className="rounded-[24px] bg-white p-6 sm:p-8">
                 <p className="eyebrow">Go answer-first</p>
-                <h2 className="mt-4 text-2xl font-semibold text-white">
+                <h2 className="mt-4 text-2xl font-semibold text-ink">
                   Pair GEO with answer engine optimization
                 </h2>
-                <p className="mt-3 text-sm leading-6 text-zinc-400">
+                <p className="mt-3 text-sm leading-6 text-muted">
                   AEO is the answer-focused core of this work: question-mapped
                   pages, extractable facts, and structure engines can quote.
                 </p>
@@ -387,12 +387,12 @@ export default function GeoGuidePage() {
                   <Link href="/answer-engine-optimization">Read the AEO guide</Link>
                 </Button>
               </div>
-              <div className="rounded-[24px] bg-[#0b0e0c] p-6 sm:p-8">
+              <div className="rounded-[24px] bg-white p-6 sm:p-8">
                 <p className="eyebrow">Inspect the benchmark</p>
-                <h2 className="mt-4 text-2xl font-semibold text-white">
+                <h2 className="mt-4 text-2xl font-semibold text-ink">
                   Keep methodology and limits visible
                 </h2>
-                <p className="mt-3 text-sm leading-6 text-zinc-400">
+                <p className="mt-3 text-sm leading-6 text-muted">
                   Question construction, source eligibility, denominators, frozen model
                   IDs, and time-stamped evidence determine whether a comparison is useful.
                 </p>
@@ -415,28 +415,28 @@ export default function GeoGuidePage() {
 
             <section aria-labelledby="geo-faq-heading">
               <p className="eyebrow">Common comparison questions</p>
-              <h2 id="geo-faq-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+              <h2 id="geo-faq-heading" className="mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl">
                 Keep GEO grounded in observable evidence
               </h2>
               <div className="mt-8 grid gap-5 lg:grid-cols-3">
                 {faqs.map((faq) => (
-                  <article key={faq.question} className="rounded-[22px] bg-white/[0.025] p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07)]">
-                    <h3 className="font-semibold leading-6 text-white">{faq.question}</h3>
-                    <p className="mt-3 text-sm leading-6 text-zinc-400">{faq.answer}</p>
+                  <article key={faq.question} className="rounded-[22px] bg-white p-6 inset-ring inset-ring-line">
+                    <h3 className="font-semibold leading-6 text-ink">{faq.question}</h3>
+                    <p className="mt-3 text-sm leading-6 text-muted">{faq.answer}</p>
                   </article>
                 ))}
               </div>
-              <p className="mt-6 max-w-3xl text-sm leading-6 text-zinc-400">
+              <p className="mt-6 max-w-3xl text-sm leading-6 text-muted">
                 When the concern is hallucination, source support, or
                 competitor displacement, use the{" "}
-                <Link className="text-emerald-300 underline underline-offset-4" href="/ai-brand-risk-checker">
+                <Link className="text-accent underline underline-offset-4" href="/ai-brand-risk-checker">
                   AI brand risk checker
                 </Link>{" "}
                 to structure the evidence review.
               </p>
             </section>
 
-            <section className="rounded-[28px] bg-emerald-300 p-7 text-zinc-950 sm:p-9">
+            <section className="rounded-[28px] bg-tint p-7 text-ink sm:p-9">
               <CheckCircle2 className="size-6" aria-hidden="true" />
               <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
@@ -447,12 +447,7 @@ export default function GeoGuidePage() {
                     Measure the answers before deciding what to optimize.
                   </h2>
                 </div>
-                <Button
-                  asChild
-                  variant="secondary"
-                  size="lg"
-                  className="bg-zinc-950 text-white hover:bg-zinc-800"
-                >
+                <Button asChild size="lg">
                   <Link href="/ai-search-visibility-tool">
                     Measure AI visibility <ArrowRight />
                   </Link>

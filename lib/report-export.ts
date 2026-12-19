@@ -1,7 +1,8 @@
 import fontkit from "@pdf-lib/fontkit";
 import bidiFactory from "bidi-js";
 import { readFile } from "node:fs/promises";
-import { createRequire } from "node:module";
+import { join } from "node:path";
+import { reportFonts } from "./report-fonts";
 import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import decompressWoff2 from "wawoff2/decompress";
 
@@ -195,34 +196,17 @@ async function embedPdfFonts(document: PDFDocument): Promise<PdfFonts> {
 
 function loadFontAssets() {
   if (!fontAssetsPromise) {
-    const fontPaths = resolveFontPaths();
     fontAssetsPromise = Promise.all([
-      Promise.all(fontPaths.regular.map(loadFontAsset)),
-      Promise.all(fontPaths.bold.map(loadFontAsset)),
+      Promise.all(reportFonts.regular.map(loadFontAsset)),
+      Promise.all(reportFonts.bold.map(loadFontAsset)),
     ]).then(([regular, bold]) => ({ regular, bold }));
   }
   return fontAssetsPromise;
 }
 
-function resolveFontPaths() {
-  const require = createRequire(import.meta.url);
-  return {
-    regular: [
-      require.resolve("@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-400-normal.woff2"),
-      require.resolve("@fontsource/noto-sans-arabic/files/noto-sans-arabic-arabic-400-normal.woff2"),
-      require.resolve("@fontsource/noto-emoji/files/noto-emoji-emoji-400-normal.woff2"),
-      require.resolve("@fontsource/unifont/files/unifont-latin-400-normal.woff2"),
-    ],
-    bold: [
-      require.resolve("@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-700-normal.woff2"),
-      require.resolve("@fontsource/noto-sans-arabic/files/noto-sans-arabic-arabic-700-normal.woff2"),
-      require.resolve("@fontsource/noto-emoji/files/noto-emoji-emoji-700-normal.woff2"),
-      require.resolve("@fontsource/unifont/files/unifont-latin-400-normal.woff2"),
-    ],
-  } as const;
-}
-
-async function loadFontAsset(path: string): Promise<FontAsset> {
+async function loadFontAsset(file: string): Promise<FontAsset> {
+  // Turbopack can turn require.resolve() into a numeric module ID.
+  const path = join(process.cwd(), "node_modules", file);
   // pdf-lib/fontkit can inspect WOFF2 files, but its WOFF2 subset output is
   // invisible in standards-compliant PDF renderers such as Poppler. Expand
   // the packaged web font to its original sfnt/TrueType representation before

@@ -5,6 +5,7 @@ import { withWorkflow } from "workflow/next";
 import { AGENT_DISCOVERY_LINK_HEADER } from "./lib/agent-discovery";
 import { nonHtmlNoindexHeaderRules } from "./lib/non-html-crawler-headers";
 import { ADVERTISED_PUBLIC_MARKDOWN_PAGES } from "./lib/public-markdown";
+import { reportFonts } from "./lib/report-fonts";
 import { PUBLIC_ROUTE_REDIRECTS } from "./lib/seo";
 import {
   CHATGPT_STARTUP_CHECK_PATH,
@@ -69,15 +70,8 @@ const nextConfig: NextConfig = {
     return PUBLIC_ROUTE_REDIRECTS.map((redirect) => ({ ...redirect }));
   },
   outputFileTracingIncludes: {
-    "/api/runs/*/export": [
-      "./node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-400-normal.woff2",
-      "./node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-700-normal.woff2",
-      "./node_modules/@fontsource/noto-sans-arabic/files/noto-sans-arabic-arabic-400-normal.woff2",
-      "./node_modules/@fontsource/noto-sans-arabic/files/noto-sans-arabic-arabic-700-normal.woff2",
-      "./node_modules/@fontsource/noto-emoji/files/noto-emoji-emoji-400-normal.woff2",
-      "./node_modules/@fontsource/noto-emoji/files/noto-emoji-emoji-700-normal.woff2",
-      "./node_modules/@fontsource/unifont/files/unifont-latin-400-normal.woff2",
-    ],
+    "/api/runs/*/export": [...new Set([...reportFonts.regular, ...reportFonts.bold])]
+      .map((file) => `./node_modules/${file}`),
   },
   turbopack: {
     root: realpathSync(process.cwd()),

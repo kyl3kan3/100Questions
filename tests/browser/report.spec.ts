@@ -34,6 +34,7 @@ test("mocked run reaches results, saves implementation notes and exports", async
   await page.goto("/fixture-report");
   await expect(page.getByRole("heading", { name: "Question evidence" })).toBeVisible();
   await expect(page.getByText("Which tool suits a small team?", { exact: true })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Category" }).locator("option:checked")).toHaveText("All categories");
   await page.getByLabel("Owner", { exact: true }).fill("Test owner");
   await page.getByLabel("Private implementation notes").fill("Updated setup documentation");
   await page.getByRole("button", { name: "Save plan and report details" }).click();

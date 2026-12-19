@@ -487,7 +487,7 @@ export function RunProgress({ initialRun }: { initialRun: RunState }) {
                 label="Question type"
                 formatOption={questionTypeLabel}
               />
-              <Filter value={category} onChange={setCategory} options={["all", ...(payload?.categories ?? [])]} label="Category" />
+              <Filter value={category} onChange={setCategory} options={["all", ...(payload?.categories ?? [])]} label="Category" formatOption={(option) => option === "all" ? "All categories" : option} />
             </div>
           </div>
         </CardHeader>
@@ -1330,7 +1330,7 @@ function Filter({
   onChange: (value: string) => void;
   options: string[];
   label: string;
-  formatOption?: (option: string) => string;
+  formatOption: (option: string) => string;
 }) {
   return (
     <label className="block min-w-0">
@@ -1338,10 +1338,7 @@ function Filter({
       <select value={value} onChange={(event) => onChange(event.target.value)} className="h-10 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 text-xs capitalize text-slate-700 outline-none focus-visible:ring-2 focus-visible:ring-accent">
         {options.map((option) => (
           <option key={option} value={option}>
-            {formatOption?.(option) ??
-              (option === "all"
-                ? `All ${label.toLocaleLowerCase("en-US")}s`
-                : option)}
+            {formatOption(option)}
           </option>
         ))}
       </select>

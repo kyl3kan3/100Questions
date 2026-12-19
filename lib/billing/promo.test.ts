@@ -32,7 +32,7 @@ describe("promo-code redemption", () => {
     expect(creditsSource).toContain(
       "AND ${creditLedger.stripeCheckoutSessionId} IS NOT NULL",
     );
-    expect(creditsSource).toMatch(
+    expect(readFileSync(join(process.cwd(), "lib/billing/introductory-claims.ts"), "utf8")).toMatch(
       /WHERE user_id = \$\{userId\}\s+AND type = 'purchase'::credit_ledger_type\s+AND stripe_checkout_session_id IS NOT NULL/u,
     );
   });

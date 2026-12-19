@@ -1,3 +1,4 @@
+import { PrivateLink } from "@/components/private-link";
 import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -136,7 +137,7 @@ const faqs = [
   {
     question: "What website data does the checker store?",
     answer:
-      "The free checker does not store the submitted URL or the fetched page contents. It requests only public HTTPS resources needed for the check, applies response-size and timeout limits, and blocks private-network destinations.",
+      "The free checker caches the domain, checked URL, and public results for ten minutes. Scheduled cleanup removes expired results. We don’t save the raw page contents. It requests only public HTTPS resources needed for the check, applies response-size and timeout limits, and blocks private-network destinations.",
   },
   {
     question: "Why might AI systems still miss a site that passes?",
@@ -471,9 +472,9 @@ export default function AiVisibilityCheckerPage() {
                   </h2>
                 </div>
                 <Button asChild size="lg">
-                  <Link href="/auth/sign-up">
+                  <PrivateLink href="/auth/sign-up">
                     Check my AI visibility <ArrowRight />
-                  </Link>
+                  </PrivateLink>
                 </Button>
               </div>
             </section>

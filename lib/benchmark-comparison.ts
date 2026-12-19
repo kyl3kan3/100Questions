@@ -29,6 +29,7 @@ type RatioComparison = {
 
 type BenchmarkPayload = {
   run: {
+    summarySnapshot?: BenchmarkSummary | null;
     discoveryCountPlanned: number;
     diagnosticCountPlanned: number;
   };
@@ -47,6 +48,7 @@ type BenchmarkPayload = {
 };
 
 export function summarizeBenchmark(payload: BenchmarkPayload): BenchmarkSummary {
+  if (payload.run.summarySnapshot) return payload.run.summarySnapshot;
   const observations: MetricObservation[] = payload.rows
     .filter((row) => row.job && row.result)
     .map((row) => ({

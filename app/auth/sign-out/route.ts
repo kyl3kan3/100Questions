@@ -18,15 +18,21 @@ async function revokeUpstreamSession(): Promise<void> {
     const { error } = await Promise.race([auth.signOut(), timeout]);
 
     if (error) {
-      console.warn("[auth] Upstream sign-out failed; local session was cleared.", {
-        code: error.code,
-        status: error.status,
-      });
+      console.warn(
+        "[auth] Upstream sign-out failed; local session was cleared.",
+        {
+          code: error.code,
+          status: error.status,
+        },
+      );
     }
   } catch (error) {
-    console.warn("[auth] Upstream sign-out failed; local session was cleared.", {
-      message: error instanceof Error ? error.message : "Unknown error",
-    });
+    console.warn(
+      "[auth] Upstream sign-out failed; local session was cleared.",
+      {
+        message: error instanceof Error ? error.message : "Unknown error",
+      },
+    );
   } finally {
     if (timeoutId) clearTimeout(timeoutId);
   }
@@ -35,7 +41,18 @@ async function revokeUpstreamSession(): Promise<void> {
 export async function POST(request: NextRequest) {
   await revokeUpstreamSession();
 
-  const response = NextResponse.redirect(new URL("/", request.url), 303);
+  // Keep a paid guest's checkout intact while switching accounts.
+  const sessionId = request.nextUrl.searchParams.get("checkout_session");
+  const destination =
+    sessionId && sessionId.length <= 255 && /^cs_[A-Za-z0-9_]+$/.test(sessionId)
+      ? `/auth/sign-in?checkout_session=${encodeURIComponent(sessionId)}`
+      : request.nextUrl.searchParams.get("recover") === "1"
+        ? "/auth/sign-in?next=/billing/recover"
+        : "/";
+  const response = NextResponse.redirect(
+    new URL(destination, request.url),
+    303,
+  );
 
   for (const cookie of request.cookies.getAll()) {
     if (!isNeonAuthCookieName(cookie.name)) continue;

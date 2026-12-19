@@ -1,3 +1,4 @@
+import { environmentValue } from "@/lib/environment";
 import "server-only";
 
 import { neon } from "@neondatabase/serverless";
@@ -19,7 +20,7 @@ export function getDb(): Database {
     return database;
   }
 
-  const connectionString = process.env.DATABASE_URL;
+  const connectionString = environmentValue("DATABASE_URL");
 
   if (!connectionString) {
     throw new Error("DATABASE_URL is not configured");

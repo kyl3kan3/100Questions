@@ -109,7 +109,7 @@ export async function createReservedRun(
         benchmark_version, question_prompt_version, provider_prompt_version,
         analysis_version, scoring_version, frozen_models, grounding_mode,
         budget_confirmed_at, budget_ceiling_micros, estimated_cost_micros,
-        retention_expires_at
+        retention_expires_at, retain_summary, review_questions
       )
       SELECT
         ${id}::uuid, ${userId}, ${clientRequestId}, ${options.baselineRunId ?? null}::uuid, ${input.subjectName},
@@ -123,7 +123,7 @@ export async function createReservedRun(
         ${config.prompts.analysisVersion}, ${config.prompts.scoringVersion},
         ${JSON.stringify(models)}::jsonb, 'web_grounded'::grounding_mode,
         now(), ${budgetCeiling}::bigint, ${estimatedCost}::bigint,
-        ${retentionExpiresAt.toISOString()}::timestamptz
+        ${retentionExpiresAt.toISOString()}::timestamptz, ${input.retainSummary ?? false}, ${input.reviewQuestions ?? false}
       FROM credit
       LEFT JOIN usage ON true
       WHERE (${unlimitedAccess} OR credit.funding_purchase_id IS NOT NULL)

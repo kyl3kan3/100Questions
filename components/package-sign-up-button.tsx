@@ -1,5 +1,5 @@
+import { PrivateLink } from "@/components/private-link";
 import type { ReactNode } from "react";
-import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import type { BillingPackageId } from "@/lib/billing/packages";
@@ -19,9 +19,9 @@ export function PackageSignUpButton({
 }: PackageSignUpButtonProps) {
   return (
     <Button asChild className={className} variant={variant}>
-      <Link href={`/auth/sign-up?package=${encodeURIComponent(packageId)}`}>
+      <PrivateLink href={`/auth/sign-up?package=${encodeURIComponent(packageId)}`}>
         {children}
-      </Link>
+      </PrivateLink>
     </Button>
   );
 }

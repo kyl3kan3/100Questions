@@ -1,5 +1,6 @@
 "use client";
 
+import { PrivateLink } from "@/components/private-link";
 import {
   ArrowUpRight,
   BookOpen,
@@ -111,9 +112,9 @@ export function MarketingHeader({ transparent = false }: { transparent?: boolean
           </div>
         </nav>
         <div className="flex items-center gap-2 sm:gap-4 xl:gap-6">
-          <Link href="/auth/sign-in" className="py-3 text-sm font-medium tracking-[-0.02em] hover:text-accent sm:text-[15px]">
+          <PrivateLink href="/auth/sign-in" className="py-3 text-sm font-medium tracking-[-0.02em] hover:text-accent sm:text-[15px]">
             Sign in
-          </Link>
+          </PrivateLink>
           <MarketingCheckoutButton
             className="hidden sm:block"
             showInlineError={false}

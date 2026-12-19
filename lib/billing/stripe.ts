@@ -1,9 +1,9 @@
+import { environmentValue } from "@/lib/environment";
 import "server-only";
 
 import Stripe from "stripe";
 
 import {
-  BILLING_PACKAGES,
   getBillingPackage,
   type BillingPackageId,
 } from "@/lib/billing/packages";
@@ -21,7 +21,7 @@ export class BillingConfigurationError extends Error {
 }
 
 function readRequiredEnvironmentVariable(name: string): string {
-  const value = process.env[name]?.trim();
+  const value = environmentValue(name);
 
   if (!value) {
     throw new BillingConfigurationError(`${name} is not configured`);
@@ -31,7 +31,7 @@ function readRequiredEnvironmentVariable(name: string): string {
 }
 
 function readOptionalEnvironmentVariable(name: string): string | undefined {
-  const value = process.env[name]?.trim();
+  const value = environmentValue(name);
   return value || undefined;
 }
 
@@ -39,6 +39,8 @@ export function getStripe(): Stripe {
   if (stripeClient) {
     return stripeClient;
   }
+
+  if (process.env.VERCEL_ENV === "preview" && !readRequiredEnvironmentVariable("STRIPE_SECRET_KEY").startsWith("sk_test_")) throw new BillingConfigurationError("Preview checkout requires a Stripe test key");
 
   stripeClient = new Stripe(
     readRequiredEnvironmentVariable("STRIPE_SECRET_KEY"),
@@ -107,8 +109,8 @@ export function getStripePackage(packageId: BillingPackageId) {
 
 export function isStripeWebhookConfigured(): boolean {
   return Boolean(
-    process.env.STRIPE_SECRET_KEY?.trim() &&
-      process.env.STRIPE_WEBHOOK_SECRET?.trim(),
+    environmentValue("STRIPE_SECRET_KEY") &&
+      environmentValue("STRIPE_WEBHOOK_SECRET"),
   );
 }
 
@@ -131,7 +133,7 @@ export function isStripeCheckoutConfigured(): boolean {
 }
 
 export function getApplicationOrigin(request: Request): string {
-  const configuredOrigin =
+  const configuredOrigin = process.env.VERCEL_ENV === "preview" ? undefined :
     process.env.APP_URL?.trim() || process.env.NEXT_PUBLIC_APP_URL?.trim();
   const origin = configuredOrigin || new URL(request.url).origin;
   const parsed = new URL(origin);

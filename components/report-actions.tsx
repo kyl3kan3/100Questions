@@ -7,9 +7,10 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 
-export function ReportActions({ runId }: { runId: string }) {
+export function ReportActions({ runId, evidenceExpired = false }: { runId: string; evidenceExpired?: boolean }) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
+  const [requestKey] = useState(() => crypto.randomUUID());
   const [error, setError] = useState<string | null>(null);
 
   async function rerun() {
@@ -18,7 +19,7 @@ export function ReportActions({ runId }: { runId: string }) {
     try {
       const response = await fetch(`/api/runs/${runId}/rerun`, {
         method: "POST",
-        headers: { "idempotency-key": crypto.randomUUID() },
+        headers: { "idempotency-key": requestKey },
       });
       const data = (await response.json()) as { run?: { id: string }; error?: string };
       if (!response.ok || !data.run) throw new Error(data.error ?? "The rerun could not be started.");
@@ -37,12 +38,13 @@ export function ReportActions({ runId }: { runId: string }) {
 
   return (
     <div className="flex flex-wrap items-center justify-end gap-2">
-      <Button asChild variant="outline" size="sm">
+      {!evidenceExpired && <Button asChild variant="outline" size="sm">
         <a href={`/api/runs/${runId}/export?format=pdf`} onClick={() => exported("pdf")}><Download /> PDF</a>
-      </Button>
-      <Button asChild variant="outline" size="sm">
+      </Button>}
+      {!evidenceExpired && <Button asChild variant="outline" size="sm">
         <a href={`/api/runs/${runId}/export?format=csv`} onClick={() => exported("csv")}><Download /> CSV</a>
-      </Button>
+      </Button>}
+      {evidenceExpired && <Button asChild variant="outline" size="sm"><a href={`/api/runs/${runId}/export?format=summary`}>Download retained summary</a></Button>}
       <Button type="button" size="sm" onClick={() => void rerun()} disabled={pending}>
         {pending ? <LoaderCircle className="animate-spin" /> : <RefreshCw />}{pending ? "Starting…" : "Rerun this benchmark"}
       </Button>

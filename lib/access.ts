@@ -1,5 +1,6 @@
 import "server-only";
 
+import { environmentValue } from "@/lib/environment";
 import { matchesUserIdAllowlist } from "@/lib/access-policy";
 
 /**
@@ -12,6 +13,6 @@ export function hasUnlimitedAccess(
 ): boolean {
   return matchesUserIdAllowlist(
     userId,
-    process.env.UNLIMITED_ACCESS_USER_IDS,
+    environmentValue("UNLIMITED_ACCESS_USER_IDS"),
   );
 }

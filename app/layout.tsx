@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
-
-import { AiReferralAttribution } from "@/components/ai-referral-attribution";
+import { MarketingAnalytics } from "@/components/marketing-analytics";
 import { GlobalFooter } from "@/components/global-footer";
 import { JsonLd } from "@/components/json-ld";
 import { WebMcpTools } from "@/components/webmcp-tools";
@@ -37,7 +34,6 @@ const displaySerif = Instrument_Serif({
   subsets: ["latin"],
 });
 
-const GOOGLE_ANALYTICS_ID = "G-9S1WQ6LGPR";
 const INDEXABLE_DEPLOYMENT =
   process.env.VERCEL_ENV === "production" || !process.env.VERCEL_ENV;
 
@@ -129,56 +125,12 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${displaySerif.variable} h-full antialiased`}
     >
-      <head>
-        <Script id="analytics-interaction-loader" strategy="afterInteractive">
-          {`
-            window.datafast = window.datafast || function() {
-              window.datafast.q = window.datafast.q || [];
-              window.datafast.q.push(arguments);
-            };
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            window.gtag = gtag;
-            gtag('js', new Date());
-            gtag('config', '${GOOGLE_ANALYTICS_ID}');
-            (function() {
-              var loaded = false;
-              function loadAnalytics() {
-                if (loaded) return;
-                loaded = true;
-                var ga = document.createElement('script');
-                ga.async = true;
-                ga.src = 'https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}';
-                document.head.appendChild(ga);
-                var df = document.createElement('script');
-                df.defer = true;
-                df.setAttribute('data-website-id', 'dfid_WIXXIARdwVFPbyM6Mib8P');
-                df.setAttribute('data-domain', '100questionsai.com');
-                df.setAttribute('data-disable-payments', 'true');
-                df.src = 'https://datafa.st/js/script.js';
-                document.head.appendChild(df);
-                window.clarity = window.clarity || function () {
-                  (window.clarity.q = window.clarity.q || []).push(arguments);
-                };
-                var cl = document.createElement('script');
-                cl.async = true;
-                cl.src = 'https://www.clarity.ms/tag/zsk78s9icg';
-                document.head.appendChild(cl);
-              }
-              ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(ev) {
-                window.addEventListener(ev, loadAnalytics, { once: true, passive: true });
-              });
-            })();
-          `}
-        </Script>
-      </head>
       <body className="flex min-h-full flex-col">
         {children}
         <GlobalFooter />
         <JsonLd data={structuredData} />
         <WebMcpTools />
-        <AiReferralAttribution />
-        <Analytics />
+        <MarketingAnalytics />
       </body>
     </html>
   );

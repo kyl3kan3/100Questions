@@ -1,3 +1,4 @@
+import { environmentValue } from "@/lib/environment";
 import "server-only";
 
 import { createHmac } from "node:crypto";
@@ -32,7 +33,7 @@ export function deriveSessionDataCookieSecret(
 }
 
 function readRequiredEnvironmentVariable(name: string): string {
-  const value = process.env[name]?.trim();
+  const value = environmentValue(name);
 
   if (!value) {
     throw new Error(`${name} is not configured`);

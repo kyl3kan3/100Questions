@@ -1,3 +1,4 @@
+import { PrivateLink } from "@/components/private-link";
 import {
   ArrowRight,
   CheckCircle2,
@@ -414,9 +415,9 @@ export default function ChatgptSeoToolPage() {
                   </h2>
                 </div>
                 <Button asChild size="lg">
-                  <Link href="/auth/sign-up">
+                  <PrivateLink href="/auth/sign-up">
                     Run the benchmark <ArrowRight />
-                  </Link>
+                  </PrivateLink>
                 </Button>
               </div>
             </section>

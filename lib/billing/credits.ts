@@ -1,3 +1,10 @@
+import { assertUserId, assertRunId } from "./credit-validation";
+export {
+  prepareIntroductoryCheckoutClaim,
+  persistIntroductoryCheckoutSession,
+  recordIntroductoryCheckoutSessionState,
+  type PreparedIntroductoryCheckoutClaim,
+} from "./introductory-claims";
 import "server-only";
 
 import { eq, sql } from "drizzle-orm";
@@ -9,16 +16,9 @@ import {
   revocableCreditPurchaseSql,
 } from "./credit-lot-sql";
 import { getDb } from "@/lib/db";
-import {
-  billingCustomers,
-  billingEvents,
-  creditLedger,
-} from "@/lib/db/schema";
+import { billingCustomers, billingEvents, creditLedger } from "@/lib/db/schema";
 
 export { isStripeCheckoutConfigured } from "@/lib/billing/stripe";
-
-const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 type RunCreditParams = {
   userId: string;
@@ -86,55 +86,6 @@ type StripeRestorationInput = {
   apiVersion: string | null;
 };
 
-type PrepareIntroductoryCheckoutClaimInput = {
-  userId: string;
-  packageId: string;
-  grantVersion: string;
-  credits: number;
-  stripePriceId: string;
-  stripeCustomerId: string;
-  successUrl: string;
-  cancelUrl: string;
-  checkoutMetadata: Record<string, string>;
-};
-
-export type PreparedIntroductoryCheckoutClaim =
-  | { state: "unavailable" }
-  | { state: "fulfilled" }
-  | { state: "payment_pending" }
-  | {
-      state: "reuse";
-      claimId: string;
-      credits: number;
-      checkoutUrl: string;
-    }
-  | {
-      state: "create";
-      claimId: string;
-      attempt: number;
-      userId: string;
-      packageId: string;
-      grantVersion: string;
-      credits: number;
-      stripePriceId: string;
-      stripeCustomerId: string;
-      successUrl: string;
-      cancelUrl: string;
-      checkoutMetadata: Record<string, string>;
-    };
-
-function assertUserId(userId: string): void {
-  if (!userId.trim() || userId.length > 255) {
-    throw new Error("Invalid user ID");
-  }
-}
-
-function assertRunId(runId: string): void {
-  if (!UUID_PATTERN.test(runId)) {
-    throw new Error("Invalid run ID");
-  }
-}
-
 function normalizeReference(reference: string): string {
   const normalized = reference.trim();
 
@@ -171,269 +122,6 @@ export async function hasPurchasedCredits(userId: string): Promise<boolean> {
     .limit(1);
 
   return Boolean(purchase);
-}
-
-export async function prepareIntroductoryCheckoutClaim({
-  userId,
-  packageId,
-  grantVersion,
-  credits,
-  stripePriceId,
-  stripeCustomerId,
-  successUrl,
-  cancelUrl,
-  checkoutMetadata,
-}: PrepareIntroductoryCheckoutClaimInput): Promise<PreparedIntroductoryCheckoutClaim> {
-  assertUserId(userId);
-  if (
-    !packageId.trim() ||
-    !grantVersion.trim() ||
-    !stripePriceId.trim() ||
-    !stripeCustomerId.trim() ||
-    !Number.isSafeInteger(credits) ||
-    credits < 1
-  ) {
-    throw new Error("Invalid introductory Checkout claim");
-  }
-
-  const db = getDb();
-  const query = sql`
-    WITH inserted_claim AS (
-      INSERT INTO introductory_checkout_claims (
-        user_id,
-        status,
-        grant_version,
-        package_id,
-        credits,
-        stripe_price_id,
-        stripe_customer_id,
-        success_url,
-        cancel_url,
-        checkout_metadata,
-        attempt,
-        created_at,
-        updated_at
-      )
-      SELECT
-        ${userId},
-        'creating',
-        ${grantVersion},
-        ${packageId},
-        ${credits},
-        ${stripePriceId},
-        ${stripeCustomerId},
-        ${successUrl},
-        ${cancelUrl},
-        ${JSON.stringify(checkoutMetadata)}::jsonb,
-        1,
-        now(),
-        now()
-      WHERE NOT EXISTS (
-        SELECT 1
-        FROM credit_ledger
-        WHERE user_id = ${userId}
-          AND type = 'purchase'::credit_ledger_type
-          AND stripe_checkout_session_id IS NOT NULL
-      )
-      ON CONFLICT (user_id) DO NOTHING
-      RETURNING *
-    ),
-    locked_claim AS MATERIALIZED (
-      SELECT claim.*
-      FROM introductory_checkout_claims AS claim
-      WHERE claim.user_id = ${userId}
-      FOR UPDATE
-    ),
-    rotated_claim AS (
-      UPDATE introductory_checkout_claims AS claim
-      SET
-        status = 'creating',
-        grant_version = ${grantVersion},
-        package_id = ${packageId},
-        credits = ${credits},
-        stripe_price_id = ${stripePriceId},
-        stripe_customer_id = ${stripeCustomerId},
-        success_url = ${successUrl},
-        cancel_url = ${cancelUrl},
-        checkout_metadata = ${JSON.stringify(checkoutMetadata)}::jsonb,
-        attempt = claim.attempt + 1,
-        stripe_checkout_session_id = NULL,
-        stripe_checkout_url = NULL,
-        stripe_session_expires_at = NULL,
-        updated_at = now()
-      FROM locked_claim
-      WHERE claim.id = locked_claim.id
-        AND locked_claim.status = 'retryable'
-      RETURNING claim.*
-    ),
-    effective_claim AS (
-      SELECT * FROM rotated_claim
-      UNION ALL
-      SELECT * FROM inserted_claim
-      UNION ALL
-      SELECT locked_claim.*
-      FROM locked_claim
-      WHERE NOT EXISTS (SELECT 1 FROM rotated_claim)
-        AND NOT EXISTS (SELECT 1 FROM inserted_claim)
-    )
-    SELECT
-      id,
-      user_id,
-      status,
-      grant_version,
-      package_id,
-      credits,
-      stripe_price_id,
-      stripe_customer_id,
-      success_url,
-      cancel_url,
-      checkout_metadata,
-      attempt,
-      stripe_checkout_url
-    FROM effective_claim
-    LIMIT 1
-  `;
-  const [, result] = await db.batch([
-    db.execute(sql`
-      SELECT pg_advisory_xact_lock(hashtextextended(${userId}::text, 0))
-    `),
-    db.execute<{
-      id: string;
-      user_id: string;
-      status:
-        | "creating"
-        | "open"
-        | "payment_pending"
-        | "retryable"
-        | "fulfilled";
-      grant_version: string;
-      package_id: string;
-      credits: number | string;
-      stripe_price_id: string | null;
-      stripe_customer_id: string | null;
-      success_url: string | null;
-      cancel_url: string | null;
-      checkout_metadata: Record<string, string>;
-      attempt: number | string;
-      stripe_checkout_url: string | null;
-    }>(query),
-  ]);
-  const claim = result.rows[0];
-
-  if (!claim) return { state: "unavailable" };
-  if (claim.status === "fulfilled") return { state: "fulfilled" };
-  if (claim.status === "payment_pending") return { state: "payment_pending" };
-  if (claim.status === "open" && claim.stripe_checkout_url) {
-    return {
-      state: "reuse",
-      claimId: claim.id,
-      credits: Number(claim.credits),
-      checkoutUrl: claim.stripe_checkout_url,
-    };
-  }
-  if (
-    !claim.stripe_price_id ||
-    !claim.stripe_customer_id ||
-    !claim.success_url ||
-    !claim.cancel_url
-  ) {
-    throw new Error("Introductory Checkout claim snapshot is incomplete");
-  }
-
-  return {
-    state: "create",
-    claimId: claim.id,
-    attempt: Number(claim.attempt),
-    userId: claim.user_id,
-    packageId: claim.package_id,
-    grantVersion: claim.grant_version,
-    credits: Number(claim.credits),
-    stripePriceId: claim.stripe_price_id,
-    stripeCustomerId: claim.stripe_customer_id,
-    successUrl: claim.success_url,
-    cancelUrl: claim.cancel_url,
-    checkoutMetadata: claim.checkout_metadata,
-  };
-}
-
-export async function persistIntroductoryCheckoutSession({
-  claimId,
-  userId,
-  attempt,
-  stripeCheckoutSessionId,
-  checkoutUrl,
-  expiresAt,
-}: {
-  claimId: string;
-  userId: string;
-  attempt: number;
-  stripeCheckoutSessionId: string;
-  checkoutUrl: string;
-  expiresAt: Date;
-}) {
-  assertRunId(claimId);
-  assertUserId(userId);
-  const result = await getDb().execute<{
-    stripe_checkout_url: string;
-  }>(sql`
-    UPDATE introductory_checkout_claims
-    SET
-      status = 'open',
-      stripe_checkout_session_id = ${stripeCheckoutSessionId},
-      stripe_checkout_url = ${checkoutUrl},
-      stripe_session_expires_at = ${expiresAt},
-      updated_at = now()
-    WHERE id = ${claimId}::uuid
-      AND user_id = ${userId}
-      AND attempt = ${attempt}
-      AND status IN ('creating', 'open')
-      AND (
-        stripe_checkout_session_id IS NULL
-        OR stripe_checkout_session_id = ${stripeCheckoutSessionId}
-      )
-    RETURNING stripe_checkout_url
-  `);
-  const persistedUrl = result.rows[0]?.stripe_checkout_url;
-
-  if (!persistedUrl) {
-    throw new Error("Introductory Checkout Session could not be persisted");
-  }
-
-  return persistedUrl;
-}
-
-export async function recordIntroductoryCheckoutSessionState({
-  claimId,
-  userId,
-  stripeCheckoutSessionId,
-  state,
-}: {
-  claimId: string;
-  userId: string;
-  stripeCheckoutSessionId: string;
-  state: "payment_pending" | "retryable";
-}) {
-  assertRunId(claimId);
-  assertUserId(userId);
-  await getDb().execute(sql`
-    UPDATE introductory_checkout_claims
-    SET
-      status = ${state},
-      stripe_checkout_session_id =
-        CASE WHEN ${state} = 'retryable' THEN NULL
-          ELSE stripe_checkout_session_id END,
-      stripe_checkout_url =
-        CASE WHEN ${state} = 'retryable' THEN NULL
-          ELSE stripe_checkout_url END,
-      stripe_session_expires_at =
-        CASE WHEN ${state} = 'retryable' THEN NULL
-          ELSE stripe_session_expires_at END,
-      updated_at = now()
-    WHERE id = ${claimId}::uuid
-      AND user_id = ${userId}
-      AND stripe_checkout_session_id = ${stripeCheckoutSessionId}
-      AND status <> 'fulfilled'
-  `);
 }
 
 /**
@@ -569,9 +257,7 @@ export async function consumeReservedCreditForRun({
         jsonb_build_object('state', 'consumed')
       FROM reservation
       WHERE EXISTS (SELECT 1 FROM reservation)
-        AND ${consumableCreditPurchaseSql(
-          sql`reservation.funding_purchase_id`,
-        )}
+        AND ${consumableCreditPurchaseSql(sql`reservation.funding_purchase_id`)}
         AND NOT EXISTS (SELECT 1 FROM release)
         AND NOT EXISTS (SELECT 1 FROM existing_action)
       ON CONFLICT DO NOTHING
@@ -756,7 +442,7 @@ export async function recordBillingEvent({
 
 /**
  * Persists a verified Stripe event, customer mapping, and positive ledger
- * entry in one Postgres statement. Event ID and Checkout Session constraints
+ * entry in one Postgres transaction. Event ID and Checkout Session constraints
  * make retries and Stripe's related completion events exactly-once grants.
  */
 export async function grantPurchasedCredits({
@@ -801,39 +487,22 @@ export async function grantPurchasedCredits({
     `stripe:checkout:${stripeCheckoutSessionId}`,
   );
   const paymentIntentId = normalizeReference(stripePaymentIntentId);
-  const result = await getDb().execute<{
-    granted: boolean;
-    status: string;
-  }>(sql`
-    WITH checkout_locks AS MATERIALIZED (
-      SELECT
-        pg_advisory_xact_lock(
-          hashtextextended(${stripeCheckoutSessionId}::text, 0)
-        ),
-        pg_advisory_xact_lock(hashtextextended(${userId}::text, 0))
+  const db = getDb();
+  const [, , , , result] = await db.batch([
+    db.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtextextended(${`payment:${paymentIntentId}`}::text, 0))`,
     ),
-    event_row AS (
-      INSERT INTO billing_events (
-        stripe_event_id,
-        event_type,
-        status,
-        livemode,
-        api_version,
-        received_at,
-        updated_at
-      )
-      SELECT
-        ${stripeEventId},
-        ${eventType},
-        'processing'::billing_event_status,
-        ${livemode},
-        ${apiVersion}::text,
-        now(),
-        now()
-      FROM checkout_locks
-      ON CONFLICT (stripe_event_id) DO UPDATE
-      SET updated_at = now()
-      RETURNING id, status
+    db.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtextextended(${stripeCheckoutSessionId}::text, 0))`,
+    ),
+    db.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtextextended(${userId}::text, 0))`,
+    ),
+    db.execute(sql`INSERT INTO billing_events (stripe_event_id, event_type, status, livemode, api_version)
+      VALUES (${stripeEventId}, ${eventType}, 'processing', ${livemode}, ${apiVersion}) ON CONFLICT (stripe_event_id) DO NOTHING`),
+    db.execute<{ granted: boolean; status: string }>(sql`
+    WITH event_row AS MATERIALIZED (
+      SELECT id, status FROM billing_events WHERE stripe_event_id = ${stripeEventId} FOR UPDATE
     ),
     eligible_event AS MATERIALIZED (
       SELECT id
@@ -913,28 +582,11 @@ export async function grantPurchasedCredits({
       FROM credit_ledger AS ledger
       CROSS JOIN eligible_event
       WHERE ledger.type = 'purchase'::credit_ledger_type
-        AND (
-          ledger.stripe_checkout_session_id = ${stripeCheckoutSessionId}
-          OR ledger.stripe_payment_intent_id = ${paymentIntentId}
-        )
+        AND ledger.stripe_checkout_session_id = ${stripeCheckoutSessionId}
+        AND ledger.stripe_payment_intent_id = ${paymentIntentId}
+        AND ledger.user_id = ${userId}
+        AND ledger.amount = ${credits}
       LIMIT 1
-    ),
-    customer_record AS (
-      INSERT INTO billing_customers (
-        user_id,
-        stripe_customer_id,
-        created_at,
-        updated_at
-      )
-      SELECT ${userId}, ${stripeCustomerId}::text, now(), now()
-      FROM eligible_event
-      CROSS JOIN claim_gate
-      WHERE ${stripeCustomerId}::text IS NOT NULL
-        AND claim_gate.allowed
-      ON CONFLICT (user_id) DO UPDATE
-      SET stripe_customer_id = excluded.stripe_customer_id,
-          updated_at = now()
-      RETURNING id
     ),
     grant_row AS (
       INSERT INTO credit_ledger (
@@ -956,9 +608,9 @@ export async function grantPurchasedCredits({
         ${paymentIntentId},
         ${reference},
         jsonb_build_object(
-          'stripe_event_id', ${stripeEventId},
-          'package_id', ${packageId},
-          'grant_version', ${grantVersion},
+          'stripe_event_id', ${stripeEventId}::text,
+          'package_id', ${packageId}::text,
+          'grant_version', ${grantVersion}::text,
           'introductory_claim_id', ${introductoryClaimId ?? null}::text
         ),
         ${expiresAt},
@@ -967,6 +619,24 @@ export async function grantPurchasedCredits({
       CROSS JOIN claim_gate
       WHERE claim_gate.allowed
       ON CONFLICT DO NOTHING
+      RETURNING id
+    ),
+    customer_record AS (
+      INSERT INTO billing_customers (
+        user_id,
+        stripe_customer_id,
+        created_at,
+        updated_at
+      )
+      SELECT ${userId}, ${stripeCustomerId}::text, now(), now()
+      FROM eligible_event
+      CROSS JOIN claim_gate
+      WHERE ${stripeCustomerId}::text IS NOT NULL
+        AND claim_gate.allowed
+        AND EXISTS (SELECT 1 FROM grant_row)
+      ON CONFLICT (user_id) DO UPDATE
+      SET stripe_customer_id = excluded.stripe_customer_id,
+          updated_at = now()
       RETURNING id
     ),
     fulfilled_claim AS (
@@ -983,6 +653,7 @@ export async function grantPurchasedCredits({
       WHERE ${introductory}
         AND claim.id = resolved_claim.id
         AND EXISTS (SELECT 1 FROM provided_claim)
+        AND (SELECT allowed FROM claim_gate)
         AND (
           EXISTS (SELECT 1 FROM grant_row)
           OR EXISTS (SELECT 1 FROM existing_purchase)
@@ -1001,12 +672,14 @@ export async function grantPurchasedCredits({
             ELSE 'failed'::billing_event_status
           END,
           failure_code = CASE
-            WHEN claim_gate.allowed THEN NULL
-            ELSE 'introductory_claim_already_fulfilled'
+            WHEN NOT claim_gate.allowed THEN 'introductory_claim_already_fulfilled'
+            WHEN NOT EXISTS (SELECT 1 FROM grant_row) AND NOT EXISTS (SELECT 1 FROM existing_purchase)
+              THEN 'purchase_reference_conflict'
           END,
           failure_message = CASE
-            WHEN claim_gate.allowed THEN NULL
-            ELSE 'A different Checkout Session already fulfilled the introductory claim'
+            WHEN NOT claim_gate.allowed THEN 'Missing or already fulfilled introductory claim'
+            WHEN NOT EXISTS (SELECT 1 FROM grant_row) AND NOT EXISTS (SELECT 1 FROM existing_purchase)
+              THEN 'Payment references do not match the existing purchase'
           END,
           processed_at = CASE
             WHEN claim_gate.allowed
@@ -1030,11 +703,12 @@ export async function grantPurchasedCredits({
       ) AS status,
       (SELECT count(*) FROM customer_record) AS customer_records,
       (SELECT count(*) FROM fulfilled_claim) AS fulfilled_claims
-  `);
+  `),
+  ]);
 
   return {
     granted: Boolean(result.rows[0]?.granted),
-    status: result.rows[0]?.status ?? "processed",
+    status: result.rows[0]?.status ?? "failed",
   };
 }
 
@@ -1081,16 +755,7 @@ export async function reversePurchasedCredits({
 
   const query = sql`
     WITH event_row AS MATERIALIZED (
-      INSERT INTO billing_events (
-        stripe_event_id, event_type, status, livemode, api_version,
-        received_at, updated_at
-      )
-      VALUES (
-        ${stripeEventId}, ${eventType}, 'processing'::billing_event_status,
-        ${livemode}, ${apiVersion}::text, now(), now()
-      )
-      ON CONFLICT (stripe_event_id) DO UPDATE SET updated_at = now()
-      RETURNING id, status
+      SELECT id, status FROM billing_events WHERE stripe_event_id = ${stripeEventId} FOR UPDATE
     ),
     eligible_event AS MATERIALIZED (
       SELECT id FROM event_row
@@ -1119,9 +784,9 @@ export async function reversePurchasedCredits({
         purchase.id,
         ${externalReference},
         jsonb_build_object(
-          'stripe_event_id', ${stripeEventId},
-          'stripe_payment_intent_id', ${paymentIntentId},
-          'reason', ${reason}
+          'stripe_event_id', ${stripeEventId}::text,
+          'stripe_payment_intent_id', ${paymentIntentId}::text,
+          'reason', ${reason}::text
         ),
         now()
       FROM purchase
@@ -1162,17 +827,22 @@ export async function reversePurchasedCredits({
       coalesce((SELECT reversed_credits FROM reversal LIMIT 1), 0)::integer
         AS reversed_credits
   `;
-  const [, , result] = await db.batch([
+  const [, , , , result] = await db.batch([
+    db.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtextextended(${`payment:${paymentIntentId}`}::text, 0))`,
+    ),
     db.execute(sql`
       SELECT pg_advisory_xact_lock(hashtextextended(${stripeEventId}::text, 0))
     `),
     db.execute(sql`
-      SELECT pg_advisory_xact_lock(hashtextextended(${purchaseOwner.userId}::text, 0))
+      SELECT pg_advisory_xact_lock(hashtextextended(user_id::text, 0)) FROM credit_ledger WHERE stripe_payment_intent_id = ${paymentIntentId}
     `),
+    db.execute(sql`INSERT INTO billing_events (stripe_event_id, event_type, status, livemode, api_version)
+      VALUES (${stripeEventId}, ${eventType}, 'processing', ${livemode}, ${apiVersion}) ON CONFLICT (stripe_event_id) DO NOTHING`),
     db.execute<{
-    status: BillingEventStatus;
-    reversed_credits: number | string;
-  }>(query),
+      status: BillingEventStatus;
+      reversed_credits: number | string;
+    }>(query),
   ]);
 
   const row = result.rows[0];
@@ -1224,16 +894,7 @@ export async function restoreDisputedCredits({
 
   const query = sql`
     WITH event_row AS MATERIALIZED (
-      INSERT INTO billing_events (
-        stripe_event_id, event_type, status, livemode, api_version,
-        received_at, updated_at
-      )
-      VALUES (
-        ${stripeEventId}, ${eventType}, 'processing'::billing_event_status,
-        ${livemode}, ${apiVersion}::text, now(), now()
-      )
-      ON CONFLICT (stripe_event_id) DO UPDATE SET updated_at = now()
-      RETURNING id, status
+      SELECT id, status FROM billing_events WHERE stripe_event_id = ${stripeEventId} FOR UPDATE
     ),
     eligible_event AS MATERIALIZED (
       SELECT id FROM event_row
@@ -1253,6 +914,8 @@ export async function restoreDisputedCredits({
       INNER JOIN credit_ledger AS purchase
         ON purchase.stripe_payment_intent_id = ${paymentIntentId}
        AND purchase.type = 'purchase'::credit_ledger_type
+       AND ledger.funding_purchase_id = purchase.id
+       AND ledger.user_id = purchase.user_id
       CROSS JOIN eligible_event
       WHERE ledger.external_reference = ${withdrawalReference}
         AND ledger.type = 'adjustment'::credit_ledger_type
@@ -1266,17 +929,22 @@ export async function restoreDisputedCredits({
       SELECT
         withdrawal.user_id,
         CASE
-          WHEN withdrawal.expires_at > now() THEN withdrawal.reversed_credits
+          WHEN withdrawal.expires_at > now() AND NOT EXISTS (
+            SELECT 1 FROM credit_ledger AS refund
+            WHERE refund.funding_purchase_id = withdrawal.purchase_id
+              AND refund.type = 'adjustment'::credit_ledger_type
+              AND refund.metadata->>'reason' = 'refund'
+          ) THEN withdrawal.reversed_credits
           ELSE 0
         END,
         'adjustment'::credit_ledger_type,
         withdrawal.purchase_id,
         ${restorationReference},
         jsonb_build_object(
-          'stripe_event_id', ${stripeEventId},
-          'stripe_payment_intent_id', ${paymentIntentId},
-          'stripe_dispute_id', ${disputeId},
-          'withdrawal_reference', ${withdrawalReference},
+          'stripe_event_id', ${stripeEventId}::text,
+          'stripe_payment_intent_id', ${paymentIntentId}::text,
+          'stripe_dispute_id', ${disputeId}::text,
+          'withdrawal_reference', ${withdrawalReference}::text,
           'reason', 'dispute_reinstated'
         ),
         now()
@@ -1317,13 +985,18 @@ export async function restoreDisputedCredits({
       coalesce((SELECT restored_credits FROM restoration LIMIT 1), 0)::integer
         AS restored_credits
   `;
-  const [, , result] = await db.batch([
+  const [, , , , result] = await db.batch([
+    db.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtextextended(${`payment:${paymentIntentId}`}::text, 0))`,
+    ),
     db.execute(sql`
       SELECT pg_advisory_xact_lock(hashtextextended(${stripeEventId}::text, 0))
     `),
     db.execute(sql`
-      SELECT pg_advisory_xact_lock(hashtextextended(${purchaseOwner.userId}::text, 0))
+      SELECT pg_advisory_xact_lock(hashtextextended(user_id::text, 0)) FROM credit_ledger WHERE stripe_payment_intent_id = ${paymentIntentId}
     `),
+    db.execute(sql`INSERT INTO billing_events (stripe_event_id, event_type, status, livemode, api_version)
+      VALUES (${stripeEventId}, ${eventType}, 'processing', ${livemode}, ${apiVersion}) ON CONFLICT (stripe_event_id) DO NOTHING`),
     db.execute<{
       status: BillingEventStatus;
       restored_credits: number | string;

@@ -11,13 +11,19 @@ import {
 } from "@/components/ui/card";
 import type { RunSummary } from "@/lib/runs";
 
-export function RunHistory({ runs }: { runs: RunSummary[] }) {
+export function RunHistory({
+  runs, filtered = false, retentionDays,
+}: {
+  runs: RunSummary[];
+  filtered?: boolean;
+  retentionDays: number;
+}) {
   return (
     <Card>
       <CardHeader className="border-b border-line pb-5">
         <CardTitle>Run history</CardTitle>
         <CardDescription>
-          Private benchmarks are retained for the configured retention window.
+          Raw answers expire after {retentionDays} days. Summaries you choose to keep remain until you delete the benchmark.
         </CardDescription>
       </CardHeader>
       <CardContent className="p-0">
@@ -44,6 +50,7 @@ export function RunHistory({ runs }: { runs: RunSummary[] }) {
                         year: "numeric",
                       }).format(run.createdAt)}
                     </p>
+                    <p className="mt-1 text-xs text-muted">{run.evidenceExpiredAt ? "Raw evidence expired · summary retained" : `Evidence expires ${new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(run.retentionExpiresAt)}`}</p>
                   </div>
                   <ArrowUpRight className="size-4 shrink-0 text-muted transition-[color,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
                 </Link>
@@ -52,9 +59,9 @@ export function RunHistory({ runs }: { runs: RunSummary[] }) {
           </ul>
         ) : (
           <div className="px-6 py-12 text-center">
-            <p className="text-sm text-muted">No benchmarks yet.</p>
+            <p className="text-sm text-muted">{filtered ? "No matching benchmarks." : "No benchmarks yet."}</p>
             <p className="mt-1 text-xs text-muted">
-              Purchase a credit, then define the first subject above.
+              {filtered ? "Try another brand or domain, or clear your search." : "Use the form above to start your first benchmark."}
             </p>
           </div>
         )}

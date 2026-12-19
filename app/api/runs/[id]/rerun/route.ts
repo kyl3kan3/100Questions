@@ -72,6 +72,8 @@ export async function POST(request: Request, context: RouteContext) {
       locale: baseline.locale,
       questionCount: baseline.questionCountPlanned,
       confirmedBudget: true,
+      retainSummary: baseline.retainSummary,
+      reviewQuestions: false,
     },
     {
       unlimitedAccess: hasUnlimitedAccess(user.id),

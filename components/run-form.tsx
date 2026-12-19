@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, LoaderCircle, ShieldCheck, Sparkles } from "luci
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { ProfilePicker } from "@/components/profile-picker";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -17,6 +18,7 @@ type RunFormProps = {
   unlimitedAccess?: boolean;
   providerCount: number;
   questionCount: number;
+  retentionDays: number;
 };
 
 export function RunForm({
@@ -25,15 +27,19 @@ export function RunForm({
   unlimitedAccess = false,
   providerCount,
   questionCount,
+  retentionDays,
 }: RunFormProps) {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2>(1);
   const [pending, setPending] = useState(false);
+  const [retainSummary, setRetainSummary] = useState(false);
+  const [reviewQuestions, setReviewQuestions] = useState(true);
   const [suggesting, setSuggesting] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [suggestionMessage, setSuggestionMessage] = useState<string | null>(null);
   const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID());
-  const [values, setValues] = useState({
+  const emptyBrief = {
     subjectName: "",
     canonicalDomain: initialDomain,
     description: "",
@@ -41,7 +47,8 @@ export function RunForm({
     competitors: "",
     market: "United States",
     locale: "en-US",
-  });
+  };
+  const [values, setValues] = useState(emptyBrief);
   const providerCalls = questionCount * providerCount;
 
   function update(field: keyof typeof values, value: string) {
@@ -106,8 +113,38 @@ export function RunForm({
     }
   }
 
+  async function saveProfile() {
+    setError(null);
+    setSavingProfile(true);
+    try {
+      const response = await fetch("/api/profiles", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...values,
+          aliases: parseList(values.aliases),
+          competitors: parseList(values.competitors),
+          questionCount,
+          confirmedBudget: true,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      setSuggestionMessage("Brand profile saved. Select it from the first step on your next benchmark.");
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Profile could not be saved.");
+    } finally {
+      setSavingProfile(false);
+    }
+  }
+
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (step === 1) {
+      if (!suggesting) await continueToDetails();
+      return;
+    }
+    if (pending || savingProfile) return;
     setPending(true);
     setError(null);
 
@@ -124,6 +161,8 @@ export function RunForm({
           competitors: parseList(values.competitors),
           questionCount,
           confirmedBudget: true,
+          retainSummary,
+          reviewQuestions,
         }),
       });
       const data = (await response.json()) as { error?: string; run?: { id: string } };
@@ -158,18 +197,35 @@ export function RunForm({
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
+          {step === 1 && (
+            <ProfilePicker
+              disabled={suggesting}
+              onSelect={(brief) => {
+                setError(null);
+                setValues(brief ? {
+                  subjectName: brief.subjectName,
+                  canonicalDomain: brief.canonicalDomain,
+                  description: brief.description,
+                  aliases: brief.aliases.join("\n"),
+                  competitors: brief.competitors.join("\n"),
+                  market: brief.market,
+                  locale: brief.locale,
+                } : emptyBrief);
+              }}
+            />
+          )}
           {step === 1 ? (
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Brand or product name" htmlFor="subjectName">
                 <Input id="subjectName" value={values.subjectName} onChange={(event) => update("subjectName", event.target.value)} placeholder="Northstar Analytics" required minLength={2} maxLength={120} autoComplete="organization" />
               </Field>
-              <Field label="Canonical domain" htmlFor="canonicalDomain">
+              <Field label="Website" htmlFor="canonicalDomain">
                 <Input id="canonicalDomain" value={values.canonicalDomain} onChange={(event) => update("canonicalDomain", event.target.value)} placeholder="northstar.example" required maxLength={253} autoComplete="url" />
               </Field>
             </div>
           ) : (
             <>
-              {suggestionMessage ? <p className="rounded-xl bg-tint px-4 py-3 text-xs leading-5 text-accent inset-ring inset-ring-accent/15">{suggestionMessage}</p> : null}
+              {suggestionMessage ? <p role="status" className="rounded-xl bg-tint px-4 py-3 text-xs leading-5 text-accent inset-ring inset-ring-accent/15">{suggestionMessage}</p> : null}
               <Field label="Category and use-case description" htmlFor="description">
                 <Textarea id="description" value={values.description} onChange={(event) => update("description", event.target.value)} placeholder="A product analytics platform for B2B SaaS teams that need privacy-friendly funnels, retention cohorts, and warehouse-native reporting." required minLength={20} maxLength={2000} rows={5} />
                 <p className="mt-2 text-xs leading-5 text-muted">This becomes the neutral brief used to generate discovery questions.</p>
@@ -186,9 +242,22 @@ export function RunForm({
                 <Field label="Market" htmlFor="market">
                   <Input id="market" value={values.market} onChange={(event) => update("market", event.target.value)} required maxLength={120} />
                 </Field>
-                <Field label="Locale" htmlFor="locale">
+                <Field label="Language / region" htmlFor="locale">
                   <Input id="locale" value={values.locale} onChange={(event) => update("locale", event.target.value)} required maxLength={32} />
                 </Field>
+              </div>
+              <div className="space-y-4 text-sm leading-6 text-slate-700">
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input className="mt-1 size-4 shrink-0 accent-accent" type="checkbox" checked={reviewQuestions} onChange={event => setReviewQuestions(event.target.checked)} />
+                  Review questions before sending them to providers. You’ll have 30 minutes to approve the set.
+                </label>
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input className="mt-1 size-4 shrink-0 accent-accent" type="checkbox" checked={retainSummary} onChange={event => setRetainSummary(event.target.checked)} />
+                  Keep my brief, questions, summary scores and action plan for later comparisons until I delete the benchmark. Raw answers expire after {retentionDays} days.
+                </label>
+                <Button type="button" variant="outline" disabled={savingProfile || pending} onClick={() => void saveProfile()}>
+                  {savingProfile ? "Saving profile…" : "Save reusable brand / client profile"}
+                </Button>
               </div>
               <div className="rounded-2xl bg-background p-4 inset-ring inset-ring-line">
                 <div className="flex items-start justify-between gap-4">
@@ -207,13 +276,13 @@ export function RunForm({
         <CardFooter className="flex-col items-stretch justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
           <p className="flex items-center gap-2 text-xs text-muted"><ShieldCheck className="size-4" /> Private by default. No ungrounded fallback enters the score.</p>
           <div className="flex gap-2">
-            {step === 2 ? <Button type="button" variant="outline" onClick={() => setStep(1)}><ArrowLeft /> Back</Button> : null}
+            {step === 2 ? <Button type="button" variant="outline" disabled={pending || savingProfile} onClick={() => setStep(1)}><ArrowLeft /> Back</Button> : null}
             {step === 1 ? (
               <Button type="button" onClick={() => void continueToDetails()} disabled={suggesting} className="sm:min-w-40">
                 {suggesting ? <LoaderCircle className="animate-spin" /> : <Sparkles />}{suggesting ? "Finding details…" : "Suggest details"}
               </Button>
             ) : (
-              <Button type="submit" disabled={pending || (!unlimitedAccess && creditBalance < 1)} className="sm:min-w-40">
+              <Button type="submit" disabled={pending || savingProfile || (!unlimitedAccess && creditBalance < 1)} className="sm:min-w-40">
                 {pending ? <LoaderCircle className="animate-spin" /> : <ArrowRight />}{pending ? "Queuing…" : "Run benchmark"}
               </Button>
             )}

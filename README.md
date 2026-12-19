@@ -52,11 +52,8 @@ Production deployments apply pending migrations automatically. Vercel runs the
   safely ignores columns and tables added moments before it is promoted.
 - **Production builds without `DATABASE_URL`** fail deliberately rather than
   skipping silently, because a silent skip is what lets drift reappear.
-- **Preview and development builds never migrate.** A preview branch can carry
-  unmerged migrations, and every Vercel environment points at the same database,
-  so migrating there would apply unreviewed schema changes to production. They
-  still log whether `DATABASE_URL` is readable at build time, which surfaces
-  broken environment wiring before a production deploy depends on it.
+- **Preview builds require isolated resources.** They read only `PREVIEW_DATABASE_URL`, `PREVIEW_NEON_AUTH_BASE_URL`, and `PREVIEW_NEON_AUTH_COOKIE_SECRET`, and refuse missing or identical production values. Migrations run against the preview database. Use a separate Neon branch and Auth endpoint; use Stripe test keys and test prices in `PREVIEW_STRIPE_*`. Preview email is disabled unless separate `PREVIEW_RESEND_API_KEY` and `PREVIEW_RUN_NOTIFICATION_FROM_EMAIL` are configured. Production values are never used as fallbacks.
+- **Local development builds never migrate.** Apply migrations explicitly to your development database.
 
 `DATABASE_URL` must therefore be present in the Vercel project's **production**
 environment variables and exposed to the build step.
@@ -142,3 +139,19 @@ are documented in `AEO_GEO_IMPLEMENTATION.md`.
 - Set a random `CRON_SECRET` for dispatch reconciliation.
 - Verify a four-provider, one-question grounded canary before expanding batch size.
 - Inspect Vercel logs for failures without logging prompts, answers, cookies, or secrets.
+
+
+## Customer workspace and release checks
+
+- Guest Checkout retries use a persisted request snapshot and stable Stripe key. Signed payment webhooks record unclaimed purchases; `/billing/recover` requires the verified payment email, so recovery works across devices. Refunds and claims serialize on a payment lock. A second introductory purchase on an already-paid account is retained for support reconciliation instead of silently granting another discount.
+- Password reset and email verification use Neon Auth. Enable and test delivery and redirect origins in the separate production/preview Auth configurations before release.
+- New benchmarks can pause for approval of the fixed 25-question set (30-minute review window). Cancellation before provider execution releases the credit. Editing frozen questions is deliberately unavailable because it would invalidate like-for-like comparisons.
+- Retaining summaries is opt-in. At evidence expiry, the scheduled reconciler removes raw results and source URLs, keeping the brief, questions, aggregate metrics and action plan for opted-in runs. Other expired runs are deleted. Users can delete retained runs. Expiry reminders use the existing Resend sender. Workflow-provider execution logs have their own retention settings and must be configured separately.
+- Saved profiles can be reused or deleted. Run history has search, 20-item pages and independent totals. Each action has owner, status, notes and implementation date; reruns retain their baseline link.
+- PDF branding and a client note are optional. Private summary links expire within seven days, contain no raw answers or private implementation notes, and can be revoked. Anyone holding a link can read it; do not treat it as recipient authentication.
+- `/ops` denies access unless the authenticated user ID is listed in `OPERATIONS_USER_IDS`. It shows outstanding purchases/reconciliation, retained run outcomes, provider coverage and cost provenance without exposing purchase emails or answer text.
+- The free checker has a shared ten-minute cache, a per-client quota, and eight concurrent scan leases. Vercel's trusted forwarding header supplies the client identity; local/non-Vercel instances share a conservative fallback quota.
+
+`npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` run without paid provider requests. `npm run test:integration` starts an isolated loopback PostgreSQL instance and applies every migration; alternatively supply `TEST_DATABASE_URL` pointing to a **fresh loopback database named `100q_test_*`**. It never reads `.env.local`. Database fixtures are disposable; local embedded files remain under ignored `.codex/postgres-tests` for inspection. `npm run test:e2e` uses a built server on port 3100. The PR workflow runs these checks with a PostgreSQL service and Chromium. Configure the repository's branch rules to require `Project checks / verify` before merging.
+
+Before production promotion, apply the new migration through `vercel-build`, configure the operator allowlist and isolated preview credentials, and verify a Stripe **test-mode** payment plus actual Auth email delivery. No production payment or paid AI benchmark is needed for the automated suite.

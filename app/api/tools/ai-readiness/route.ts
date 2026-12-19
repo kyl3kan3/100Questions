@@ -1,3 +1,5 @@
+import { cachedReadiness, acquireReadinessLease, finishReadiness } from "@/lib/readiness-service";
+import { requestClientKey, takeRequestBudget } from "@/lib/request-budget";
 import { parse as parseDomain } from "tldts";
 
 import { analyzeAiReadiness } from "@/lib/ai-readiness";
@@ -51,6 +53,10 @@ export async function POST(request: Request) {
     );
   }
 
+  if (!await takeRequestBudget(`readiness:${requestClientKey(request.headers)}`, 20, 3600)) return jsonError("Check limit reached. Try again in an hour.", 429, "rate_limited");
+  const cached = await cachedReadiness(hostname);
+  if (cached) return Response.json(cached, { headers: { "cache-control": "private, no-store" } });
+  if (!await acquireReadinessLease(hostname)) return jsonError("A check is already running or all check slots are busy. Try again shortly.", 429, "check_busy");
   try {
     const homepage = await fetchPublicResource(
       new URL(`https://${hostname}/`),
@@ -101,12 +107,14 @@ export async function POST(request: Request) {
       llmsText: llms?.text ?? null,
     });
 
+    await finishReadiness(hostname, result);
     return Response.json(result, {
       headers: {
         "cache-control": "private, no-store",
       },
     });
   } catch (error) {
+    await finishReadiness(hostname);
     console.warn("[ai-readiness] Public site check failed.", {
       hostname,
       message: error instanceof Error ? error.message : "Unknown check failure",

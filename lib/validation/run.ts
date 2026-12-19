@@ -36,6 +36,8 @@ export const createRunSchema = z.object({
   market: trimmed(2, 120),
   locale: trimmed(2, 32).default("en-US"),
   questionCount: z.coerce.number().int().min(25).max(25).default(25),
+  retainSummary: z.boolean().optional(),
+  reviewQuestions: z.boolean().optional(),
   confirmedBudget: z.literal(true, {
     error: "Confirm the displayed budget ceiling before starting.",
   }),

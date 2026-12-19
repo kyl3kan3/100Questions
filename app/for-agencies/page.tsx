@@ -1,3 +1,4 @@
+import { PrivateLink } from "@/components/private-link";
 import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -223,9 +224,9 @@ export default function ForAgenciesPage() {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg">
-                <Link href="/auth/sign-up">
+                <PrivateLink href="/auth/sign-up">
                   Run a client benchmark <ArrowRight />
-                </Link>
+                </PrivateLink>
               </Button>
               <Button asChild size="lg" variant="outline">
                 <Link href="/sample-report">See the deliverable first</Link>
@@ -483,9 +484,9 @@ export default function ForAgenciesPage() {
                 </h2>
               </div>
               <Button asChild size="lg">
-                <Link href="/auth/sign-up">
+                <PrivateLink href="/auth/sign-up">
                   Start a benchmark <ArrowRight />
-                </Link>
+                </PrivateLink>
               </Button>
             </div>
           </section>

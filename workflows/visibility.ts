@@ -54,11 +54,23 @@ import {
   type FrozenModels,
 } from "@/lib/db/schema";
 import { sendRunNotificationEmail } from "@/lib/email/send-run-notification";
+import { questionReviewWindowOpen } from "@/lib/run-workspace";
+import {
+  calculateCompletedJobCost,
+  calculateAnalysisFailureAttempts,
+  estimatedUnpersistedFailureCost,
+} from "@/lib/workflow-accounting";
 import {
   ACTION_PLAN_FINALIZATION_RETRY_CODE,
   isActionPlanFinalizationRetry,
 } from "@/lib/workflow-finalization";
 import { workflowErrorMessage } from "@/lib/workflow-errors";
+
+export {
+  calculateCompletedJobCost,
+  calculateAnalysisFailureAttempts,
+  estimatedUnpersistedFailureCost,
+};
 
 type TerminalRunStatus = "complete" | "partial" | "failed" | "cancelled";
 
@@ -85,6 +97,7 @@ interface WorkflowRunContext {
   discoveryCount: number;
   diagnosticCount: number;
   questionCount: number;
+  reviewQuestions: boolean;
   frozenModels: FrozenModelSet;
   questionPromptVersion: string;
   providerPromptVersion: string;
@@ -185,21 +198,43 @@ export async function runVisibilityWorkflow(
 
     const context = claim.context;
     notificationRunId = context.id;
-    await syncDailyUsageStep(context.userId, context.usageDate);
     let jobs: ProviderJobWork[] = [];
 
     if (!claim.resumeActionPlanFinalization) {
       try {
+        await syncDailyUsageStep(context.userId, context.usageDate);
         let generated = await generateQuestionsStep(context);
         generated = await reconcileQuestionGenerationCostStep(context, generated);
         await persistQuestionAccountingStep(context, generated);
         await persistQuestionsStep(context, generated);
+        while (context.reviewQuestions) {
+          const review = await questionReviewStep(context.id);
+          if (review === "approved") break;
+          if (review === "stopped") {
+            await syncDailyUsageStep(context.userId, context.usageDate);
+            return await readTerminalResultStep(context.id, "cancelled");
+          }
+          if (review === "expired") {
+            await failRunStep(
+              context.id,
+              "QUESTION_REVIEW_EXPIRED",
+              "The 30-minute question review window expired. Start a new benchmark when ready.",
+            );
+            await releaseCreditStep(context, "question_review_expired");
+            await syncDailyUsageStep(context.userId, context.usageDate);
+            return await readTerminalResultStep(context.id, "failed");
+          }
+          await sleep("30s");
+        }
         await ensureProviderJobsStep(context.id);
         jobs = await loadOutstandingJobsStep(context.id);
       } catch (error) {
         const message = workflowErrorMessage(error);
-        await failRunStep(context.id, "QUESTION_PHASE_FAILED", message);
-        await releaseCreditStep(context, "question_phase_failed");
+        try {
+          await failRunStep(context.id, "QUESTION_PHASE_FAILED", message);
+        } finally {
+          await releaseCreditStep(context, "question_phase_failed");
+        }
         await syncDailyUsageStep(context.userId, context.usageDate);
         throw error;
       }
@@ -208,7 +243,8 @@ export async function runVisibilityWorkflow(
     console.log(
       `[visibility] JOBS runId=${runId} outstanding=${jobs.length}`,
     );
-    let creditConsumed = false;
+    // A resumed finalization has already completed provider work.
+    let creditConsumed = Boolean(claim.resumeActionPlanFinalization);
     let actionPlanRepairPending = false;
 
     try {
@@ -425,11 +461,19 @@ export async function runVisibilityWorkflow(
       return finalized;
     } catch (error) {
       if (!actionPlanRepairPending) {
-        await failRunStep(
-          context.id,
-          "WORKFLOW_EXECUTION_FAILED",
-          workflowErrorMessage(error),
-        );
+        try {
+          await failRunStep(
+            context.id,
+            "WORKFLOW_EXECUTION_FAILED",
+            workflowErrorMessage(error),
+          );
+        } finally {
+          // A failed consume step can leave a reservation behind. The ledger
+          // refuses to release a credit if its consumption actually committed.
+          if (!creditConsumed) {
+            await releaseCreditStep(context, "workflow_failed_before_provider_work");
+          }
+        }
       }
       await syncDailyUsageStep(context.userId, context.usageDate);
       throw error;
@@ -554,6 +598,7 @@ async function claimRunStep(runId: string): Promise<ClaimResult> {
     discoveryCount: run.discoveryCountPlanned,
     diagnosticCount: run.diagnosticCountPlanned,
     questionCount: run.questionCountPlanned,
+    reviewQuestions: run.reviewQuestions,
     frozenModels: normalizeFrozenModels(run.frozenModels),
     questionPromptVersion: run.questionPromptVersion,
     providerPromptVersion: run.providerPromptVersion,
@@ -809,7 +854,7 @@ async function persistQuestionsStep(
     .update(runs)
     .set({
       questionsGenerated: stored.length,
-      status: "querying",
+      status: sql`CASE WHEN review_questions AND questions_approved_at IS NULL THEN 'generating'::run_status ELSE 'querying'::run_status END`,
       updatedAt: new Date(),
     })
     .where(
@@ -829,13 +874,24 @@ async function ensureProviderJobsStep(runId: string): Promise<number> {
   console.log(`[ensureProviderJobs] START runId=${runId}`);
   const db = getDb();
   const [run] = await db
-    .select({ frozenModels: runs.frozenModels })
+    .select({
+      frozenModels: runs.frozenModels,
+      status: runs.status,
+      reviewQuestions: runs.reviewQuestions,
+      questionsApprovedAt: runs.questionsApprovedAt,
+    })
     .from(runs)
     .where(eq(runs.id, runId))
     .limit(1);
 
   if (!run) throw new FatalError("RUN_NOT_FOUND: Benchmark run does not exist.");
 
+  if (
+    !["generating", "querying"].includes(run.status) ||
+    (run.reviewQuestions && !run.questionsApprovedAt)
+  ) {
+    throw new FatalError("RUN_NOT_READY: Benchmark is cancelled or awaiting question approval.");
+  }
   const frozenModels = normalizeFrozenModels(run.frozenModels);
   const providers = providersForFrozenModels(run.frozenModels);
   const storedQuestions = await db
@@ -863,8 +919,8 @@ async function ensureProviderJobsStep(runId: string): Promise<number> {
     .where(eq(providerJobs.runId, runId));
   await db
     .update(runs)
-    .set({ providerCallsPlanned: storedJobs.length, updatedAt: new Date() })
-    .where(eq(runs.id, runId));
+    .set({ providerCallsPlanned: storedJobs.length, status: "querying", updatedAt: new Date() })
+    .where(and(eq(runs.id, runId), inArray(runs.status, ["generating", "querying"])));
 
   console.log(
     `[ensureProviderJobs] DONE runId=${runId} count=${storedJobs.length}`,
@@ -2305,89 +2361,6 @@ function accountAnswerCost(
   };
 }
 
-export function calculateCompletedJobCost(
-  context: Pick<WorkflowRunContext, "estimatedMicrosPerProviderCall">,
-  answer: Pick<
-    DurableProviderAnswer,
-    "attempts" | "costMicros" | "costProvenance"
-  >,
-  analysis: Pick<
-    DurableAnswerAnalysis,
-    "analysisAttempts" | "costMicros" | "costProvenance"
-  >,
-  analysisCalledModel: boolean,
-): { costMicros: number; costProvenance: CostProvenance } {
-  const answerUsedEstimate = answer.costProvenance === "unavailable";
-  const analysisUsedEstimate =
-    analysisCalledModel && analysis.costProvenance === "unavailable";
-  const answerCost = answerUsedEstimate
-    ? context.estimatedMicrosPerProviderCall
-    : answer.costMicros;
-  const analysisCost = !analysisCalledModel
-    ? 0
-    : analysisUsedEstimate
-      ? context.estimatedMicrosPerProviderCall
-      : analysis.costMicros;
-  const retryEstimate =
-    (Math.max(0, answer.attempts - 1) +
-      (analysisCalledModel
-        ? Math.max(0, analysis.analysisAttempts - 1)
-        : 0)) *
-    context.estimatedMicrosPerProviderCall;
-  const usedEstimate =
-    answerUsedEstimate || analysisUsedEstimate || retryEstimate > 0;
-  const reportedCost =
-    (answerUsedEstimate ? 0 : answer.costMicros) +
-    (analysisCalledModel && !analysisUsedEstimate ? analysis.costMicros : 0);
-  const reportedProvenance = analysisCalledModel
-    ? combineCostProvenance(
-        answer.costProvenance,
-        analysis.costProvenance,
-      )
-    : answer.costProvenance;
-
-  return {
-    costMicros: answerCost + analysisCost + retryEstimate,
-    costProvenance: usedEstimate
-      ? reportedCost > 0
-        ? "mixed"
-        : "estimated"
-      : reportedProvenance,
-  };
-}
-
-export function calculateAnalysisFailureAttempts(
-  combinedAttempts: number,
-  checkpointedQueryAttempts: number,
-): number {
-  return Math.max(1, combinedAttempts - checkpointedQueryAttempts);
-}
-
-export function estimatedUnpersistedFailureCost(
-  attempts: number,
-  errorCode: string | null,
-  hasAnswerCheckpoint: boolean,
-  hasAccountedAnalysisFailure: boolean,
-  estimatedCallMicros: number,
-): number {
-  if (
-    attempts <= 0 ||
-    errorCode === "RUN_BUDGET_REACHED" ||
-    estimatedCallMicros <= 0
-  ) {
-    return 0;
-  }
-
-  if (hasAccountedAnalysisFailure) return 0;
-
-  // A persisted answer already includes its successful query and every query
-  // retry. If the analysis failure checkpoint itself did not persist, charge
-  // one conservative analysis attempt instead of charging the queries again.
-  return hasAnswerCheckpoint
-    ? estimatedCallMicros
-    : attempts * estimatedCallMicros;
-}
-
 function estimatedMicrosPerCall(run: {
   estimatedCostMicros: number;
   providerCallsPlanned: number;
@@ -2466,3 +2439,21 @@ function providerStepError(
     retryAfter: Math.max(failure.retryAfterMs ?? 0, exponentialBackoffMs),
   });
 }
+
+async function questionReviewStep(
+  runId: string,
+): Promise<"approved" | "waiting" | "expired" | "stopped"> {
+  "use step";
+  const [run] = await getDb()
+    .select({
+      approved: runs.questionsApprovedAt,
+      status: runs.status,
+      windowOpen: questionReviewWindowOpen(runId),
+    })
+    .from(runs)
+    .where(eq(runs.id, runId));
+  if (!run || !["generating", "querying"].includes(run.status)) return "stopped";
+  if (run.approved) return "approved";
+  return run.windowOpen ? "waiting" : "expired";
+}
+questionReviewStep.maxRetries = 3;

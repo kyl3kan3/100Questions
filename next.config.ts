@@ -1,3 +1,4 @@
+import { realpathSync } from "node:fs";
 import type { NextConfig } from "next";
 import { withWorkflow } from "workflow/next";
 
@@ -11,6 +12,7 @@ import {
 } from "./lib/x-player-card";
 
 const nextConfig: NextConfig = {
+  experimental: { cpus: 4 },
   images: {
     remotePatterns: [
       {
@@ -27,6 +29,13 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+      {
+        source: "/:section(auth|checkout|billing|dashboard|runs|ops|share)/:path*",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
       ...nonHtmlNoindexHeaderRules(),
@@ -71,7 +80,7 @@ const nextConfig: NextConfig = {
     ],
   },
   turbopack: {
-    root: process.cwd(),
+    root: realpathSync(process.cwd()),
   },
 };
 

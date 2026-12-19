@@ -1,3 +1,4 @@
+import { PrivateLink } from "@/components/private-link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -504,9 +505,9 @@ export default function AiVisibilityGuidePage() {
                   </h2>
                 </div>
                 <Button asChild size="lg">
-                  <Link href="/auth/sign-up">
+                  <PrivateLink href="/auth/sign-up">
                     Start a benchmark <ArrowRight />
-                  </Link>
+                  </PrivateLink>
                 </Button>
               </div>
             </section>

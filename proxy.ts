@@ -1,3 +1,4 @@
+import { isPrivatePage } from "@/lib/private-pages";
 import { trackAICrawlerRequest } from "@datafast/ai-crawl";
 import {
   NextResponse,
@@ -63,10 +64,12 @@ function logMachineDiscoveryRequest(request: NextRequest) {
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
   // Best-effort and non-blocking: the package uses event.waitUntil() so bot
   // analytics never delay or fail the page response.
-  trackAICrawlerRequest(request, event, {
-    websiteId: DATAFAST_WEBSITE_ID,
-    authToken: process.env.DATAFAST_BOT_TOKEN,
-  });
+  if (!isPrivatePage(request.nextUrl.pathname)) {
+    trackAICrawlerRequest(request, event, {
+      websiteId: DATAFAST_WEBSITE_ID,
+      authToken: process.env.DATAFAST_BOT_TOKEN,
+    });
+  }
 
   logMachineDiscoveryRequest(request);
 

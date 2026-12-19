@@ -257,6 +257,12 @@ export const runs = pgTable(
       withTimezone: true,
       precision: 3,
     }),
+    retainSummary: boolean("retain_summary").notNull().default(false),
+    evidenceExpiredAt: timestamp("evidence_expired_at", { withTimezone: true }),
+    summarySnapshot: jsonb("summary_snapshot").$type<import("../benchmark-comparison").BenchmarkSummary>(),
+    reviewQuestions: boolean("review_questions").notNull().default(false),
+    questionsApprovedAt: timestamp("questions_approved_at", { withTimezone: true }),
+    expiryReminderSentAt: timestamp("expiry_reminder_sent_at", { withTimezone: true }),
     retentionExpiresAt: timestamp("retention_expires_at", {
       withTimezone: true,
       precision: 3,
@@ -753,3 +759,57 @@ export const dailyUsage = pgTable(
     ),
   ],
 );
+
+
+export const guestCheckoutAttempts = pgTable("guest_checkout_attempts", {
+  id: text("id").primaryKey(),
+  requestSnapshot: jsonb("request_snapshot").$type<import("stripe").default.Checkout.SessionCreateParams>().notNull(),
+  sessionId: text("session_id").unique(),
+  checkoutUrl: text("checkout_url"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const guestPurchases = pgTable("guest_purchases", {
+  sessionId: text("session_id").primaryKey(),
+  email: text("email").notNull(),
+  paymentIntentId: text("payment_intent_id").notNull().unique(),
+  customerId: text("customer_id"),
+  claimedBy: text("claimed_by"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, table => [index("guest_purchases_email_idx").on(table.email)]);
+
+export const brandProfiles = pgTable("brand_profiles", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  userId: text("user_id").notNull(),
+  name: text("name").notNull(),
+  brief: jsonb("brief").$type<import("../validation/run").CreateRunInput>().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+}, table => [uniqueIndex("brand_profiles_user_name_unique").on(table.userId, table.name)]);
+
+export type ActionProgress = { owner: string; status: "todo" | "doing" | "done"; notes: string; implementedAt: string };
+export const runWorkspaces = pgTable("run_workspaces", {
+  runId: uuid("run_id").primaryKey().references(() => runs.id, { onDelete: "cascade" }),
+  actions: jsonb("actions").$type<Record<string, ActionProgress>>().notNull().default(sql`'{}'::jsonb`),
+  brandName: text("brand_name").notNull().default(""),
+  reportNote: text("report_note").notNull().default(""),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const reportShares = pgTable("report_shares", {
+  tokenHash: text("token_hash").primaryKey(),
+  runId: uuid("run_id").notNull().references(() => runs.id, { onDelete: "cascade" }),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, table => [index("report_shares_run_idx").on(table.runId)]);
+
+export const requestBudgets = pgTable("request_budgets", {
+  key: text("key").primaryKey(),
+  count: integer("count").notNull().default(0),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+});
+export const readinessCache = pgTable("readiness_cache", {
+  domain: text("domain").primaryKey(),
+  payload: jsonb("payload").$type<ReturnType<typeof import("../ai-readiness").analyzeAiReadiness>>(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  leaseUntil: timestamp("lease_until", { withTimezone: true }),
+});

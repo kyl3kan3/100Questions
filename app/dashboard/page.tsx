@@ -3,6 +3,7 @@ import { readinessDomain, READINESS_DOMAIN_COOKIE } from "@/lib/readiness-offer"
 import { eq } from "drizzle-orm";
 import { CreditCard, Gauge, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { AppHeader } from "@/components/app-header";
@@ -11,7 +12,10 @@ import { CheckoutReturnStatus } from "@/components/checkout-return-status";
 import { RunForm } from "@/components/run-form";
 import { RunHistory } from "@/components/run-history";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { hasUnlimitedAccess } from "@/lib/access";
 import { getAuthenticatedUser } from "@/lib/auth/session";
 import {
@@ -26,7 +30,7 @@ import {
 import { getBenchmarkConfig, PROVIDERS } from "@/lib/config";
 import { getDb } from "@/lib/db";
 import { billingCustomers } from "@/lib/db/schema";
-import { listRunsForUser } from "@/lib/runs";
+import { getRunLibrary } from "@/lib/run-library";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -40,6 +44,9 @@ type DashboardPageProps = {
     checkout?: string | string[];
     session_id?: string | string[];
     buy?: string | string[];
+    q?: string;
+    page?: string;
+    purchase?: string;
   }>;
 };
 
@@ -52,19 +59,23 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
   const unlimitedAccess = hasUnlimitedAccess(user.id);
 
-  const [creditBalance, hasPurchased, runs, customer, query] = await Promise.all([
+  const query = await searchParams;
+  const search = typeof query.q === "string" ? query.q.trim().slice(0, 120) : "";
+  const historyUrl = (page: number) =>
+    `/dashboard?q=${encodeURIComponent(search)}&page=${page}#history`;
+  const [creditBalance, hasPurchased, library, customer] = await Promise.all([
     getCreditBalance(user.id),
     hasPurchasedCredits(user.id),
-    listRunsForUser(user.id),
+    getRunLibrary(user.id, search, Number(query.page || 1)),
     getDb()
       .select({ id: billingCustomers.id })
       .from(billingCustomers)
       .where(eq(billingCustomers.userId, user.id))
       .limit(1),
-    searchParams,
   ]);
   const config = getBenchmarkConfig();
-  const completed = runs.filter((run) => ["complete", "partial"].includes(run.status)).length;
+  const runs = library.items;
+  const completed = library.completed;
   const buyRaw = typeof query.buy === "string" ? query.buy : "";
   const preferredPackageId =
     buyRaw && getPublicBillingPackages(hasPurchased).some((pkg) => pkg.id === buyRaw)
@@ -75,6 +86,11 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     <main className="min-h-screen bg-background text-ink">
       <AppHeader email={user.email} />
       <div className="page-shell py-10 md:py-14">
+        {query.purchase === "recovered" && (
+          <p role="status" className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
+            Your purchase is linked to this account. Your balance below excludes refunded or expired credits.
+          </p>
+        )}
         <CheckoutReturnStatus
           state={typeof query.checkout === "string" ? query.checkout : null}
           checkoutSessionId={
@@ -91,7 +107,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
               AI visibility, with the evidence attached.
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-              Benchmarks use a shared web-search harness through Vercel AI Gateway. No result without sources enters the score.
+              Start a new audit, reuse a saved client brief, or compare a previous benchmark. Answers without sources are excluded from scores.
             </p>
           </div>
           {unlimitedAccess ? <Badge variant="success">Unlimited test access</Badge> : null}
@@ -131,15 +147,15 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
                 : "One credit reserves one run"
             }
           />
-          <Summary icon={<Gauge />} label="Completed runs" value={String(completed)} detail={`${runs.length} total benchmarks`} />
+          <Summary icon={<Gauge />} label="Completed runs" value={String(completed)} detail={`${library.total} total benchmarks`} />
           <Summary icon={<ShieldCheck />} label="Coverage threshold" value="90%" detail="Below this, metrics are provisional" />
         </div>
 
         {!unlimitedAccess && !isStripeCheckoutConfigured() ? (
           <Card className="mb-6 border border-amber-200 bg-amber-50">
             <CardContent className="flex flex-col gap-3 py-4 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between">
-              <span>Stripe Checkout is ready in code but needs the connected Stripe account and server environment values.</span>
-              <Badge variant="warning">Configuration required</Badge>
+              <span>Checkout is temporarily unavailable. Your existing credits and reports remain available.</span>
+              <Badge variant="warning">Checkout unavailable</Badge>
             </CardContent>
           </Card>
         ) : null}
@@ -151,8 +167,26 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
             unlimitedAccess={unlimitedAccess}
             providerCount={PROVIDERS.length}
             questionCount={config.benchmark.defaultQuestionCount}
+            retentionDays={config.benchmark.retentionDays}
           />
-          <RunHistory runs={runs} />
+          <section id="history" aria-label="Benchmark library" className="scroll-mt-8 space-y-4 pt-3">
+            <form action="/dashboard#history" role="search" className="flex flex-wrap items-end gap-3">
+              <div className="min-w-0 basis-full space-y-2 sm:flex-1">
+                <Label htmlFor="run-search">Search brands or websites</Label>
+                <Input key={search} id="run-search" name="q" type="search" defaultValue={search} maxLength={120} placeholder="Find a client or benchmark" />
+              </div>
+              <Button type="submit" variant="outline">Search history</Button>
+              {search && <Button asChild variant="ghost"><Link href="/dashboard#history">Clear search</Link></Button>}
+            </form>
+            <RunHistory runs={runs} filtered={Boolean(search)} retentionDays={config.benchmark.retentionDays} />
+            {(library.pages > 1 || search) && (
+              <nav aria-label="Run history pages" className="flex items-center justify-between gap-3 text-sm">
+                {library.page > 1 ? <Link className="text-accent underline underline-offset-4" href={historyUrl(library.page - 1)}>Previous</Link> : <span />}
+                <span className="text-center text-muted">Page {library.page} of {library.pages} · {library.matching} matching {library.matching === 1 ? "benchmark" : "benchmarks"}</span>
+                {library.page < library.pages ? <Link className="text-accent underline underline-offset-4" href={historyUrl(library.page + 1)}>Next</Link> : <span />}
+              </nav>
+            )}
+          </section>
         </div>
       </div>
     </main>

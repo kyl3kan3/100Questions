@@ -7,6 +7,8 @@ import { AppHeader } from "@/components/app-header";
 import { CancelRunButton } from "@/components/cancel-run-button";
 import { DeleteRunButton } from "@/components/delete-run-button";
 import { ReportActions } from "@/components/report-actions";
+import { RunWorkspace } from "@/components/run-workspace";
+import { RetainedSummary } from "@/components/retained-summary";
 import { RunProgress } from "@/components/run-progress";
 import { Button } from "@/components/ui/button";
 import { getAuthenticatedUser } from "@/lib/auth/session";
@@ -36,6 +38,7 @@ export default async function RunPage({ params }: { params: Promise<{ runId: str
   const active = ["queued", "generating", "querying", "analyzing"].includes(
     run.status,
   );
+  const reportReady = ["complete", "partial"].includes(run.status);
 
   return (
     <main className="min-h-screen bg-background text-ink">
@@ -46,17 +49,24 @@ export default async function RunPage({ params }: { params: Promise<{ runId: str
             <Link href="/dashboard"><ArrowLeft /> Dashboard</Link>
           </Button>
           <div className="flex flex-wrap items-center justify-end gap-2">
-            {!active && ["complete", "partial"].includes(run.status) ? <ReportActions runId={run.id} /> : null}
+            {reportReady && <ReportActions runId={run.id} evidenceExpired={Boolean(run.evidenceExpiredAt)} />}
             {active ? <CancelRunButton runId={run.id} /> : <DeleteRunButton runId={run.id} />}
           </div>
         </div>
         <div className="min-w-0">
-          <RunProgress
+          {!run.evidenceExpiredAt && (active || reportReady) && (
+            <p className="mb-4 text-sm text-muted">
+              Raw evidence expires {run.retentionExpiresAt.toLocaleDateString("en-US", { dateStyle: "medium" })}.{" "}
+              {run.retainSummary ? "Questions and summary scores stay available until you delete this benchmark." : "Export your report before this date."}
+            </p>
+          )}
+          {run.evidenceExpiredAt ? <RetainedSummary runId={run.id} subjectName={run.subjectName} summary={run.summarySnapshot} hasBaseline={Boolean(run.baselineRunId)} /> : <RunProgress
             initialRun={{
               ...toPublicRun(run),
               createdAt: run.createdAt.toISOString(),
             }}
-          />
+          />}
+          {reportReady && <RunWorkspace runId={run.id} archived={Boolean(run.evidenceExpiredAt)} />}
         </div>
       </div>
     </main>

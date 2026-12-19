@@ -39,6 +39,7 @@ async function readError(response: Response): Promise<string> {
 
 async function createCheckout(
   packageId: BillingPackageId,
+  requestKey: string,
   signal?: AbortSignal,
 ): Promise<string> {
   trackEvent("checkout_started", { package_id: packageId });
@@ -46,9 +47,9 @@ async function createCheckout(
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Idempotency-Key": crypto.randomUUID(),
+      "Idempotency-Key": requestKey,
     },
-    body: JSON.stringify({ packageId }),
+    body: JSON.stringify({ packageId, requiresAuth: true }),
     signal,
   });
   if (!response.ok) throw new Error(await readError(response));
@@ -64,18 +65,24 @@ export function BillingActions({
   preferredPackageId = null,
 }: BillingActionsProps) {
   const router = useRouter();
-  const [pending, setPending] = useState<PendingAction>(null);
+  const autoPackage = billingConfigured && packages.some((pkg) => pkg.id === preferredPackageId)
+    ? preferredPackageId
+    : null;
+  const [pending, setPending] = useState<PendingAction>(autoPackage);
   const [error, setError] = useState<string | null>(null);
   const [promoCode, setPromoCode] = useState("");
   const [promoMessage, setPromoMessage] = useState<string | null>(null);
-  const autoStarted = useRef(false);
+  const requestKeys = useRef<Partial<Record<BillingPackageId, string>>>({});
+  function requestKey(packageId: BillingPackageId) {
+    return (requestKeys.current[packageId] ??= crypto.randomUUID());
+  }
 
   async function openCheckout(packageId: BillingPackageId) {
     setPending(packageId);
     setError(null);
 
     try {
-      window.location.assign(await createCheckout(packageId));
+      window.location.assign(await createCheckout(packageId, requestKey(packageId)));
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "The billing request failed.");
       setPending(null);
@@ -83,15 +90,13 @@ export function BillingActions({
   }
 
   useEffect(() => {
-    if (autoStarted.current) return;
-    if (!billingConfigured || !preferredPackageId) return;
-    if (!packages.some((pkg) => pkg.id === preferredPackageId)) return;
-    autoStarted.current = true;
+    if (!autoPackage) return;
     const controller = new AbortController();
-    void createCheckout(preferredPackageId, controller.signal)
+    void createCheckout(autoPackage, requestKey(autoPackage), controller.signal)
       .then((url) => window.location.assign(url))
       .catch((caught) => {
         if (controller.signal.aborted) return;
+        setPending(null);
         setError(
           caught instanceof Error
             ? caught.message
@@ -99,7 +104,7 @@ export function BillingActions({
         );
       });
     return () => controller.abort();
-  }, [billingConfigured, preferredPackageId, packages]);
+  }, [autoPackage]);
 
   async function openPortal() {
     setPending("portal");

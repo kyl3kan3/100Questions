@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { getBillingPackage, formatPackagePrice } from "@/lib/billing/packages";
 
 const initialState: AuthActionState = {};
 
@@ -49,6 +50,11 @@ export function AuthForm({
   packageId,
 }: AuthFormProps) {
   const isSignUp = mode === "sign-up";
+  const recovering = nextPath === "/billing/recover";
+  const selectedPackage =
+    packageId && !checkoutSessionId && !nextPath
+      ? getBillingPackage(packageId)
+      : undefined;
   const action = isSignUp ? signUpWithEmail : signInWithEmail;
   const [state, formAction, isPending] = useActionState(action, initialState);
   const switchHref = (() => {
@@ -72,14 +78,29 @@ export function AuthForm({
             ? isSignUp
               ? "Payment received. Choose a password to open the workspace tied to your payment email."
               : "Sign in with the payment email to add the purchased credit to your workspace."
-            : isSignUp
-            ? packageId
-              ? "Create a free account, then continue to secure checkout for your selected package."
-              : "Create a private workspace for your visibility benchmarks. No charge until you buy a credit."
-            : "Sign in to run benchmarks and review your results."}
+            : recovering
+              ? "Use the same email address you used at checkout. You’ll need to verify it to recover your purchase."
+              : isSignUp
+                ? selectedPackage
+                  ? "Create a free account, then continue to secure checkout for your selected package."
+                  : "Create a private workspace for your visibility benchmarks. No charge until you buy a credit."
+                : "Sign in to run benchmarks and review your results."}
         </CardDescription>
       </CardHeader>
       <CardContent className="pt-4">
+        {selectedPackage && (
+          <div className="mb-5 rounded-2xl bg-tint p-4 text-sm">
+            <p className="flex items-baseline justify-between gap-2 font-semibold">
+              {selectedPackage.name}
+              <span>{formatPackagePrice(selectedPackage.priceCents)}</span>
+            </p>
+            <p className="mt-1 text-xs leading-5 text-muted">
+              {selectedPackage.credits}{" "}
+              {selectedPackage.credits === 1 ? "credit" : "credits"} · One-time
+              payment before tax
+            </p>
+          </div>
+        )}
         <form action={formAction} className="space-y-5" noValidate>
           {checkoutSessionId ? (
             <input
@@ -88,7 +109,9 @@ export function AuthForm({
               value={checkoutSessionId}
             />
           ) : null}
-          {nextPath ? <input type="hidden" name="next" value={nextPath} /> : null}
+          {nextPath ? (
+            <input type="hidden" name="next" value={nextPath} />
+          ) : null}
           {packageId ? (
             <input type="hidden" name="package" value={packageId} />
           ) : null}
@@ -139,7 +162,21 @@ export function AuthForm({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="password">Password</Label>
+              {!isSignUp && (
+                <Link
+                  className="text-sm text-accent underline-offset-4 hover:underline"
+                  href={
+                    recovering || checkoutSessionId
+                      ? "/auth/forgot-password?recover=1"
+                      : "/auth/forgot-password"
+                  }
+                >
+                  Forgot password?
+                </Link>
+              )}
+            </div>
             <Input
               id="password"
               name="password"
@@ -206,6 +243,17 @@ export function AuthForm({
             {isSignUp ? "Sign in" : "Create one"}
           </Link>
         </p>
+        {!recovering && !checkoutSessionId && (
+          <p className="mt-3 text-center text-sm text-muted">
+            Already paid?{" "}
+            <Link
+              className="font-medium text-accent underline-offset-4 hover:underline"
+              href="/billing/recover"
+            >
+              Recover your purchase
+            </Link>
+          </p>
+        )}
       </CardContent>
     </Card>
   );

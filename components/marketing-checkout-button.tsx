@@ -3,6 +3,7 @@
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
+import { checkoutRequestKey, clearCheckoutRequestKey } from "@/lib/billing/browser-attempt";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 import type { BillingPackageId } from "@/lib/billing/packages";
@@ -51,19 +52,29 @@ export function MarketingCheckoutButton({
     });
 
     try {
-      const response = await fetch("/api/billing/checkout", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Idempotency-Key": crypto.randomUUID(),
-        },
-        body: JSON.stringify({ packageId, website, source }),
-      });
-      const body = (await response.json().catch(() => null)) as
-        | { url?: string; error?: string; code?: string }
-        | null;
+      const requestCheckout = async () => {
+        const response = await fetch("/api/billing/checkout", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Idempotency-Key": checkoutRequestKey(),
+          },
+          body: JSON.stringify({ packageId, website, source }),
+        });
+        const body = (await response.json().catch(() => null)) as {
+          url?: string;
+          error?: string;
+          code?: string;
+        } | null;
+        return { response, body };
+      };
+      let { response, body } = await requestCheckout();
 
-      if (response.status === 503) {
+      if (body?.code === "checkout_expired") {
+        clearCheckoutRequestKey();
+        ({ response, body } = await requestCheckout());
+      }
+      if (response.status === 503 || response.status === 401) {
         redirectToSignUp();
         return;
       }

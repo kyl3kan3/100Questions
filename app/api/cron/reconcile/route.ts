@@ -1,6 +1,8 @@
+import { expireRunEvidence, sendEvidenceExpiryReminders } from "@/lib/retention";
 import { and, eq, inArray, lte, or, sql } from "drizzle-orm";
 import { getRun as getWorkflowRun, start } from "workflow/api";
 
+import { environmentValue } from "@/lib/environment";
 import { getBenchmarkConfig } from "@/lib/config";
 import { getDb } from "@/lib/db";
 import { runs, workflowDispatches } from "@/lib/db/schema";
@@ -13,7 +15,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 async function maintain(request: Request) {
-  const secret = process.env.CRON_SECRET;
+  const secret = environmentValue("CRON_SECRET");
 
   if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
     return jsonError("Unauthorized.", 401, "unauthorized");
@@ -57,15 +59,8 @@ async function maintain(request: Request) {
       return true;
     }),
   );
-  const expired = await db
-    .delete(runs)
-    .where(
-      and(
-        lte(runs.retentionExpiresAt, new Date()),
-        inArray(runs.status, ["complete", "partial", "failed", "cancelled"]),
-      ),
-    )
-    .returning({ id: runs.id });
+  const expired = await expireRunEvidence();
+  const remindersSent = await sendEvidenceExpiryReminders().catch(() => { console.error("[retention] Expiry reminder delivery failed; reconciliation continues."); return 0; });
   const dispatches = await db
     .select({ runId: workflowDispatches.runId })
     .from(workflowDispatches)
@@ -118,7 +113,9 @@ async function maintain(request: Request) {
     staleRunsStopped: stopped.filter(
       (result) => result.status === "fulfilled" && result.value,
     ).length,
-    expiredRunsDeleted: expired.length,
+    expiredRunsDeleted: expired.deleted,
+    evidenceArchived: expired.archived,
+    remindersSent,
     attempted: dispatches.length,
     started: settled.filter((result) => result.status === "fulfilled").length,
     failed: settled.filter((result) => result.status === "rejected").length,

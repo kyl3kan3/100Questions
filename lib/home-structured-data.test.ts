@@ -129,7 +129,7 @@ describe("homepage structured data", () => {
         "@id": "https://100questionsai.com/#product-image",
         width: 1440,
         height: 900,
-        caption: expect.stringContaining("competitor evidence"),
+        caption: expect.stringContaining("buyer-question reach"),
       },
     });
   });

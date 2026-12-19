@@ -229,7 +229,7 @@ export default function AiSearchVisibilityToolPage() {
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-background">
                   <Image
                     src="/sample-report-preview.png"
-                    alt="Sample AI visibility report showing metrics, provider coverage, competitor evidence, and prioritized actions"
+                    alt="Sample AI visibility report showing buyer-question reach, provider agreement, and website citations"
                     fill
                     priority
                     sizes="(min-width: 1024px) 50vw, 100vw"

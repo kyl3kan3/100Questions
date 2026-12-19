@@ -89,7 +89,14 @@ export default function PrivacyPage() {
       <section>
         <h2>Retention and account controls</h2>
         <p className="mt-4">
-          The default answer-evidence retention window is 30 days. The service
+          The default answer-evidence retention window is 30 days. If you explicitly
+          choose to retain a benchmark summary, its brief, frozen questions,
+          aggregate scores and action plan remain until you delete the benchmark;
+          raw answers and source evidence still expire. Saved brand profiles can
+          be deleted separately. Private report links share only summary scores,
+          recommendations and your client-facing report note, expire within seven
+          days, and can be revoked. The free checker caches public results for ten
+          minutes and uses short-lived request counts to prevent abuse. The service
           may retain account, billing, security, and minimum explanatory records
           for longer when they are needed to operate the account, fulfill a
           purchase, prevent abuse, resolve a dispute, or meet legal obligations.

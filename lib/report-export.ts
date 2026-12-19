@@ -69,7 +69,7 @@ export function buildResultsCsv(payload: ExportPayload) {
   return [header, ...records].map((record) => record.map(csvCell).join(",")).join("\r\n");
 }
 
-export async function buildResultsPdf(payload: ExportPayload) {
+export async function buildResultsPdf(payload: ExportPayload, branding?: { brandName: string; reportNote: string }) {
   const document = await PDFDocument.create();
   const fonts = await embedPdfFonts(document);
   let page = document.addPage([612, 792]);
@@ -90,7 +90,9 @@ export async function buildResultsPdf(payload: ExportPayload) {
     y -= options.gap ?? 5;
   };
 
-  write("100 Questions", { bold: true, size: 10, color: rgb(0.06, 0.55, 0.36), gap: 8 });
+  write(branding?.brandName || "100 Questions", { bold: true, size: 10, color: rgb(0.06, 0.55, 0.36), gap: 8 });
+  if (branding?.brandName) write("Benchmark methodology: 100 Questions", { size: 8 });
+  if (branding?.reportNote) write(branding.reportNote, { size: 10 });
   write(`${payload.run.subjectName} - AI visibility audit`, { bold: true, size: 22, gap: 10 });
   write(`Web-grounded model benchmark | ${payload.run.questionCountPlanned} questions | ${payload.run.providerCallsPlanned} planned answers`, { size: 10, color: rgb(0.35, 0.37, 0.36), gap: 18 });
 

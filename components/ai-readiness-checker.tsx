@@ -140,8 +140,8 @@ export function AiReadinessChecker() {
               </Button>
             </div>
             <p id="readiness-help" className="text-pretty text-xs leading-5 text-muted">
-              We fetch only public HTTPS pages and do not store the submitted
-              site or its contents.
+              We check public HTTPS pages and cache the domain and results for ten
+              minutes. We don’t save the page contents.
             </p>
             <p
               id="readiness-error"

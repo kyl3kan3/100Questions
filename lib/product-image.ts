@@ -8,5 +8,5 @@ export const PRODUCT_IMAGE = {
   width: 1440,
   height: 900,
   caption:
-    "Sample AI visibility report showing brand visibility, competitor evidence, cited sources, and recommended actions.",
+    "Sample AI visibility report showing buyer-question reach, provider agreement, and citations of the brand’s website.",
 } as const;

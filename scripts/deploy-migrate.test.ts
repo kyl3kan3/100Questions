@@ -47,9 +47,8 @@ describe("deploy-time migrations", () => {
     expect(result.stderr).toContain("DATABASE_URL is missing");
   });
 
-  it("never migrates from preview or local builds", () => {
+  it("never migrates from local builds", () => {
     for (const env of [
-      { VERCEL_ENV: "preview", DATABASE_URL: "postgres://unused" },
       { VERCEL_ENV: "development", DATABASE_URL: "postgres://unused" },
       {},
     ]) {
@@ -64,14 +63,9 @@ describe("deploy-time migrations", () => {
     }
   });
 
-  it("reports build-time DATABASE_URL visibility so previews catch broken wiring", () => {
-    expect(
-      runScript({ VERCEL_ENV: "preview", DATABASE_URL: "postgres://unused" })
-        .stdout,
-    ).toContain("DATABASE_URL is readable at build time");
-
-    expect(runScript({ VERCEL_ENV: "preview" }).stdout).toContain(
-      "DATABASE_URL is NOT readable at build time",
-    );
+  it("blocks previews that inherit production resources", () => {
+    const result = runScript({ VERCEL_ENV: "preview", DATABASE_URL: "postgres://unused", PREVIEW_DATABASE_URL: "" });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("Preview requires a separate PREVIEW_DATABASE_URL");
   });
 });

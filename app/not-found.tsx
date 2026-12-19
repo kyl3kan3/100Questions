@@ -1,5 +1,5 @@
-import Link from "next/link";
 
+import { PrivateLink } from "@/components/private-link";
 import { BrandMark } from "@/components/brand-mark";
 import { Button } from "@/components/ui/button";
 
@@ -11,7 +11,7 @@ export default function NotFound() {
         <p className="eyebrow">404</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-ink">Benchmark not found</h1>
         <p className="mt-3 text-sm text-muted">It may have expired, been deleted, or belong to another account.</p>
-        <Button asChild className="mt-7"><Link href="/dashboard">Back to dashboard</Link></Button>
+        <Button asChild className="mt-7"><PrivateLink href="/dashboard">Back to dashboard</PrivateLink></Button>
       </div>
     </main>
   );

@@ -1,7 +1,5 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
 
-import type { AiReadinessResult } from "./ai-readiness";
-
 vi.mock("./public-site-http", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./public-site-http")>();
   return {

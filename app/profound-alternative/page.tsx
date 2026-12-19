@@ -1,3 +1,4 @@
+import { PrivateLink } from "@/components/private-link";
 import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -593,9 +594,9 @@ export default function ProfoundAlternativePage() {
                     size="lg"
                     className="border-ink/20 bg-transparent text-ink hover:bg-ink/5"
                   >
-                    <Link href="/auth/sign-up">
+                    <PrivateLink href="/auth/sign-up">
                       Start a benchmark <ArrowRight />
-                    </Link>
+                    </PrivateLink>
                   </Button>
                 </div>
               </div>

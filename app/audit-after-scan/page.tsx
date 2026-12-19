@@ -1,3 +1,4 @@
+import { PrivateLink } from "@/components/private-link";
 import Link from "next/link";
 import { MarketingCheckoutButton } from "@/components/marketing-checkout-button";
 import { AnalyticsEvent } from "@/components/analytics-event";
@@ -27,7 +28,7 @@ export default async function AuditAfterScan({ searchParams }: {
       <div className="mt-8 flex flex-wrap gap-6 text-sm text-accent">
         <Link href="/sample-report">See a sample report</Link>
         <Link href="/ai-visibility-checker">Back to the free checker</Link>
-        <Link href="/dashboard">Already have credits? Open dashboard</Link>
+        <PrivateLink href="/dashboard">Already have credits? Open dashboard</PrivateLink>
       </div>
     </main>
   );

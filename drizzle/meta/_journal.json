@@ -43,6 +43,13 @@
       "when": 1784776055279,
       "tag": "0005_complete_spencer_smythe",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1790174105028,
+      "tag": "0006_serious_the_fury",
+      "breakpoints": true
     }
   ]
 }

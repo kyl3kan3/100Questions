@@ -1,5 +1,7 @@
 import { readinessDomain, readinessSource, READINESS_DOMAIN_COOKIE } from "@/lib/readiness-offer";
+import { guestAttemptIdentity, guestSessionCookie, prepareGuestAttempt, saveGuestSession } from "@/lib/billing/guest-attempt";
 import { createHash } from "node:crypto";
+import { eq } from "drizzle-orm";
 
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
@@ -13,6 +15,7 @@ import {
   getBillingCustomerForUser,
   persistIntroductoryCheckoutSession,
   prepareIntroductoryCheckoutClaim,
+  recordIntroductoryCheckoutSessionState,
   upsertBillingCustomer,
 } from "@/lib/billing/credits";
 import {
@@ -31,12 +34,27 @@ import {
   isStripePackageConfigured,
 } from "@/lib/billing/stripe";
 import { buildDataFastCheckoutMetadata } from "@/lib/datafast-attribution";
-import {
-  GUEST_CHECKOUT_COOKIE,
-  hashGuestCheckoutToken,
-} from "@/lib/billing/guest-checkout";
+import { getDb } from "@/lib/db";
+import { guestPurchases } from "@/lib/db/schema";
 
 const IDEMPOTENCY_KEY_PATTERN = /^[A-Za-z0-9._:-]{8,80}$/;
+
+function expiredCheckout() {
+  return Response.json(
+    { error: "This checkout expired. Please try again.", code: "checkout_expired" },
+    { status: 409 },
+  );
+}
+
+function completedCheckout(origin: string, sessionId: string, credits: number) {
+  return Response.json(
+    {
+      url: `${origin}/dashboard?checkout=success&session_id=${encodeURIComponent(sessionId)}`,
+      credits,
+    },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}
 
 export async function POST(request: Request) {
   if (!isSameOriginRequest(request)) {
@@ -64,9 +82,16 @@ export async function POST(request: Request) {
   try {
     const requestBody = (await request.json().catch(() => null)) as {
       packageId?: unknown;
+      requiresAuth?: unknown;
       website?: unknown;
       source?: unknown;
     } | null;
+    if (requestBody?.requiresAuth === true && !session?.user?.id) {
+      return Response.json(
+        { error: "Your session expired. Sign in again to continue checkout." },
+        { status: 401 },
+      );
+    }
     const domain = readinessDomain(requestBody?.website);
     const referralMetadata: Record<string, string> = domain ? { readiness_source: readinessSource(requestBody?.source) } : {};
     if (domain) {
@@ -123,14 +148,13 @@ export async function POST(request: Request) {
 
       const origin = getApplicationOrigin(request);
       const cookieStore = await cookies();
-      const guestToken = crypto.randomUUID() + crypto.randomUUID();
-      const guestTokenHash = hashGuestCheckoutToken(guestToken);
+      const { token: guestToken, hash: guestTokenHash } = guestAttemptIdentity(idempotencyKey);
       const dataFastMetadata = buildDataFastCheckoutMetadata({
         visitorId: cookieStore.get("datafast_visitor_id")?.value,
         sessionId: cookieStore.get("datafast_session_id")?.value,
       });
       const guestReference = `guest:${guestTokenHash.slice(0, 48)}`;
-      const checkoutSession = await stripe.checkout.sessions.create(
+      const attempt = await prepareGuestAttempt(guestTokenHash,
         {
           mode: "payment",
           integration_identifier: "100_questions_checkout_qmvkzjra",
@@ -151,12 +175,28 @@ export async function POST(request: Request) {
           success_url: `${origin}/checkout/complete?session_id={CHECKOUT_SESSION_ID}`,
           cancel_url: `${origin}/?checkout=cancelled#pricing`,
         },
-        {
-          idempotencyKey: `100q:guest:${guestTokenHash.slice(0, 48)}:${idempotencyKey}`,
-        },
       );
+      if (!attempt.sessionId && Date.now() - attempt.createdAt.getTime() > 23 * 60 * 60 * 1000) {
+        return expiredCheckout();
+      }
+      const checkoutSession = attempt.sessionId
+        ? await stripe.checkout.sessions.retrieve(attempt.sessionId)
+        : await stripe.checkout.sessions.create(attempt.requestSnapshot, { idempotencyKey: `100q:guest:${guestTokenHash}` });
+      if (checkoutSession.status === "expired") return expiredCheckout();
+      if (checkoutSession.status === "complete") {
+        // A shared browser may retain its retry key after the buyer signs out.
+        // Never reissue a checkout cookie once its receipt has been claimed.
+        const [receipt] = await getDb()
+          .select({ claimedBy: guestPurchases.claimedBy })
+          .from(guestPurchases)
+          .where(eq(guestPurchases.sessionId, checkoutSession.id))
+          .limit(1);
+        if (receipt?.claimedBy) return expiredCheckout();
+      }
+      await saveGuestSession(guestTokenHash, checkoutSession);
 
-      if (!checkoutSession.url) {
+      const checkoutUrl = checkoutSession.status === "complete" ? `${origin}/checkout/complete?session_id=${encodeURIComponent(checkoutSession.id)}` : checkoutSession.url;
+      if (!checkoutUrl) {
         return Response.json(
           { error: "Stripe did not return a Checkout URL" },
           { status: 502 },
@@ -164,10 +204,10 @@ export async function POST(request: Request) {
       }
 
       const response = NextResponse.json(
-        { url: checkoutSession.url, credits: frozenGrant.credits },
+        { url: checkoutUrl, credits: frozenGrant.credits },
         { headers: { "Cache-Control": "no-store" } },
       );
-      response.cookies.set(GUEST_CHECKOUT_COOKIE, guestToken, {
+      response.cookies.set(guestSessionCookie(checkoutSession.id), guestToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
@@ -228,7 +268,7 @@ export async function POST(request: Request) {
       | undefined;
 
     if (billingPackage.introductory) {
-      const preparedClaim = await prepareIntroductoryCheckoutClaim({
+      const claimInput = {
         userId: session.user.id,
         packageId: billingPackage.id,
         grantVersion: frozenGrant.version,
@@ -238,7 +278,27 @@ export async function POST(request: Request) {
         successUrl,
         cancelUrl,
         checkoutMetadata: persistedDataFastMetadata,
-      });
+      };
+      let preparedClaim = await prepareIntroductoryCheckoutClaim(claimInput);
+      if (preparedClaim.state === "reuse") {
+        // A missed webhook can leave a paid or expired Session marked open.
+        // Only Stripe can confirm that rotating the attempt won't duplicate a payment.
+        const current = await stripe.checkout.sessions.retrieve(
+          preparedClaim.stripeCheckoutSessionId,
+        );
+        if (current.status === "complete") {
+          return completedCheckout(origin, current.id, preparedClaim.credits);
+        }
+        if (current.status === "expired") {
+          await recordIntroductoryCheckoutSessionState({
+            claimId: preparedClaim.claimId,
+            userId: session.user.id,
+            stripeCheckoutSessionId: current.id,
+            state: "retryable",
+          });
+          preparedClaim = await prepareIntroductoryCheckoutClaim(claimInput);
+        }
+      }
 
       if (
         preparedClaim.state === "unavailable" ||
@@ -310,11 +370,11 @@ export async function POST(request: Request) {
       },
     );
 
+    if (checkoutSession.status === "complete") {
+      return completedCheckout(origin, checkoutSession.id, checkoutCredits);
+    }
     if (!checkoutSession.url) {
-      return Response.json(
-        { error: "Stripe did not return a Checkout URL" },
-        { status: 502 },
-      );
+      return Response.json({ error: "Stripe did not return a Checkout URL" }, { status: 502 });
     }
 
     const checkoutUrl = introductoryAttempt

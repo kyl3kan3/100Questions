@@ -13,16 +13,33 @@
  * migrations are additive, which keeps the intermediate state safe: the
  * currently-live code simply ignores columns and tables it does not know about.
  *
- * Preview and development builds never migrate — they would otherwise mutate
- * the production database from an unmerged branch. They still report whether
- * DATABASE_URL is readable at build time, so a preview deploy surfaces broken
- * environment wiring before a production deploy depends on it.
+ * Preview builds require separate, explicit resources and migrate only that
+ * isolated database. Local builds leave migration execution to the developer.
  */
 
 import { spawnSync } from "node:child_process";
 
 const environment = process.env.VERCEL_ENV ?? "local";
 const databaseUrl = process.env.DATABASE_URL;
+
+if (environment === "preview") {
+  const required = ["DATABASE_URL", "NEON_AUTH_BASE_URL", "NEON_AUTH_COOKIE_SECRET"];
+  for (const key of required) {
+    if (!process.env[`PREVIEW_${key}`] || process.env[`PREVIEW_${key}`] === process.env[key]) {
+      console.error(`[deploy-migrate] Preview requires a separate PREVIEW_${key}; refusing shared production resources.`);
+      process.exit(1);
+    }
+  }
+  if (process.env.PREVIEW_STRIPE_SECRET_KEY && !process.env.PREVIEW_STRIPE_SECRET_KEY.startsWith("sk_test_")) {
+    console.error("[deploy-migrate] Preview checkout requires a Stripe test key.");
+    process.exit(1);
+  }
+  console.log("[deploy-migrate] preview build: applying migrations to the isolated preview database.");
+  const preview = spawnSync(process.execPath, ["node_modules/drizzle-kit/bin.cjs", "migrate"], {
+    stdio: "inherit", env: { ...process.env, DATABASE_URL: process.env.PREVIEW_DATABASE_URL },
+  });
+  process.exit(preview.status ?? 1);
+}
 
 if (environment !== "production") {
   const visibility = databaseUrl
@@ -45,7 +62,7 @@ if (!databaseUrl) {
 
 console.log("[deploy-migrate] production build: applying pending migrations…");
 
-const result = spawnSync("npx", ["drizzle-kit", "migrate"], {
+const result = spawnSync(process.execPath, ["node_modules/drizzle-kit/bin.cjs", "migrate"], {
   stdio: "inherit",
   env: process.env,
 });

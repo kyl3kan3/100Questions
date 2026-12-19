@@ -1,3 +1,4 @@
+import { recordGuestPurchase } from "@/lib/billing/guest-checkout";
 import type Stripe from "stripe";
 
 import {
@@ -217,11 +218,6 @@ export async function POST(request: Request) {
 
     const checkoutSession = event.data.object;
 
-    if (checkoutSession.metadata?.guestCheckout === "true") {
-      await persistIgnoredEvent(event);
-      return Response.json({ received: true });
-    }
-
     if (
       event.type === "checkout.session.completed" &&
       checkoutSession.payment_status !== "paid"
@@ -262,6 +258,18 @@ export async function POST(request: Request) {
       return Response.json({ received: true });
     }
 
+    if (checkoutSession.metadata?.guestCheckout === "true") {
+      await recordGuestPurchase(checkoutSession);
+      await recordBillingEvent({
+        stripeEventId: event.id,
+        eventType: event.type,
+        status: "processed",
+        livemode: event.livemode,
+        apiVersion: event.api_version,
+      });
+      return Response.json({ received: true });
+    }
+
     const clientReferenceId = checkoutSession.client_reference_id;
     const metadataUserId = checkoutSession.metadata?.appUserId;
     const metadataCredits = Number(checkoutSession.metadata?.creditGrant);
@@ -295,7 +303,7 @@ export async function POST(request: Request) {
     const expiresAt = new Date(event.created * 1_000);
     expiresAt.setUTCMonth(expiresAt.getUTCMonth() + CREDIT_VALIDITY_MONTHS);
 
-    await grantPurchasedCredits({
+    const fulfillment = await grantPurchasedCredits({
       stripeEventId: event.id,
       eventType: event.type,
       stripeCheckoutSessionId: checkoutSession.id,
@@ -311,6 +319,9 @@ export async function POST(request: Request) {
       livemode: event.livemode,
       apiVersion: event.api_version,
     });
+    if (fulfillment.status !== "processed") {
+      throw new Error("Paid Checkout Session requires reconciliation");
+    }
 
     return Response.json({ received: true });
   } catch {

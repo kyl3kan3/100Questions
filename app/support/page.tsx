@@ -1,3 +1,4 @@
+import { PrivateLink } from "@/components/private-link";
 import {
   ArrowRight,
   BookOpen,
@@ -197,9 +198,9 @@ export default function SupportPage() {
 
               <div className="flex flex-col gap-3">
                 <Button asChild size="lg">
-                  <Link href="/auth/sign-in">
+                  <PrivateLink href="/auth/sign-in">
                     Sign in to your account <ArrowRight aria-hidden="true" />
-                  </Link>
+                  </PrivateLink>
                 </Button>
                 <Button asChild size="lg" variant="outline">
                   <Link href="#common-questions">Browse common questions</Link>

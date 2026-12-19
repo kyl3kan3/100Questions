@@ -1,10 +1,10 @@
+import { environmentValue, applicationOrigin } from "@/lib/environment";
 import "server-only";
 
 import {
   buildRunNotificationContent,
   type NotifiableRunStatus,
 } from "@/lib/email/run-notification-content";
-import { absoluteUrl } from "@/lib/site";
 
 type SendRunNotificationInput = {
   runId: string;
@@ -20,14 +20,14 @@ export type RunNotificationSendResult =
 export async function sendRunNotificationEmail(
   input: SendRunNotificationInput,
 ): Promise<RunNotificationSendResult> {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.RUN_NOTIFICATION_FROM_EMAIL?.trim();
+  const apiKey = environmentValue("RESEND_API_KEY")?.trim();
+  const from = environmentValue("RUN_NOTIFICATION_FROM_EMAIL")?.trim();
 
   if (!apiKey || !from) {
     return { sent: false, reason: "not_configured" };
   }
 
-  const runUrl = absoluteUrl(`/runs/${encodeURIComponent(input.runId)}`);
+  const runUrl = new URL(`/runs/${encodeURIComponent(input.runId)}`, applicationOrigin()).href;
   const content = buildRunNotificationContent({
     subjectName: input.subjectName,
     status: input.status,

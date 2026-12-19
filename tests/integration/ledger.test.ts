@@ -73,6 +73,7 @@ import {
   expireRunEvidence,
   sendEvidenceExpiryReminders,
 } from "../../lib/retention";
+import { notifyRunOwner } from "../../lib/email/notify-run-owner";
 import { takeRequestBudget } from "../../lib/request-budget";
 import { acquireReadinessLease } from "../../lib/readiness-service";
 import { getOperationsSnapshot } from "../../lib/operations";
@@ -1074,6 +1075,44 @@ describe("real PostgreSQL billing and lifecycle", () => {
     state.user = null;
     expect((await download("summary")).status).toBe(401);
   });
+  it("sends only finished reports to the account that owns the run", async () => {
+    await pool.query("CREATE SCHEMA IF NOT EXISTS neon_auth");
+    await pool.query(
+      'CREATE TABLE IF NOT EXISTS neon_auth."user" (id uuid PRIMARY KEY, email text)',
+    );
+    const owner = randomUUID();
+    const email = "benchmark-owner@example.com";
+    await pool.query(
+      'INSERT INTO neon_auth."user" (id, email) VALUES ($1, $2), ($3, $4)',
+      [owner, email, randomUUID(), "other@example.com"],
+    );
+    vi.stubEnv("RESEND_API_KEY", "test_resend");
+    vi.stubEnv("RUN_NOTIFICATION_FROM_EMAIL", "reports@example.com");
+    const deliver = vi.fn<typeof fetch>().mockImplementation(async () =>
+      Response.json({ id: "notification-1" }),
+    );
+    vi.stubGlobal("fetch", deliver);
+    await notifyRunOwner((await run(owner, { status: "querying" })).id);
+    await notifyRunOwner((await run("legacy-user", { status: "complete" })).id);
+    await notifyRunOwner(randomUUID());
+    expect(deliver).not.toHaveBeenCalled();
+
+    for (const status of ["complete", "partial", "failed", "cancelled"] as const) {
+      const report = await run(owner, { status });
+      expect(await notifyRunOwner(report.id)).toEqual({
+        sent: true, messageId: "notification-1",
+      });
+      const [, request] = deliver.mock.calls.at(-1)!;
+      expect(request?.headers).toMatchObject({
+        "Idempotency-Key": "run-finished-" + report.id + "-" + status,
+      });
+      const message = JSON.parse(String(request?.body));
+      expect(message.to).toEqual([email]);
+      expect(message.text).toContain("/runs/" + report.id);
+    }
+    expect(deliver).toHaveBeenCalledTimes(4);
+  });
+
   it("sends a single evidence reminder to the matching UUID owner only when email is configured", async () => {
     await pool.query("CREATE SCHEMA IF NOT EXISTS neon_auth");
     await pool.query(

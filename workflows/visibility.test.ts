@@ -50,8 +50,8 @@ vi.mock("@/lib/db/schema", () => ({
   runs: {},
   workflowDispatches: {},
 }));
-vi.mock("@/lib/email/send-run-notification", () => ({
-  sendRunNotificationEmail: vi.fn(),
+vi.mock("@/lib/email/notify-run-owner", () => ({
+  notifyRunOwner: vi.fn(),
 }));
 vi.mock("@/lib/workflow-errors", () => ({
   workflowErrorMessage: vi.fn(),

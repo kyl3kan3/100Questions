@@ -1,3 +1,5 @@
+import { after } from "next/server";
+import { notifyCancelledRun } from "@/lib/email/notify-run-owner";
 import { expireRunEvidence, sendEvidenceExpiryReminders } from "@/lib/retention";
 import { and, eq, inArray, lte, or, sql } from "drizzle-orm";
 import { getRun as getWorkflowRun, start } from "workflow/api";
@@ -50,6 +52,7 @@ async function maintain(request: Request) {
 
       if (cancelled.state !== "cancelled") return false;
 
+      after(() => notifyCancelledRun(run.id));
       if (cancelled.workflowRunId) {
         await getWorkflowRun(cancelled.workflowRunId)
           .cancel()

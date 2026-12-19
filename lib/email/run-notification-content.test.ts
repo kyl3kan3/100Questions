@@ -16,6 +16,15 @@ describe("run notification content", () => {
     expect(`${content.text}${content.html}`).not.toMatch(/cost|\$\d/u);
   });
 
+  it("keeps a multiline brand name on one subject line", () => {
+    const content = buildRunNotificationContent({
+      subjectName: "Multi\r\nLine",
+      status: "complete",
+      runUrl: "https://100questionsai.com/runs/123",
+    });
+    expect(content.subject).toBe("Multi Line: benchmark is ready");
+  });
+
   it("escapes user-controlled brand names in HTML", () => {
     const content = buildRunNotificationContent({
       subjectName: "<script>alert('x')</script>",

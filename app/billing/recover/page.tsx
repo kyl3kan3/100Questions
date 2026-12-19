@@ -60,7 +60,7 @@ export default async function RecoverPurchasePage() {
 
   return (
     <>
-      <AppHeader email={user.email} />
+      <AppHeader email={user.email} userId={user.id} />
       <main className="mx-auto w-full max-w-xl px-4 py-12 sm:py-20">
         <Card>
           <CardHeader>

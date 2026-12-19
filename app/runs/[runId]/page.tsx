@@ -42,7 +42,7 @@ export default async function RunPage({ params }: { params: Promise<{ runId: str
 
   return (
     <main className="min-h-screen bg-background text-ink">
-      <AppHeader email={user.email} />
+      <AppHeader email={user.email} userId={user.id} />
       <div className="page-shell py-8 md:py-12">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <Button asChild variant="ghost" size="sm">

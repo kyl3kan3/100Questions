@@ -53,7 +53,7 @@ import {
   workflowDispatches,
   type FrozenModels,
 } from "@/lib/db/schema";
-import { sendRunNotificationEmail } from "@/lib/email/send-run-notification";
+import { notifyRunOwner } from "@/lib/email/notify-run-owner";
 import { questionReviewWindowOpen } from "@/lib/run-workspace";
 import {
   calculateCompletedJobCost,
@@ -2047,46 +2047,7 @@ markActionPlanFinalizationRetryStep.maxRetries = 3;
 async function notifyRunFinishedStep(runId: string): Promise<void> {
   "use step";
 
-  console.log(`[notifyRunFinished] START runId=${runId}`);
-  const db = getDb();
-  const [run] = await db
-    .select({
-      userId: runs.userId,
-      subjectName: runs.subjectName,
-      status: runs.status,
-    })
-    .from(runs)
-    .where(eq(runs.id, runId))
-    .limit(1);
-
-  if (!run || !TERMINAL_STATUSES.includes(run.status as TerminalRunStatus)) {
-    console.log(`[notifyRunFinished] SKIP runId=${runId} reason=not_terminal`);
-    return;
-  }
-
-  const users = await db.execute<{ email: string }>(sql`
-    SELECT email
-    FROM neon_auth."user"
-    WHERE id = ${run.userId}
-    LIMIT 1
-  `);
-  const recipientEmail = users.rows[0]?.email?.trim();
-
-  if (!recipientEmail) {
-    console.log(`[notifyRunFinished] SKIP runId=${runId} reason=no_recipient`);
-    return;
-  }
-
-  const result = await sendRunNotificationEmail({
-    runId,
-    recipientEmail,
-    subjectName: run.subjectName,
-    status: run.status as TerminalRunStatus,
-  });
-
-  console.log(
-    `[notifyRunFinished] DONE runId=${runId} sent=${result.sent}`,
-  );
+  await notifyRunOwner(runId);
 }
 notifyRunFinishedStep.maxRetries = 3;
 

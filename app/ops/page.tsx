@@ -26,7 +26,7 @@ export default async function OperationsPage() {
 
   return (
     <>
-      <AppHeader email={user.email} />
+      <AppHeader email={user.email} userId={user.id} />
       <main className="page-shell space-y-6 py-10 tabular-nums sm:py-14">
         <div className="space-y-3">
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">

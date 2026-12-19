@@ -1,3 +1,5 @@
+import { after } from "next/server";
+import { notifyCancelledRun } from "@/lib/email/notify-run-owner";
 import { getRun as getWorkflowRun } from "workflow/api";
 
 import { getAuthenticatedUser } from "@/lib/auth/session";
@@ -35,6 +37,7 @@ export async function POST(request: Request, context: RouteContext) {
     );
   }
 
+  after(() => notifyCancelledRun(id));
   let workflowCancellationRequested = false;
 
   if (cancelled.workflowRunId) {

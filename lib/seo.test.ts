@@ -3,11 +3,13 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { metadata as comparePageMetadata } from "@/app/compare/one-time-ai-visibility-audit-vs-profound-peec-ai/page";
 import {
   buildCompareStructuredData,
+  comparePageDescription,
   comparePageFaqs,
-  metadata as comparePageMetadata,
-} from "@/app/compare/one-time-ai-visibility-audit-vs-profound-peec-ai/page";
+  COMPARE_ONE_TIME_VS_SUBSCRIPTIONS_PATH,
+} from "./compare-one-time-vs-subscriptions";
 
 import { stripInlineInternalLinkMarkers } from "./inline-internal-link";
 import {
@@ -234,12 +236,11 @@ describe("public SEO metadata", () => {
   });
 
   it("keeps compare page metadata, canonical, social tags, and JSON-LD aligned", () => {
-    const pagePath = "/compare/one-time-ai-visibility-audit-vs-profound-peec-ai";
+    const pagePath = COMPARE_ONE_TIME_VS_SUBSCRIPTIONS_PATH;
     const pageUrl = absoluteUrl(pagePath);
     const pageTitle =
       "$9 One-Time AI Visibility Audit vs Profound, Peec AI & Otterly";
-    const pageDescription =
-      "Head-to-head: prepaid $9 frozen benchmark vs recurring Profound, Peec AI, and Otterly.AI subscriptions—commercial model, engines, 12-month cost, and when each fits.";
+    const pageDescription = comparePageDescription;
 
     expect(comparePageMetadata.title).toBe(pageTitle);
     expect(comparePageMetadata.description).toBe(

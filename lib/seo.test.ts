@@ -16,7 +16,7 @@ describe("public SEO metadata", () => {
     const urls = buildSitemap().map(({ url }) => new URL(url).pathname);
 
     expect(urls).toEqual(PUBLIC_MARKETING_PATHS);
-    expect(urls).toHaveLength(51);
+    expect(urls).toHaveLength(52);
     expect(urls).toContain("/sitemap");
     expect(urls).not.toContain("/check");
     expect(urls).toContain("/resources");
@@ -58,6 +58,9 @@ describe("public SEO metadata", () => {
     expect(urls).toContain("/ai-visibility-audit-vs-monitoring");
     expect(urls).toContain("/how-to-get-cited-in-claude-gemini-grok");
     expect(urls).toContain("/ai-visibility-tools-pricing");
+    expect(urls).toContain(
+      "/compare/one-time-ai-visibility-audit-vs-profound-peec-ai",
+    );
     expect(urls).not.toContain("/dashboard");
     expect(urls).not.toContain("/auth/sign-in");
     expect(urls).not.toContain("/llms.txt");
@@ -212,6 +215,28 @@ describe("public SEO metadata", () => {
     );
     expect(existsSync(join(process.cwd(), "app", "favicon.ico"))).toBe(false);
     expect(existsSync(join(process.cwd(), "app", "icon.svg"))).toBe(false);
+  });
+
+  it("keeps compare page metadata, canonical, social tags, and JSON-LD aligned", () => {
+    const comparePath = join(
+      process.cwd(),
+      "app",
+      "compare",
+      "one-time-ai-visibility-audit-vs-profound-peec-ai",
+      "page.tsx",
+    );
+    const source = readFileSync(comparePath, "utf8").replace(/\r\n/g, "\n");
+    expect(source).toContain(
+      'const pagePath = "/compare/one-time-ai-visibility-audit-vs-profound-peec-ai";',
+    );
+    expect(source).toContain("const pageUrl = absoluteUrl(pagePath);");
+    expect(source).toContain(`alternates: { canonical: pageUrl }`);
+    expect(source).toContain('"@type": "Article"');
+    expect(source).toContain('"@type": "BreadcrumbList"');
+    expect(source).toContain("buildFaqPageNode(pageUrl, faqs");
+    expect(source).toMatch(/export const metadata:\s*Metadata\s*=\s*\{[\s\S]*?title:\s*pageTitle,/u);
+    expect(source).toContain("openGraph:");
+    expect(source).toContain("twitter:");
   });
 
   it("keeps AEO tools social metadata aligned with the HTML title", () => {

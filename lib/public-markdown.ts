@@ -266,6 +266,12 @@ const PUBLIC_PAGE_SUMMARIES: Record<PublicMarketingPath, PageSummary> = {
       "Sourced 2026 prices for 100 Questions, Otterly, Profound, Peec, and AthenaHQ with unpublished enterprise tiers marked.",
     lastReviewed: "2026-09-02",
   },
+  "/compare/one-time-ai-visibility-audit-vs-profound-peec-ai": {
+    title: "One-Time $9 Audit vs Profound, Peec AI & Otterly",
+    summary:
+      "Head-to-head comparison of a prepaid frozen AI visibility benchmark against Profound, Peec AI, and Otterly.AI subscriptions—cost, engines, and buyer fit.",
+    lastReviewed: "2026-12-21",
+  },
   "/for-agencies": {
     title: "AI Visibility Reporting for Agencies",
     summary:

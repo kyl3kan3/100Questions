@@ -85,6 +85,10 @@ export const PAGE_REQUIREMENTS = [
     path: "/ai-visibility-tools-pricing",
     types: ["Article", "Brand"],
   },
+  {
+    path: "/compare/one-time-ai-visibility-audit-vs-profound-peec-ai",
+    types: ["Article", "Brand"],
+  },
 ];
 
 function decodeHtml(value) {

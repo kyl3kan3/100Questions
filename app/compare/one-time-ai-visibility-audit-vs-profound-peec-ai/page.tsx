@@ -136,8 +136,9 @@ const cashRows = [
       "$348–$1,188+ at published entry tiers ($29–$99/mo × 12) before add-ons",
   },
   {
-    scenario: "Four like-for-like reruns in 12 months",
-    hundredQuestions: "$39 three-pack or $99 ten-pack (credits valid 12 months)",
+    scenario: "Four benchmarks in 12 months (1 baseline + 3 reruns)",
+    hundredQuestions:
+      "$48 total: $9 first benchmark + $39 three-pack (4 credits). Alternatively $54 ($15 + $39 after the first purchase) or $99 ten-pack (up to 10 runs; credits valid 12 months).",
     monitors: "Full subscription year still applies ($348–$5,940+ at entry–mid tiers)",
   },
   {
@@ -181,7 +182,7 @@ const payOtterly = [
   "Unlimited team members on paid tiers matter for a small monitoring squad.",
 ] as const;
 
-const faqs = [
+export const comparePageFaqs = [
   {
     question: "Is a $9 one-time AI visibility audit enough?",
     answer:
@@ -210,18 +211,12 @@ const faqs = [
   {
     question: "Can I use both a one-time audit and a monitor?",
     answer:
-      "Yes. Many teams run a frozen 100 Questions benchmark for baselines and client evidence, then keep a lighter subscription for prompts that matter commercially. The products answer different questions; using both is common.",
+      "Yes. You can run a $9 frozen baseline first, review the PDF/CSV evidence, then decide whether daily monitoring on Profound, Peec AI, or Otterly is worth a recurring subscription for specific prompts. The products measure different jobs—a point-in-time benchmark versus ongoing checks.",
   },
 ] as const;
 
-const limitations = [
-  "100 Questions sells prepaid benchmark credits reviewed December 21, 2026. Vendor subscription prices use first-party sources dated September 2, 2026 (Otterly, Profound) and July 10, 2026 (Peec dollar amounts from peec.ai/ai-instructions because the September HTML page showed no dollars).",
-  "100 Questions does not test Perplexity or Google AI Overviews, does not send daily alerts, and retains stored answer evidence for 30 days. API-grounded answers are not claimed to match consumer chat UIs.",
-  "No product in this comparison guarantees future mentions, citations, recommendations, or rankings.",
-] as const;
-
-export default function OneTimeAuditVsSubscriptionsComparePage() {
-  const structuredData = {
+export function buildCompareStructuredData() {
+  return {
     "@context": "https://schema.org",
     "@graph": [
       {
@@ -254,7 +249,7 @@ export default function OneTimeAuditVsSubscriptionsComparePage() {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Compare",
+            name: "Resources",
             item: absoluteUrl("/resources"),
           },
           {
@@ -265,11 +260,21 @@ export default function OneTimeAuditVsSubscriptionsComparePage() {
           },
         ],
       },
-      buildFaqPageNode(pageUrl, faqs, {
+      buildFaqPageNode(pageUrl, comparePageFaqs, {
         name: "One-time AI visibility audit vs subscriptions FAQ",
       }),
     ],
   };
+}
+
+const limitations = [
+  "100 Questions sells prepaid benchmark credits reviewed December 21, 2026. Vendor subscription prices use first-party sources dated September 2, 2026 (Otterly, Profound) and July 10, 2026 (Peec dollar amounts from peec.ai/ai-instructions because the September HTML page showed no dollars).",
+  "100 Questions does not test Perplexity or Google AI Overviews, does not send daily alerts, and retains stored answer evidence for 30 days. API-grounded answers are not claimed to match consumer chat UIs.",
+  "No product in this comparison guarantees future mentions, citations, recommendations, or rankings.",
+] as const;
+
+export default function OneTimeAuditVsSubscriptionsComparePage() {
+  const structuredData = buildCompareStructuredData();
 
   return (
     <div className="min-h-screen bg-background text-ink">
@@ -300,11 +305,15 @@ export default function OneTimeAuditVsSubscriptionsComparePage() {
                 Otterly.AI subscriptions
               </h1>
               <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted">
-                Category search often surfaces Peec AI, Profound, and Otterly.AI
-                before a prepaid benchmark option. This page contrasts the
-                commercial models directly: a frozen 100-answer snapshot you buy
-                once (or in small prepaid packs) against recurring monitoring
-                subscriptions—so you can match spend to the job.
+                If you are a marketer, founder, or agency lead, you have probably
+                seen pitches for $348–$1,188+ per year in daily AI-search
+                monitoring before you know where your brand actually stands. For
+                $9, 100 Questions runs one frozen benchmark and delivers a
+                shareable PDF and CSV report showing whether OpenAI, Claude,
+                Gemini, and Grok mention, cite, or skip your brand across 25
+                buyer questions—with stored answer evidence and up to five
+                prioritized fixes—so you can decide whether a subscription is
+                worth it.
               </p>
               <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">
                 <strong className="font-medium text-slate-700">Disclosure:</strong>{" "}
@@ -545,7 +554,7 @@ export default function OneTimeAuditVsSubscriptionsComparePage() {
                 Frequently asked questions
               </h2>
               <div className="mt-8 grid gap-4 md:grid-cols-2">
-                {faqs.map(({ question, answer }) => (
+                {comparePageFaqs.map(({ question, answer }) => (
                   <section
                     key={question}
                     className="rounded-[20px] bg-white p-6 inset-ring inset-ring-line"

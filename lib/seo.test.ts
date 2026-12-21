@@ -4,12 +4,28 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  buildCompareStructuredData,
+  comparePageFaqs,
+  metadata as comparePageMetadata,
+} from "@/app/compare/one-time-ai-visibility-audit-vs-profound-peec-ai/page";
+
+import { stripInlineInternalLinkMarkers } from "./inline-internal-link";
+import {
   buildRobots,
   buildSitemap,
   PUBLIC_MARKETING_PATHS,
   PUBLIC_ROUTE_REDIRECTS,
 } from "./seo";
-import { SOCIAL_IMAGE, SOCIAL_IMAGE_PATH } from "./site";
+import { absoluteUrl, SITE_NAME, SOCIAL_IMAGE, SOCIAL_IMAGE_PATH } from "./site";
+
+function hasSchemaType(
+  item: { "@type": string | readonly string[] },
+  type: string,
+) {
+  return Array.isArray(item["@type"])
+    ? item["@type"].includes(type)
+    : item["@type"] === type;
+}
 
 describe("public SEO metadata", () => {
   it("lists only indexable HTML marketing pages in the sitemap", () => {
@@ -218,6 +234,76 @@ describe("public SEO metadata", () => {
   });
 
   it("keeps compare page metadata, canonical, social tags, and JSON-LD aligned", () => {
+    const pagePath = "/compare/one-time-ai-visibility-audit-vs-profound-peec-ai";
+    const pageUrl = absoluteUrl(pagePath);
+    const pageTitle =
+      "$9 One-Time AI Visibility Audit vs Profound, Peec AI & Otterly";
+    const pageDescription =
+      "Head-to-head: prepaid $9 frozen benchmark vs recurring Profound, Peec AI, and Otterly.AI subscriptions—commercial model, engines, 12-month cost, and when each fits.";
+
+    expect(comparePageMetadata.title).toBe(pageTitle);
+    expect(comparePageMetadata.description).toBe(
+      "Compare a $9 one-time AI visibility benchmark with Profound, Peec AI, and Otterly subscriptions. Sourced 2026 prices, engine limits, and buyer scenarios.",
+    );
+    expect(comparePageMetadata.alternates?.canonical).toBe(pageUrl);
+    expect(comparePageMetadata.openGraph).toMatchObject({
+      title: `${pageTitle} · ${SITE_NAME}`,
+      description: pageDescription,
+      url: pageUrl,
+      siteName: SITE_NAME,
+      type: "article",
+      locale: "en_US",
+      images: [SOCIAL_IMAGE],
+    });
+    expect(comparePageMetadata.twitter).toMatchObject({
+      card: "summary_large_image",
+      title: `${pageTitle} · ${SITE_NAME}`,
+      description:
+        "One-time $9 frozen benchmark vs Profound, Peec AI, and Otterly.AI—cost, coverage, and fit.",
+      images: [SOCIAL_IMAGE],
+    });
+
+    const structuredData = buildCompareStructuredData();
+    const graph = structuredData["@graph"];
+    const article = graph.find((node) => hasSchemaType(node, "Article"));
+    const breadcrumbs = graph.find((node) =>
+      hasSchemaType(node, "BreadcrumbList"),
+    );
+    const faqPage = graph.find((node) => hasSchemaType(node, "FAQPage"));
+
+    expect(article).toMatchObject({
+      headline:
+        "One-time $9 AI visibility audit vs Profound, Peec AI, and Otterly.AI subscriptions",
+      description: pageDescription,
+      url: pageUrl,
+      mainEntityOfPage: pageUrl,
+    });
+    expect(
+      (breadcrumbs as { itemListElement: { name: string }[] }).itemListElement,
+    ).toEqual([
+      expect.objectContaining({ position: 1, name: "Home" }),
+      expect.objectContaining({ position: 2, name: "Resources" }),
+      expect.objectContaining({
+        position: 3,
+        name: "One-time audit vs subscriptions",
+      }),
+    ]);
+    expect(faqPage).toBeDefined();
+    const mainEntity = (faqPage as { mainEntity: unknown[] }).mainEntity;
+    expect(mainEntity).toHaveLength(comparePageFaqs.length);
+    expect(mainEntity).toEqual(
+      comparePageFaqs.map(({ question, answer }) =>
+        expect.objectContaining({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: expect.objectContaining({
+            "@type": "Answer",
+            text: stripInlineInternalLinkMarkers(answer),
+          }),
+        }),
+      ),
+    );
+
     const comparePath = join(
       process.cwd(),
       "app",
@@ -225,18 +311,8 @@ describe("public SEO metadata", () => {
       "one-time-ai-visibility-audit-vs-profound-peec-ai",
       "page.tsx",
     );
-    const source = readFileSync(comparePath, "utf8").replace(/\r\n/g, "\n");
-    expect(source).toContain(
-      'const pagePath = "/compare/one-time-ai-visibility-audit-vs-profound-peec-ai";',
-    );
-    expect(source).toContain("const pageUrl = absoluteUrl(pagePath);");
-    expect(source).toContain(`alternates: { canonical: pageUrl }`);
-    expect(source).toContain('"@type": "Article"');
-    expect(source).toContain('"@type": "BreadcrumbList"');
-    expect(source).toContain("buildFaqPageNode(pageUrl, faqs");
-    expect(source).toMatch(/export const metadata:\s*Metadata\s*=\s*\{[\s\S]*?title:\s*pageTitle,/u);
-    expect(source).toContain("openGraph:");
-    expect(source).toContain("twitter:");
+    const source = readFileSync(comparePath, "utf8");
+    expect(source.endsWith("\n")).toBe(true);
   });
 
   it("keeps AEO tools social metadata aligned with the HTML title", () => {

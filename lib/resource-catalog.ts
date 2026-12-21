@@ -269,6 +269,12 @@ export const RESOURCE_GROUPS = [
         description:
           "Sourced prices for 100 Questions, Otterly, Profound, Peec, and AthenaHQ with unpublished tiers marked.",
       },
+      {
+        href: "/compare/one-time-ai-visibility-audit-vs-profound-peec-ai",
+        title: "$9 one-time audit vs Profound, Peec & Otterly",
+        description:
+          "Head-to-head commercial model, engine coverage, 12-month cost scenarios, and when a frozen benchmark beats a subscription.",
+      },
     ],
   },
 ] as const;

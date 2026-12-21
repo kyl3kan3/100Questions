@@ -50,6 +50,7 @@ export const PUBLIC_MARKETING_PATHS = [
   "/ai-visibility-audit-vs-monitoring",
   "/how-to-get-cited-in-claude-gemini-grok",
   "/ai-visibility-tools-pricing",
+  "/compare/one-time-ai-visibility-audit-vs-profound-peec-ai",
   "/for-agencies",
   "/methodology",
   "/faq",

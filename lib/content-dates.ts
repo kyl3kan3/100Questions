@@ -47,6 +47,7 @@ export const PUBLIC_PAGE_LAST_MODIFIED: Readonly<Record<string, string>> = {
   "/ai-visibility-audit-vs-monitoring": "2026-09-02",
   "/how-to-get-cited-in-claude-gemini-grok": "2026-09-02",
   "/ai-visibility-tools-pricing": "2026-09-02",
+  "/compare/one-time-ai-visibility-audit-vs-profound-peec-ai": "2026-12-21",
   "/for-agencies": "2026-08-20",
   "/methodology": "2026-08-16",
   "/faq": "2026-12-18",

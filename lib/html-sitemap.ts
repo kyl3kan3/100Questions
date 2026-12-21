@@ -56,6 +56,8 @@ export const HTML_SITEMAP_PATH_LABELS: Readonly<Record<string, string>> = {
   "/how-to-get-cited-in-claude-gemini-grok":
     "How to get cited in Claude, Gemini, and Grok",
   "/ai-visibility-tools-pricing": "AI visibility tools pricing comparison",
+  "/compare/one-time-ai-visibility-audit-vs-profound-peec-ai":
+    "One-time $9 audit vs Profound, Peec AI & Otterly",
   "/for-agencies": "For agencies",
   "/methodology": "Benchmark methodology",
   "/sample-report": "Sample AI visibility report",
@@ -124,6 +126,7 @@ export const HTML_SITEMAP_SECTIONS = [
       "/peec-ai-alternative",
       "/profound-alternative",
       "/otterly-alternative",
+      "/compare/one-time-ai-visibility-audit-vs-profound-peec-ai",
     ],
   },
   {

@@ -10,16 +10,15 @@ describe("promo-code redemption", () => {
     "utf8",
   );
 
-  it("defines shipordie as a two-credit grant", () => {
-    expect(source).toContain('const PROMO_CODE = "shipordie"');
+  it("reads the code from the environment instead of the source", () => {
+    expect(source).toContain('environmentValue("PROMO_CODE")');
+    expect(source).not.toMatch(/const PROMO_CODE\s*=/u);
     expect(source).toContain("export const PROMO_CREDIT_GRANT = 2");
   });
 
   it("uses an account-specific unique ledger reference", () => {
-    expect(source).toContain("promoExternalReference(userId)");
-    expect(source).toContain(
-      ".onConflictDoNothing({ target: creditLedger.externalReference })",
-    );
+    expect(source).toContain("promoExternalReference(promoCode, userId)");
+    expect(source).toContain("ON CONFLICT (external_reference) DO NOTHING");
   });
 
   it("expires promotional credits after one year", () => {

@@ -50,6 +50,7 @@ vi.mock("@/lib/billing/stripe", async (importOriginal) => ({
   }),
 }));
 import { POST as createCheckout } from "../../app/api/billing/checkout/route";
+import { POST as redeemPromo } from "../../app/api/billing/promo/route";
 import { POST as handleWebhook } from "../../app/api/stripe/webhook/route";
 import {
   getCreditBalance,
@@ -74,6 +75,7 @@ import {
   sendEvidenceExpiryReminders,
 } from "../../lib/retention";
 import { notifyRunOwner } from "../../lib/email/notify-run-owner";
+import { redeemPromoCode } from "../../lib/billing/promo";
 import { takeRequestBudget } from "../../lib/request-budget";
 import { acquireReadinessLease } from "../../lib/readiness-service";
 import { getOperationsSnapshot } from "../../lib/operations";
@@ -1166,6 +1168,58 @@ describe("real PostgreSQL billing and lifecycle", () => {
     expect(rows.filter((row) => row.expiryReminderSentAt)).toMatchObject([
       { id: due.id },
     ]);
+  });
+  it("keeps promotions off until a code is configured", async () => {
+    vi.stubEnv("PROMO_CODE", "");
+    for (const code of ["", "anything", "undefined"]) {
+      expect(await redeemPromoCode({ userId: "alice", code })).toBe("invalid");
+    }
+    expect(await getCreditBalance("alice")).toBe(0);
+  });
+  it("grants promo credits once per account and stops at the redemption limit", async () => {
+    vi.stubEnv("PROMO_CODE", "Launch-Week_%");
+    vi.stubEnv("PROMO_MAX_REDEMPTIONS", "3");
+    const redeem = (userId: string) =>
+      redeemPromoCode({ userId, code: " launch-week_% " });
+
+    expect(await redeem("alice")).toBe("redeemed");
+    expect(await redeem("alice")).toBe("already_redeemed");
+    expect(await getCreditBalance("alice")).toBe(2);
+
+    // Ten accounts race for the two grants that are left.
+    const results = await Promise.all(
+      Array.from({ length: 10 }, (_, index) => redeem(`racer-${index}`)),
+    );
+    expect(results.filter((result) => result === "redeemed")).toHaveLength(2);
+    expect(results.filter((result) => result === "fully_claimed")).toHaveLength(8);
+    expect(await redeem("alice")).toBe("already_redeemed");
+
+    // A different code has its own count.
+    vi.stubEnv("PROMO_CODE", "second-code");
+    expect(
+      await redeemPromoCode({ userId: "latecomer", code: "second-code" }),
+    ).toBe("redeemed");
+  });
+  it("redeems promo codes only for verified accounts and limits guesses", async () => {
+    vi.stubEnv("PROMO_CODE", "launch-week");
+    const submit = (code: string) => redeemPromo(post({ code }));
+
+    state.user = { id: "mallory", email: "m@example.com", emailVerified: false };
+    expect((await submit("launch-week")).status).toBe(403);
+    expect(await getCreditBalance("mallory")).toBe(0);
+
+    state.user = { id: "alice", email: "alice@example.com", emailVerified: true };
+    const redeemed = await submit("launch-week");
+    expect(redeemed.status).toBe(200);
+    expect(await redeemed.json()).toEqual({ creditsGranted: 2, balance: 2 });
+    expect((await submit("launch-week")).status).toBe(409);
+
+    state.user = { id: "guesser", email: "g@example.com", emailVerified: true };
+    for (let attempt = 0; attempt < 10; attempt++) {
+      expect((await submit(`guess-${attempt}`)).status).toBe(400);
+    }
+    expect((await submit("launch-week")).status).toBe(429);
+    expect(await getCreditBalance("guesser")).toBe(0);
   });
   it("enforces rate and global scan budgets under concurrency", async () => {
     const accepted = await Promise.all(

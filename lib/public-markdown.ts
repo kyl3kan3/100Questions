@@ -46,7 +46,7 @@ const PUBLIC_PAGE_SUMMARIES: Record<PublicMarketingPath, PageSummary> = {
     title: "100 Questions Support Center",
     summary:
       "Self-service help for account access, prepaid credits, billing, benchmark runs, reports, exports, the readiness checker, and public APIs.",
-    lastReviewed: "2026-08-15",
+    lastReviewed: "2026-12-22",
   },
   "/privacy": {
     title: "Privacy Policy",

@@ -1,5 +1,6 @@
 export const SITE_NAME = "100 Questions";
 export const SITE_URL = "https://100questionsai.com";
+export const SUPPORT_EMAIL = "kyle@decent4.com";
 export const SITE_TITLE = "100 Questions — AI Search Visibility Platform";
 export const HOMEPAGE_TITLE =
   "100 Questions — One-time AI visibility benchmark, $9 first run";

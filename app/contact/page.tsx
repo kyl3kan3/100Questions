@@ -1,10 +1,15 @@
 import { PrivateLink } from "@/components/private-link";
-import { ExternalLink } from "lucide-react";
+import { Mail } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PolicyPage } from "@/components/policy-page";
-import { absoluteUrl, SITE_NAME, SOCIAL_IMAGE } from "@/lib/site";
+import {
+  absoluteUrl,
+  SITE_NAME,
+  SOCIAL_IMAGE,
+  SUPPORT_EMAIL,
+} from "@/lib/site";
 
 const pageUrl = absoluteUrl("/contact");
 
@@ -58,26 +63,21 @@ export default function ContactPage() {
           review credits, runs, exports, and billing controls. Keep the Stripe
           receipt and benchmark run identifier available when reporting a
           purchase or fulfillment problem. Never post receipt details, account
-          information, or private report content in a public issue.
+          information, or private report content publicly.
         </p>
       </section>
 
       <section>
         <h2>Public website, documentation, or API issue</h2>
         <p className="mt-4">
-          Reproducible issues affecting public pages, downloadable resources,
-          the readiness API, or the open-source repository can be reported in
-          the public GitHub issue tracker. Remove domains, tokens, receipts, and
-          personal information before posting.
+          Email reproducible issues affecting public pages, downloadable
+          resources, or the readiness API. Remove tokens, receipts, and personal
+          information before sending.
         </p>
         <p className="mt-4">
-          <a
-            href="https://github.com/kyl3kan3/100Questions/issues"
-            target="_blank"
-            rel="nofollow noopener noreferrer"
-          >
-            Open the GitHub issue tracker{" "}
-            <ExternalLink className="inline size-4" aria-hidden="true" />
+          <a href={`mailto:${SUPPORT_EMAIL}`}>
+            <Mail className="inline size-4" aria-hidden="true" />{" "}
+            {SUPPORT_EMAIL}
           </a>
         </p>
       </section>
@@ -86,9 +86,9 @@ export default function ContactPage() {
         <h2>Privacy or security</h2>
         <p className="mt-4">
           Read the <Link href="/privacy">privacy notice</Link> first. Do not
-          disclose a vulnerability or private account data in a public issue.
-          Use the private contact route included with the applicable account,
-          payment receipt, or service notification.
+          disclose a vulnerability or private account data publicly. Use the
+          private contact route included with the applicable account, payment
+          receipt, or service notification.
         </p>
       </section>
 

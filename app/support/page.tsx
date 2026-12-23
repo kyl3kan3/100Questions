@@ -3,11 +3,11 @@ import {
   ArrowRight,
   BookOpen,
   CreditCard,
-  ExternalLink,
   FileText,
   LifeBuoy,
   LockKeyhole,
   LogIn,
+  Mail,
   Wrench,
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -17,7 +17,12 @@ import { JsonLd } from "@/components/json-ld";
 import { MarketingHeader } from "@/components/marketing-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { absoluteUrl, SITE_NAME, SOCIAL_IMAGE } from "@/lib/site";
+import {
+  absoluteUrl,
+  SITE_NAME,
+  SOCIAL_IMAGE,
+  SUPPORT_EMAIL,
+} from "@/lib/site";
 
 const path = "/support" as const;
 const pageUrl = absoluteUrl(path);
@@ -95,7 +100,7 @@ const troubleshootingSteps = [
   {
     title: "Choose a safe route",
     description:
-      "Use private account or receipt channels for sensitive issues. Use GitHub only for reproducible public-site or API problems with secrets removed.",
+      "Use private account or receipt channels for sensitive issues. Use email for reproducible public-site or API problems with secrets removed.",
   },
 ] as const;
 
@@ -118,12 +123,12 @@ const supportFaqs = [
   {
     question: "What should I send when an export fails?",
     answer:
-      "Include the run ID, export type, time of the attempt, browser, and visible error text. Do not attach a private report to a public issue. First try the export again from the run page after the benchmark is complete.",
+      "Include the run ID, export type, time of the attempt, browser, and visible error text. Do not attach the private report itself. First try the export again from the run page after the benchmark is complete.",
   },
   {
     question: "Where should I report a public checker or API bug?",
     answer:
-      "Use the public GitHub issue tracker for a reproducible problem involving public pages, downloads, the readiness API, or MCP endpoint. Remove private domains, tokens, receipts, personal data, and report contents before posting.",
+      `Email ${SUPPORT_EMAIL} about a reproducible problem involving public pages, downloads, the readiness API, or MCP endpoint. Remove tokens, receipts, personal data, and report contents before sending.`,
   },
 ] as const;
 
@@ -138,7 +143,7 @@ const structuredData = {
       description:
         "Self-service help for 100 Questions accounts, billing, benchmarks, reports, exports, and public developer tools.",
       isPartOf: { "@id": `${absoluteUrl()}#website` },
-      dateModified: "2026-08-15",
+      dateModified: "2026-12-22",
       inLanguage: "en-US",
     },
     {
@@ -307,7 +312,7 @@ export default function SupportPage() {
               <ul className="mt-5 space-y-3 text-sm leading-6 text-muted">
                 <li>• Do not post receipts, tokens, or account email addresses</li>
                 <li>• Do not attach private reports or raw benchmark answers</li>
-                <li>• Do not disclose security findings in a public issue</li>
+                <li>• Do not disclose security findings publicly</li>
                 <li>• Use the private route on the applicable receipt or service notice</li>
               </ul>
             </article>
@@ -360,9 +365,8 @@ export default function SupportPage() {
               </h2>
               <p className="mt-3 max-w-3xl leading-7 text-slate-700">
                 Account, billing, privacy, and security issues need a private
-                path. Reproducible public-site, download, checker, or API bugs
-                can use the public issue tracker after sensitive details are
-                removed.
+                path. Email reproducible public-site, download, checker, or API
+                bugs after removing sensitive details.
               </p>
             </div>
 
@@ -376,12 +380,8 @@ export default function SupportPage() {
                 variant="outline"
                 className="border-ink/20 bg-transparent text-ink hover:bg-ink/5"
               >
-                <a
-                  href="https://github.com/kyl3kan3/100Questions/issues"
-                  target="_blank"
-                  rel="nofollow noopener noreferrer"
-                >
-                  Public issue tracker <ExternalLink aria-hidden="true" />
+                <a href={`mailto:${SUPPORT_EMAIL}`}>
+                  <Mail aria-hidden="true" /> {SUPPORT_EMAIL}
                 </a>
               </Button>
             </div>

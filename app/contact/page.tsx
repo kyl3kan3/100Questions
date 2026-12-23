@@ -60,10 +60,11 @@ export default function ContactPage() {
         <h2>Account, benchmark, or billing help</h2>
         <p className="mt-4">
           Sign in to your <PrivateLink href="/auth/sign-in">private dashboard</PrivateLink> to
-          review credits, runs, exports, and billing controls. Keep the Stripe
-          receipt and benchmark run identifier available when reporting a
-          purchase or fulfillment problem. Never post receipt details, account
-          information, or private report content publicly.
+          review credits, runs, exports, and billing controls. For a purchase or
+          fulfillment problem, email{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> with the
+          Stripe receipt and benchmark run identifier. Never post receipt
+          details, account information, or private report content publicly.
         </p>
       </section>
 
@@ -86,9 +87,8 @@ export default function ContactPage() {
         <h2>Privacy or security</h2>
         <p className="mt-4">
           Read the <Link href="/privacy">privacy notice</Link> first. Do not
-          disclose a vulnerability or private account data publicly. Use the
-          private contact route included with the applicable account, payment
-          receipt, or service notification.
+          disclose a vulnerability or private account data publicly. Email{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> instead.
         </p>
       </section>
 

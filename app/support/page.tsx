@@ -95,12 +95,12 @@ const troubleshootingSteps = [
   {
     title: "Preserve the identifiers",
     description:
-      "Copy the benchmark run ID and note the time, browser, action, and visible error. For billing, keep the Stripe receipt private.",
+      "Copy the benchmark run ID and note the time, browser, action, and visible error. For billing, have the Stripe receipt ready.",
   },
   {
-    title: "Choose a safe route",
+    title: "Email it privately",
     description:
-      "Use private account or receipt channels for sensitive issues. Use email for reproducible public-site or API problems with secrets removed.",
+      `Send it to ${SUPPORT_EMAIL}. Leave out passwords, tokens, and private report contents.`,
   },
 ] as const;
 
@@ -113,7 +113,7 @@ const supportFaqs = [
   {
     question: "My payment succeeded but I do not see a credit.",
     answer:
-      "Open the checkout return link in the same browser that started payment, then refresh the dashboard. If the credit still does not appear, use the private route on the Stripe receipt or applicable service notification and include the receipt plus the account email used at checkout.",
+      `Open the checkout return link in the same browser that started payment, then refresh the dashboard. If the credit still does not appear, email ${SUPPORT_EMAIL} with the receipt and the account email used at checkout.`,
   },
   {
     question: "Why is a provider missing from my report?",
@@ -143,7 +143,7 @@ const structuredData = {
       description:
         "Self-service help for 100 Questions accounts, billing, benchmarks, reports, exports, and public developer tools.",
       isPartOf: { "@id": `${absoluteUrl()}#website` },
-      dateModified: "2026-12-22",
+      dateModified: "2026-12-23",
       inLanguage: "en-US",
     },
     {
@@ -310,10 +310,18 @@ export default function SupportPage() {
                 Keep sensitive details private
               </h2>
               <ul className="mt-5 space-y-3 text-sm leading-6 text-muted">
-                <li>• Do not post receipts, tokens, or account email addresses</li>
+                <li>• Do not post receipts, tokens, or account email addresses publicly</li>
                 <li>• Do not attach private reports or raw benchmark answers</li>
                 <li>• Do not disclose security findings publicly</li>
-                <li>• Use the private route on the applicable receipt or service notice</li>
+                <li>
+                  • Email billing, privacy, and security issues to{" "}
+                  <a
+                    className="font-medium text-ink underline underline-offset-4"
+                    href={`mailto:${SUPPORT_EMAIL}`}
+                  >
+                    {SUPPORT_EMAIL}
+                  </a>
+                </li>
               </ul>
             </article>
           </div>
@@ -361,12 +369,12 @@ export default function SupportPage() {
                 Still need help?
               </div>
               <h2 className="mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.04em]">
-                Use the route that matches the sensitivity of the issue.
+                One private address for every issue.
               </h2>
               <p className="mt-3 max-w-3xl leading-7 text-slate-700">
-                Account, billing, privacy, and security issues need a private
-                path. Email reproducible public-site, download, checker, or API
-                bugs after removing sensitive details.
+                Use it for account, billing, privacy, and security problems, and
+                for public-site, download, checker, or API bugs. Leave out
+                tokens and private report contents.
               </p>
             </div>
 

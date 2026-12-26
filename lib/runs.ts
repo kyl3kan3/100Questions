@@ -306,26 +306,28 @@ export async function getRunForUser(runId: string, userId: string) {
 }
 
 export async function getRunProgressForUser(runId: string, userId: string) {
-  const run = await getRunForUser(runId, userId);
-
-  if (!run) {
-    return null;
-  }
-
   const [progress] = await getDb()
     .select({
+      run: runs,
       succeededProviderCalls: sql<number>`count(*) filter (where ${providerJobs.status} = 'succeeded')::integer`,
       failedProviderCalls: sql<number>`count(*) filter (where ${providerJobs.status} = 'failed')::integer`,
       eligibleProviderCalls: sql<number>`count(*) filter (where ${results.scoreEligible} = true)::integer`,
     })
-    .from(providerJobs)
+    .from(runs)
+    .leftJoin(providerJobs, eq(providerJobs.runId, runs.id))
     .leftJoin(results, eq(results.jobId, providerJobs.id))
-    .where(eq(providerJobs.runId, runId));
+    .where(and(eq(runs.id, runId), eq(runs.userId, userId)))
+    .groupBy(runs.id);
+
+  if (!progress) {
+    return null;
+  }
+
   return toPublicRun({
-    ...run,
-    succeededProviderCalls: Number(progress?.succeededProviderCalls ?? 0),
-    failedProviderCalls: Number(progress?.failedProviderCalls ?? 0),
-    eligibleProviderCalls: Number(progress?.eligibleProviderCalls ?? 0),
+    ...progress.run,
+    succeededProviderCalls: Number(progress.succeededProviderCalls),
+    failedProviderCalls: Number(progress.failedProviderCalls),
+    eligibleProviderCalls: Number(progress.eligibleProviderCalls),
   });
 }
 

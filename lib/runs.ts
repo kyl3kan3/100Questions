@@ -306,18 +306,29 @@ export async function getRunForUser(runId: string, userId: string) {
 }
 
 export async function getRunProgressForUser(runId: string, userId: string) {
-  const [progress] = await getDb()
+  const db = getDb();
+  const counts = db
+    .select({
+      succeeded: sql<number>`count(*) filter (where ${providerJobs.status} = 'succeeded')::integer`.as("succeeded"),
+      failed: sql<number>`count(*) filter (where ${providerJobs.status} = 'failed')::integer`.as("failed"),
+      eligible: sql<number>`count(*) filter (where ${results.scoreEligible} = true)::integer`.as("eligible"),
+    })
+    .from(providerJobs)
+    .leftJoin(results, eq(results.jobId, providerJobs.id))
+    .where(eq(providerJobs.runId, runs.id))
+    .as("counts");
+
+  // The aggregate always returns one row, including for runs without jobs.
+  const [progress] = await db
     .select({
       run: runs,
-      succeededProviderCalls: sql<number>`count(*) filter (where ${providerJobs.status} = 'succeeded')::integer`,
-      failedProviderCalls: sql<number>`count(*) filter (where ${providerJobs.status} = 'failed')::integer`,
-      eligibleProviderCalls: sql<number>`count(*) filter (where ${results.scoreEligible} = true)::integer`,
+      succeeded: counts.succeeded,
+      failed: counts.failed,
+      eligible: counts.eligible,
     })
     .from(runs)
-    .leftJoin(providerJobs, eq(providerJobs.runId, runs.id))
-    .leftJoin(results, eq(results.jobId, providerJobs.id))
-    .where(and(eq(runs.id, runId), eq(runs.userId, userId)))
-    .groupBy(runs.id);
+    .crossJoinLateral(counts)
+    .where(and(eq(runs.id, runId), eq(runs.userId, userId)));
 
   if (!progress) {
     return null;
@@ -325,9 +336,9 @@ export async function getRunProgressForUser(runId: string, userId: string) {
 
   return toPublicRun({
     ...progress.run,
-    succeededProviderCalls: Number(progress.succeededProviderCalls),
-    failedProviderCalls: Number(progress.failedProviderCalls),
-    eligibleProviderCalls: Number(progress.eligibleProviderCalls),
+    succeededProviderCalls: Number(progress.succeeded),
+    failedProviderCalls: Number(progress.failed),
+    eligibleProviderCalls: Number(progress.eligible),
   });
 }
 

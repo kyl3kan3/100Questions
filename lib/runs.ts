@@ -306,26 +306,39 @@ export async function getRunForUser(runId: string, userId: string) {
 }
 
 export async function getRunProgressForUser(runId: string, userId: string) {
-  const run = await getRunForUser(runId, userId);
-
-  if (!run) {
-    return null;
-  }
-
-  const [progress] = await getDb()
+  const db = getDb();
+  const counts = db
     .select({
-      succeededProviderCalls: sql<number>`count(*) filter (where ${providerJobs.status} = 'succeeded')::integer`,
-      failedProviderCalls: sql<number>`count(*) filter (where ${providerJobs.status} = 'failed')::integer`,
-      eligibleProviderCalls: sql<number>`count(*) filter (where ${results.scoreEligible} = true)::integer`,
+      succeeded: sql<number>`count(*) filter (where ${providerJobs.status} = 'succeeded')::integer`.as("succeeded"),
+      failed: sql<number>`count(*) filter (where ${providerJobs.status} = 'failed')::integer`.as("failed"),
+      eligible: sql<number>`count(*) filter (where ${results.scoreEligible} = true)::integer`.as("eligible"),
     })
     .from(providerJobs)
     .leftJoin(results, eq(results.jobId, providerJobs.id))
-    .where(eq(providerJobs.runId, runId));
+    .where(eq(providerJobs.runId, runs.id))
+    .as("counts");
+
+  // The aggregate always returns one row, including for runs without jobs.
+  const [progress] = await db
+    .select({
+      run: runs,
+      succeeded: counts.succeeded,
+      failed: counts.failed,
+      eligible: counts.eligible,
+    })
+    .from(runs)
+    .crossJoinLateral(counts)
+    .where(and(eq(runs.id, runId), eq(runs.userId, userId)));
+
+  if (!progress) {
+    return null;
+  }
+
   return toPublicRun({
-    ...run,
-    succeededProviderCalls: Number(progress?.succeededProviderCalls ?? 0),
-    failedProviderCalls: Number(progress?.failedProviderCalls ?? 0),
-    eligibleProviderCalls: Number(progress?.eligibleProviderCalls ?? 0),
+    ...progress.run,
+    succeededProviderCalls: Number(progress.succeeded),
+    failedProviderCalls: Number(progress.failed),
+    eligibleProviderCalls: Number(progress.eligible),
   });
 }
 

@@ -94,7 +94,7 @@ import {
 } from "../../app/api/runs/[id]/share/route";
 import { GET as readShare } from "../../app/share/[token]/route";
 import { GET as exportReport } from "../../app/api/runs/[id]/export/route";
-import { cancelRunForUser, createReservedRun } from "../../lib/runs";
+import { cancelRunForUser, createReservedRun, getRunProgressForUser } from "../../lib/runs";
 import { getRunLibrary } from "../../lib/run-library";
 
 const connection = process.env.TEST_DATABASE_URL!;
@@ -113,7 +113,9 @@ const defaultNeonFetch = neonConfig.fetchFunction;
 // Keep Drizzle's production Neon HTTP query, batch and result mapping. Only
 // replace the transport, running the serialized queries on loopback Postgres.
 type NeonQuery = { query: string; params: (string | null)[] };
+let localNeonRequests = 0;
 async function localNeonFetch(_url: string, init: RequestInit) {
+  localNeonRequests++;
   const body: NeonQuery | { queries: NeonQuery[] } = JSON.parse(
     String(init.body),
   );
@@ -409,6 +411,46 @@ function openShare(path: string) {
   });
 }
 describe("real PostgreSQL billing and lifecycle", () => {
+  it("reads current, owner-scoped run progress in one database request", async () => {
+    const { id } = await run("alice", {
+      status: "querying",
+      succeededProviderCalls: 9,
+      failedProviderCalls: 8,
+      eligibleProviderCalls: 7,
+      actualCostMicros: 123,
+    });
+    const before = localNeonRequests;
+    const empty = await getRunProgressForUser(id, "alice");
+    expect(localNeonRequests - before).toBe(1);
+    expect(empty).toMatchObject({
+      id,
+      succeededProviderCalls: 0,
+      failedProviderCalls: 0,
+      eligibleProviderCalls: 0,
+    });
+    for (const field of [
+      "actualCostMicros",
+      "budgetCeilingMicros",
+      "costProvenance",
+      "estimatedCostMicros",
+    ]) {
+      expect(empty).not.toHaveProperty(field);
+    }
+
+    await reportEvidence(id);
+    await reportEvidence((await run("bob")).id);
+    const active = localNeonRequests;
+    expect(await getRunProgressForUser(id, "alice")).toMatchObject({
+      id,
+      succeededProviderCalls: 1,
+      failedProviderCalls: 0,
+      eligibleProviderCalls: 1,
+    });
+    expect(localNeonRequests - active).toBe(1);
+    expect(await getRunProgressForUser(id, "bob")).toBeNull();
+    expect(await getRunProgressForUser(randomUUID(), "alice")).toBeNull();
+  });
+
   it("reserves paid runs once, preserves review choices, and returns only unspent credits on cancellation", async () => {
     const requestId = randomUUID();
     const brief = {

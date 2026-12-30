@@ -13,10 +13,13 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { BrandMark } from "@/components/brand-mark";
 import { MarketingCheckoutButton } from "@/components/marketing-checkout-button";
+import { aliveMenu } from "@/components/nav/alive-menu";
+import "@/components/nav/alive-menu.css";
 
 const navigation = [
   ["/#methodology", "How it works"],
@@ -36,6 +39,15 @@ const resources = [
 export function MarketingHeader({ transparent = false }: { transparent?: boolean }) {
   const [open, setOpen] = useState<"resources" | "mobile" | null>(null);
   const header = useRef<HTMLElement>(null);
+  const menu = useRef<HTMLElement>(null);
+  const phoneMenu = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+  const current = (href: string) => (pathname === href ? "page" : undefined);
+
+  useEffect(() => {
+    const stops = [aliveMenu(menu.current!, "nav > a, nav > div > button"), aliveMenu(phoneMenu.current!, "a")];
+    return () => stops.forEach((stop) => stop());
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -63,7 +75,8 @@ export function MarketingHeader({ transparent = false }: { transparent?: boolean
     <Link
       key={href}
       href={href}
-      className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-background"
+      aria-current={current(href)}
+      className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium lg:hover:bg-background"
     >
       <Icon aria-hidden="true" className="size-[18px] text-muted" />
       {label}
@@ -85,9 +98,9 @@ export function MarketingHeader({ transparent = false }: { transparent?: boolean
         <Link href="/" aria-label="100 Questions home">
           <BrandMark />
         </Link>
-        <nav className="hidden items-center gap-5 text-[15px] font-medium tracking-[-0.02em] lg:flex xl:gap-8" aria-label="Primary navigation">
+        <nav ref={menu} className="hidden items-center gap-5 text-[15px] font-medium tracking-[-0.02em] [--alive-x:13px] [--alive-y:-4px] lg:flex xl:gap-8" aria-label="Primary navigation">
           {navigation.map(([href, label]) => (
-            <Link key={href} href={href} className="py-3 transition-colors hover:text-accent">
+            <Link key={href} href={href} aria-current={current(href)} className="py-3 transition-colors hover:text-accent">
               {label}
             </Link>
           ))}
@@ -135,13 +148,14 @@ export function MarketingHeader({ transparent = false }: { transparent?: boolean
         </div>
       </div>
       <nav
+        ref={phoneMenu}
         id="mobile-links"
         hidden={open !== "mobile"}
         aria-label="Mobile navigation"
-        className="absolute inset-x-[4%] top-full max-h-[calc(100dvh-105px)] overflow-y-auto rounded-2xl border border-line bg-white p-3 text-ink shadow-xl shadow-ink/15 lg:hidden"
+        className="grow-from-corner absolute! inset-x-[4%] top-full max-h-[calc(100dvh-105px)] overflow-y-auto rounded-2xl border border-line bg-white p-3 text-ink shadow-xl shadow-ink/15 lg:hidden"
       >
         {navigation.map(([href, label]) => (
-          <Link key={href} href={href} className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-background">
+          <Link key={href} href={href} aria-current={current(href)} className="flex items-center justify-between rounded-xl px-3 py-3 font-medium">
             {label} <ArrowUpRight aria-hidden="true" className="size-[18px]" />
           </Link>
         ))}

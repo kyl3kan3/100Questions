@@ -7,6 +7,8 @@
  * This file only measures. The look lives in alive-menu.css.
  */
 export function aliveMenu(root: HTMLElement, items = "a[href], button") {
+  // Only decoration: a browser without this keeps the menu it had.
+  if (!("ResizeObserver" in window)) return () => {};
   root.dataset.aliveMenu ??= "";
   const pill = document.createElement("i");
   pill.dataset.alivePill = "";

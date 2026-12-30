@@ -1,0 +1,45 @@
+/* alive-menu: one glass pill that moves along the menu with you. It takes its tint from the menu's own text color. */
+@property --pill-left { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --pill-top { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --pill-right { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --pill-bottom { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+[data-alive-menu] { position: relative; isolation: isolate; }
+[data-alive-pill] {
+  --lead: 0.17s cubic-bezier(0.22, 1, 0.36, 1);
+  --lag: 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  --tint: var(--alive-tint, currentColor);
+  /* How far the pill reaches past the words, for menus whose links have no padding of their own. */
+  --x: var(--alive-x, 0px);
+  --y: var(--alive-y, 0px);
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: calc(var(--pill-right) - var(--pill-left) + 2 * var(--x));
+  height: calc(var(--pill-bottom) - var(--pill-top) + 2 * var(--y));
+  translate: calc(var(--pill-left) - var(--x)) calc(var(--pill-top) - var(--y));
+  border-radius: var(--alive-radius, 99px);
+  /* Glass on a light menu is lit from below: set --alive-top under --alive-base and turn the shine up. */
+  background: linear-gradient(color-mix(in srgb, var(--tint) var(--alive-top, 15%), transparent), color-mix(in srgb, var(--tint) var(--alive-base, 6%), transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 12%, transparent), inset 0 1px 0 rgb(255 255 255 / var(--alive-shine, 0.3));
+  opacity: 0;
+  pointer-events: none;
+  transition: --pill-left var(--lag), --pill-right var(--lead), --pill-top var(--lag), --pill-bottom var(--lead), opacity 0.18s ease-out, filter 0.2s ease-out;
+}
+[data-alive-pill][data-left] { transition: --pill-left var(--lead), --pill-right var(--lag), --pill-top var(--lag), --pill-bottom var(--lead), opacity 0.18s ease-out, filter 0.2s ease-out; }
+[data-alive-pill][data-up] { transition: --pill-left var(--lag), --pill-right var(--lead), --pill-top var(--lead), --pill-bottom var(--lag), opacity 0.18s ease-out, filter 0.2s ease-out; }
+[data-alive-pill][data-left][data-up] { transition: --pill-left var(--lead), --pill-right var(--lag), --pill-top var(--lead), --pill-bottom var(--lag), opacity 0.18s ease-out, filter 0.2s ease-out; }
+[data-alive-pill][data-on] { opacity: 1; }
+[data-alive-pill][data-moving] { filter: brightness(1.35) saturate(1.2); }
+[data-alive-pill][data-still] { transition: opacity 0.18s ease-out; }
+@media (prefers-reduced-motion: reduce) { [data-alive-pill][data-alive-pill] { transition: none; } }
+@media (forced-colors: active) { [data-alive-pill][data-on] { outline: 1px solid Highlight; } }
+
+[data-alive-menu] { --alive-tint: var(--color-accent); --alive-top: 5%; --alive-base: 13%; --alive-shine: 0.9; }
+
+/* The phone menu grows out of the button that opened it. */
+.grow-from-corner { --alive-radius: 12px; clip-path: inset(-8px -60px -60px); transition: clip-path 0.32s cubic-bezier(0.22, 1, 0.36, 1), display 0.32s allow-discrete; }
+.grow-from-corner[hidden] { clip-path: inset(0 0 100% 80% round 16px); }
+@starting-style { .grow-from-corner:not([hidden]) { clip-path: inset(0 0 100% 80% round 16px); } }
+@media (prefers-reduced-motion: reduce) { .grow-from-corner { transition: none; } }
